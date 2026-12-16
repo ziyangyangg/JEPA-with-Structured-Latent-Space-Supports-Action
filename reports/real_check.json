@@ -1,0 +1,123 @@
+{
+  "scope": "fit connectivity only, untrained joint head",
+  "world": "g09_step128_diagnostic",
+  "rgb": [
+    1,
+    4,
+    2,
+    3,
+    96,
+    96
+  ],
+  "z": [
+    1,
+    32,
+    96
+  ],
+  "camera_ablation_visual_l2": {
+    "current_0": 1.6662414073944092,
+    "current_1": 2.0537302494049072,
+    "history_0": 0.34249573945999146
+  },
+  "repeat_max": 0.0,
+  "text": [
+    1,
+    24,
+    512
+  ],
+  "depth": false,
+  "teacher_visual_delta_h8": 0.311654657125473,
+  "modes": {
+    "M00": {
+      "text_swap_arm_l2": 0.19559642672538757,
+      "text_swap_goal_l2": 0.3907288908958435,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M10": {
+      "text_swap_arm_l2": 0.13743968307971954,
+      "text_swap_goal_l2": 0.3907288908958435,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M01": {
+      "text_swap_arm_l2": 0.19559642672538757,
+      "text_swap_goal_l2": 0.37331509590148926,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M11": {
+      "text_swap_arm_l2": 0.13747765123844147,
+      "text_swap_goal_l2": 0.3716582655906677,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    }
+  },
+  "one_root_not_a_score": {
+    "objects": 5,
+    "h0_error_mm": 30.27475929260254,
+    "h8_error_mm": 30.63779640197754,
+    "h8_copy_error_mm": 30.27475929260254,
+    "h8_delta_error_mm": 8.394567489624023,
+    "h8_stationary_delta_error_mm": 0.0,
+    "h8_visual_mse": 0.002823242684826255,
+    "copy_visual_mse": 0.0001264695602003485
+  },
+  "tangents": {
+    "U": {
+      "relative_l2": 0.0011612869566306472,
+      "max_abs": 6.0512684285640717e-05,
+      "h": 2,
+      "eps": 0.002
+    },
+    "X.origin_ref": {
+      "relative_l2": 0.005854174494743347,
+      "max_abs": 0.000880970386788249,
+      "h": 2,
+      "eps": 0.0002
+    },
+    "X.visual": {
+      "relative_l2": 0.0006569427787326276,
+      "max_abs": 7.83759169280529e-05,
+      "h": 2,
+      "eps": 0.002
+    }
+  },
+  "elapsed_cpu_host_s": 17.46
+}

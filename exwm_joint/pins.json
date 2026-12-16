@@ -1,0 +1,11 @@
+{
+  "fold": "50a3eca0c3cb3213d09afa783dcc027d053de3eba3890017095723f6c701e01f",
+  "windows": "d3c7e684dda2748dfe7945111d3e0af1509de4a42716d75c09cf06b5b5925783",
+  "signed_sources": {
+    "transitions.npz": "491b4842cec76f2179cd08e84236c06c165838571e11e8feeecc9697024b59f8",
+    "proprio.npz": "7b4b1812f3601c5a7953cf3a09f4e10aaaa85cc29914f5975dfbddabde50580d",
+    "world.npz": "9251c5d107ba962b36c53b38db21543ab9256fa53337a1716273cbcba949a0ae",
+    "event_spans.jsonl": "4495e6a0a6f5cd5f29ca96736a1adb36cae08bb9537e520965f2333f5fdeba17",
+    "summary.json": "879dd37d5fcb68875dca69c7b44ba44b68837c053915dfc8197dfee857e349d8"
+  }
+}

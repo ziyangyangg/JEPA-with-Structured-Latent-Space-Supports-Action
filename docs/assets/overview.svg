@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+  <title id="title">EX-WM · Structured latent space for robot action</title>
+  <desc id="desc">A gripper lifts a rigid object along three predicted trajectories, starting at a common state. A tangent shows the local response to a command change.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.45"><stop stop-color="#081425"/><stop offset="1" stop-color="#122f42"/></linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path fill="none" stroke="#5495ac" stroke-width=".8" d="M0 0L64 32M64 0L0 32" opacity=".37"/></pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="0.3" stop-color="white"/></linearGradient>
+    <mask id="floor"><path d="M510 269L950 57L1280 215V380H510Z" fill="url(#fade)"/></mask>
+    <g id="block" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9">
+      <path d="M-36 0L0-17L36 0L0 17Z" fill="currentColor" fill-opacity=".32"/>
+      <path d="M-36 0V38L0 55V17Z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M0 17V55L36 38V0Z" fill="currentColor" fill-opacity=".23"/>
+      <path d="M-36 38L0 21L36 38M0-17V21" fill="none" opacity=".65" stroke-dasharray="3 4"/>
+      <g fill="currentColor" stroke="none"><circle r="3.5" cy="-17"/><circle r="3.5" cx="-36"/><circle r="3.5" cx="36"/><circle r="3.5" cy="55"/><circle r="3.5" cx="-36" cy="38"/><circle r="3.5" cx="36" cy="38"/></g>
+    </g>
+    <g id="joint"><circle r="10" fill="#122c3f" stroke="#6ce3d1" stroke-width="2"/><circle r="3.5" fill="#9bf4d5"/></g>
+  </defs>
+  <rect width="1280" height="380" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="380" rx="22" fill="url(#grid)" mask="url(#floor)"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <g font-family="monospace" font-size="15" letter-spacing="2.5" fill="#79e5cc">
+      <path d="M57 65h32" stroke="#79e5cc" stroke-width="3"/>
+      <text x="102" y="70">EMBODIED WORLD MODEL</text>
+    </g>
+    <text x="51" y="167" fill="#f5f9fe" font-weight="700" font-size="90" letter-spacing="-4">EX-WM</text>
+    <text x="57" y="219" fill="#e8f3fb" font-size="32" font-weight="500">Structured latents for robot action</text>
+    <text x="58" y="260" fill="#b9ccdf" font-size="20">Predict object motion. Query the future. Propose actions.</text>
+    <g font-family="monospace" font-size="16" fill="#9ad7eb"><text x="58" y="325">LIBERO</text><circle cx="144" cy="319" r="2.8"/><text x="164" y="325">LIBERO-Plus</text></g>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <ellipse cx="774" cy="293" rx="88" ry="34" stroke="#75a5ba" stroke-width="1.3" stroke-dasharray="5 8"/>
+    <path d="M772 249C805 189 864 121 945 108S1089 103 1159 52" stroke="#9bb6ff" stroke-width="2.6" stroke-dasharray="6 7"/>
+    <path d="M772 249C862 203 891 219 982 237S1094 289 1182 246" stroke="#ffb16f" stroke-width="2.6" stroke-dasharray="6 7"/>
+    <path d="M772 249C843 154 903 166 967 155S1092 146 1158 139" stroke="#6ce3d1" stroke-width="3.5"/>
+    <path d="M772 249L875 111M855 117L875 111L875 133" stroke="#fcf9ee" stroke-width="2.1"/>
+    <path d="M772 249V296M1158 139V308" stroke="#9dc5d3" stroke-dasharray="3 6"/>
+    <use href="#joint" x="861" y="180"/><use href="#joint" x="967" y="155"/><use href="#joint" x="1064" y="146"/>
+    <use href="#block" x="772" y="227" color="#d5e4f5"/>
+    <use href="#block" x="1158" y="123" color="#71e8ce"/>
+    <g stroke="#bcd5e4" stroke-width="6" stroke-linejoin="round">
+      <path d="M751 34V76H791V34M736 78H806V96H736Z" fill="#213d51"/>
+      <path d="M746 97L712 133V195H727M798 97L832 133V195H817" stroke-width="11"/>
+    </g>
+    <path d="M772 114V210" stroke="#b8dce9" stroke-dasharray="4 6"/>
+  </g>
+  <g font-family="monospace" font-size="16">
+    <text x="687" y="334" fill="#c8d7e5">x(t)</text>
+    <text x="874" y="94" fill="#f5f9fe">J · δu</text>
+    <text x="1172" y="51" fill="#b0c6ff">+δu</text>
+    <text x="1209" y="158" fill="#89e7da">u</text>
+    <text x="1192" y="253" fill="#ffbd83">−δu</text>
+    <text x="1117" y="333" fill="#a7cedc">t + h</text>
+  </g>
+</svg>

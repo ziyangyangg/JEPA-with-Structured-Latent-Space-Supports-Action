@@ -1,0 +1,226 @@
+{
+  "scope": "D293 fit, no development, confirmation or blind samples",
+  "lag": 2,
+  "fit_windows": 15392,
+  "parents": 100,
+  "routes": {
+    "11": 12055,
+    "12": 3337
+  },
+  "unique_images_per_view": 17376,
+  "horizons": {
+    "2": {
+      "roots": 744,
+      "parents": 100,
+      "windows_per_parent": {
+        "min": 6.0,
+        "p05": 6.0,
+        "median": 6.0,
+        "p95": 24.0,
+        "max": 24.0,
+        "mean": 7.44
+      },
+      "ticks": 1488,
+      "routes": {
+        "11": 576,
+        "12": 168
+      },
+      "unique_ticks": 868,
+      "first_switch": 124,
+      "switch_windows": 248,
+      "peak_object_motion_mm": {
+        "min": 0.3214421570301056,
+        "p05": 0.5997423887252807,
+        "median": 2.0564019680023193,
+        "p95": 46.84009227752686,
+        "max": 59.353973388671875,
+        "mean": 6.944802639905804
+      },
+      "near_static_le_0p1mm": 0,
+      "move_ge_5mm": 188,
+      "events": {
+        "one_finger": {
+          "positive": 16,
+          "valid": 1488,
+          "unique_positive": 9,
+          "positive_parents": 9
+        },
+        "bilateral": {
+          "positive": 1421,
+          "valid": 1488,
+          "unique_positive": 806,
+          "positive_parents": 100
+        },
+        "strict_slip": {
+          "positive": 112,
+          "valid": 1488,
+          "unique_positive": 68,
+          "positive_parents": 63
+        },
+        "release": {
+          "positive": 227,
+          "valid": 1488,
+          "unique_positive": 173,
+          "positive_parents": 100
+        },
+        "physical_empty_v1": {
+          "positive": 0,
+          "valid": 1488,
+          "unique_positive": 0,
+          "positive_parents": 0
+        },
+        "plate_contact": {
+          "positive": 0,
+          "valid": 1488,
+          "unique_positive": 0,
+          "positive_parents": 0
+        }
+      },
+      "planned_expected_exposures_per_window_at_global16": {
+        "min": 40.96,
+        "p05": 40.96,
+        "median": 163.84,
+        "p95": 163.84,
+        "max": 163.84,
+        "mean": 132.1290322580645
+      },
+      "sampling_inverse_concentration_windows": 638.2978723404256
+    },
+    "8": {
+      "roots": 11076,
+      "parents": 100,
+      "windows_per_parent": {
+        "min": 58.0,
+        "p05": 81.0,
+        "median": 90.0,
+        "p95": 358.25,
+        "max": 392.0,
+        "mean": 110.76
+      },
+      "ticks": 88608,
+      "routes": {
+        "11": 8675,
+        "12": 2401
+      },
+      "unique_ticks": 11979,
+      "first_switch": 120,
+      "switch_windows": 960,
+      "peak_object_motion_mm": {
+        "min": 0.0,
+        "p05": 0.0,
+        "median": 17.016562461853027,
+        "p95": 69.82432556152344,
+        "max": 80.27604675292969,
+        "mean": 25.129475269352515
+      },
+      "near_static_le_0p1mm": 3754,
+      "move_ge_5mm": 6423,
+      "events": {
+        "one_finger": {
+          "positive": 2134,
+          "valid": 88608,
+          "unique_positive": 269,
+          "positive_parents": 100
+        },
+        "bilateral": {
+          "positive": 53527,
+          "valid": 88608,
+          "unique_positive": 7144,
+          "positive_parents": 100
+        },
+        "strict_slip": {
+          "positive": 3875,
+          "valid": 88608,
+          "unique_positive": 486,
+          "positive_parents": 91
+        },
+        "release": {
+          "positive": 0,
+          "valid": 88608,
+          "unique_positive": 0,
+          "positive_parents": 0
+        },
+        "physical_empty_v1": {
+          "positive": 0,
+          "valid": 88608,
+          "unique_positive": 0,
+          "positive_parents": 0
+        },
+        "plate_contact": {
+          "positive": 1024,
+          "valid": 88608,
+          "unique_positive": 142,
+          "positive_parents": 5
+        }
+      },
+      "planned_expected_exposures_per_window_at_global16": {
+        "min": 7.523265306122449,
+        "p05": 7.523265306122449,
+        "median": 32.055652173913046,
+        "p95": 36.40888888888889,
+        "max": 50.846896551724136,
+        "mean": 26.626218851570965
+      },
+      "sampling_inverse_concentration_windows": 9453.380385247452
+    }
+  },
+  "deduplicated": {
+    "issued_ticks": 12847,
+    "seconds": 642.35,
+    "clock_ms": 50,
+    "close_switches": 120,
+    "open_switches": 124,
+    "osc_nonzero_rotation_components": 198,
+    "wc1_max_abs_normalized_error": [
+      0.00024412944912910461,
+      0.00024412106722593307,
+      0.00024413433857262135,
+      9.650737047195435e-05,
+      0.00015669316053390503,
+      0.00015150755643844604,
+      0.0
+    ],
+    "arm_mean": [
+      0.11564718186855316,
+      0.005820039659738541,
+      0.03157881647348404,
+      0.00010344836482545361,
+      1.5323750631068833e-05,
+      0.00041088677244260907
+    ],
+    "arm_sd": [
+      0.24361956119537354,
+      0.08179888129234314,
+      0.35299789905548096,
+      0.0018706533592194319,
+      0.006191089283674955,
+      0.006826238706707954
+    ],
+    "events": {
+      "one_finger": {
+        "valid": 12847,
+        "positive": 278
+      },
+      "bilateral": {
+        "valid": 12847,
+        "positive": 7950
+      },
+      "strict_slip": {
+        "valid": 12847,
+        "positive": 554
+      },
+      "release": {
+        "valid": 12847,
+        "positive": 173
+      },
+      "physical_empty_v1": {
+        "valid": 12847,
+        "positive": 0
+      },
+      "plate_contact": {
+        "valid": 12847,
+        "positive": 142
+      }
+    }
+  }
+}

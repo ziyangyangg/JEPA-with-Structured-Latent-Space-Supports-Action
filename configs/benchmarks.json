@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-15",
+  "results": null,
+  "profiles": {
+    "libero40": {
+      "tasks": 40,
+      "groups": [
+        "spatial",
+        "object",
+        "goal",
+        "long"
+      ],
+      "primary": "group_macro",
+      "cases": 2000,
+      "trials": 50
+    },
+    "plus_released": {
+      "cases": 10030,
+      "groups": [
+        "layout",
+        "camera",
+        "robot_init",
+        "language",
+        "light",
+        "background",
+        "noise"
+      ],
+      "primary": "episode_mean",
+      "tasks": 10030
+    },
+    "plus_corrected": {
+      "cases": 10030,
+      "groups": [
+        "layout",
+        "camera",
+        "robot_init",
+        "language",
+        "light",
+        "background",
+        "noise"
+      ],
+      "primary": "episode_mean",
+      "tasks": 10030
+    }
+  },
+  "caveat": "Internal paired success audit. Official evaluators and scores take precedence. No automated leaderboard claim."
+}

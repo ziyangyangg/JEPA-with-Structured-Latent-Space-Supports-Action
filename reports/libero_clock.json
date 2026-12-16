@@ -1,0 +1,45 @@
+{
+  "scope": "Native state, command and joint arrays. RGB storage shapes only. No train permission.",
+  "verified_full_file_sha256": false,
+  "suites": {
+    "libero_spatial": {
+      "demos_checked": 500,
+      "demos_available": 500,
+      "commands": 62250,
+      "pairs": 61750,
+      "clock_bad": 0,
+      "same_only": 0,
+      "next_only": 61750,
+      "ambiguous": 0,
+      "neither": 0,
+      "arm_outside_unit": 0,
+      "nonbinary_jaw": 0
+    },
+    "libero_object": {
+      "demos_checked": 500,
+      "demos_available": 500,
+      "commands": 74507,
+      "pairs": 74007,
+      "clock_bad": 0,
+      "same_only": 0,
+      "next_only": 74007,
+      "ambiguous": 0,
+      "neither": 0,
+      "arm_outside_unit": 0,
+      "nonbinary_jaw": 0
+    },
+    "libero_goal": {
+      "demos_checked": 500,
+      "demos_available": 500,
+      "commands": 63728,
+      "pairs": 63228,
+      "clock_bad": 0,
+      "same_only": 0,
+      "next_only": 63228,
+      "ambiguous": 0,
+      "neither": 0,
+      "arm_outside_unit": 0,
+      "nonbinary_jaw": 0
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "fit connectivity only, untrained joint head",
+  "world": "g09_step128_diagnostic",
+  "rgb": [
+    1,
+    4,
+    2,
+    3,
+    96,
+    96
+  ],
+  "z": [
+    1,
+    32,
+    96
+  ],
+  "camera_ablation_visual_l2": {
+    "current_0": 1.6662414073944092,
+    "current_1": 2.0537302494049072,
+    "history_0": 0.34249573945999146
+  },
+  "repeat_max": 0.0,
+  "text": [
+    1,
+    24,
+    512
+  ],
+  "depth": false,
+  "teacher_visual_delta_h8": 0.311654657125473,
+  "modes": {
+    "M00": {
+      "text_swap_arm_l2": 0.19559644162654877,
+      "text_swap_goal_l2": 0.3907288908958435,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M10": {
+      "text_swap_arm_l2": 0.13743968307971954,
+      "text_swap_goal_l2": 0.3907288908958435,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M01": {
+      "text_swap_arm_l2": 0.19559644162654877,
+      "text_swap_goal_l2": 0.37331506609916687,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    },
+    "M11": {
+      "text_swap_arm_l2": 0.13747765123844147,
+      "text_swap_goal_l2": 0.3716582655906677,
+      "u_to_actor_max": 0,
+      "text_to_physical_max": 0,
+      "finite_joint_loss": true,
+      "trajectory": [
+        1,
+        1,
+        9,
+        19,
+        6,
+        3
+      ]
+    }
+  },
+  "elapsed_cpu_host_s": 15.29
+}

@@ -1,0 +1,5 @@
+Action plan        [1, 8, 7]
+Future Z           [1, 2, 32, 96]
+Rigid trajectories [1, 2, 9, 19, 6, 3]
+World Code         SCENE / RELATE / DYNAMICS / INTENT / OSC / EXECUTE / EFFECT / CONTACT
+JVP of H2 latent   [2, 32, 96]

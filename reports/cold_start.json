@@ -1,0 +1,32 @@
+{
+  "scope": "one fit root per check, pretrained vision, no optimizer, GC0",
+  "results": {
+    "geometry8": {
+      "gradient_tensors": 123,
+      "trainable_tensors": 145,
+      "terms": {
+        "geometry": 1.217668056488037
+      }
+    },
+    "dynamics8": {
+      "gradient_tensors": 69,
+      "trainable_tensors": 79,
+      "terms": {
+        "state": 19.9097843170166,
+        "trajectory": 1.4636750221252441,
+        "contact": 0.70071941614151,
+        "visual": 0.03939763456583023
+      }
+    },
+    "dynamics2": {
+      "gradient_tensors": 69,
+      "trainable_tensors": 79,
+      "terms": {
+        "state": 19.565914154052734,
+        "trajectory": 0.015255209989845753,
+        "contact": 0.7350855469703674,
+        "visual": 0.005196467041969299
+      }
+    }
+  }
+}

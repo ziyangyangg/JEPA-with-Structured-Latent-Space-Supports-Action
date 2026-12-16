@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic input, random initialization, CPU FP32, no updates",
+  "seed": 71,
+  "torch": "2.15.0",
+  "results": {
+    "M00": {
+      "trainable": 1168711,
+      "arm_loss_grad_w_norm": 0.0,
+      "goal_loss_grad_a_norm": 0.0,
+      "external_u_change_max_actor_delta": 0.0,
+      "external_u_change_max_physical_point_delta_m": 0.00022898614406585693
+    },
+    "M10": {
+      "trainable": 1168711,
+      "arm_loss_grad_w_norm": 0.00032560358522459865,
+      "goal_loss_grad_a_norm": 0.0,
+      "external_u_change_max_actor_delta": 0.0,
+      "external_u_change_max_physical_point_delta_m": 0.00022898614406585693
+    },
+    "M01": {
+      "trainable": 1168711,
+      "arm_loss_grad_w_norm": 0.0,
+      "goal_loss_grad_a_norm": 4.09580061386805e-05,
+      "external_u_change_max_actor_delta": 0.0,
+      "external_u_change_max_physical_point_delta_m": 0.00022898614406585693
+    },
+    "M11": {
+      "trainable": 1168711,
+      "arm_loss_grad_w_norm": 0.00032910858863033354,
+      "goal_loss_grad_a_norm": 4.073698437423445e-05,
+      "external_u_change_max_actor_delta": 0.0,
+      "external_u_change_max_physical_point_delta_m": 0.00022898614406585693
+    }
+  }
+}

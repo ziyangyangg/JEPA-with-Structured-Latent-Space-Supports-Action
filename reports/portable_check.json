@@ -1,0 +1,276 @@
+{
+  "scope": "in-memory private pack roundtrip",
+  "cpu_check": {
+    "scope": "fit only, GC0 random dynamics and untrained heads, no optimizer",
+    "all_statistics_match": true,
+    "audit": {
+      "model": "5463b29c9c274ccdcab40fbf0c840a9b1b2f1f03824b05514fa0bfef9664f5c8",
+      "code": "c22fce211545cbbac7fcee2fff9bb385c767a28bacaa6e845a8159fe64f5cb8f",
+      "lag": 2,
+      "fit": {
+        "2": {
+          "with_requested_history": 744,
+          "parents": 100,
+          "issued_intervals": 1488
+        },
+        "8": {
+          "with_requested_history": 11076,
+          "parents": 100,
+          "issued_intervals": 88608
+        }
+      },
+      "rgb_files_sha256": 13,
+      "sampled": {
+        "8": {
+          "roots": 4,
+          "physical_ticks": 32,
+          "event_bits": 192
+        },
+        "2": {
+          "roots": 4,
+          "physical_ticks": 8,
+          "event_bits": 48
+        }
+      }
+    },
+    "horizons": {
+      "2": {
+        "checked_physical_metrics": [
+          "constant_velocity_ade_mm",
+          "copy_fde_mm",
+          "copy_visual_mse",
+          "delta_ade_mm",
+          "event_brier",
+          "fde_mm",
+          "h0_mm",
+          "visual_mse",
+          "zero_ade_mm"
+        ],
+        "paired_policy_metrics": [
+          "goal_contact_brier",
+          "goal_object_delta_mm",
+          "jaw_error",
+          "rotation_cmd_l2",
+          "switch_jaw_error",
+          "switch_translation_cmd_l2",
+          "translation_cmd_l2"
+        ],
+        "modes": {
+          "M00": {
+            "frozen_read_control_checked": false,
+            "config": {
+              "mode": "M00",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              3,
+              19,
+              6,
+              3
+            ]
+          },
+          "M10": {
+            "frozen_read_control_checked": true,
+            "config": {
+              "mode": "M10",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              3,
+              19,
+              6,
+              3
+            ]
+          },
+          "M01": {
+            "frozen_read_control_checked": false,
+            "config": {
+              "mode": "M01",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              3,
+              19,
+              6,
+              3
+            ]
+          },
+          "M11": {
+            "frozen_read_control_checked": true,
+            "config": {
+              "mode": "M11",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              3,
+              19,
+              6,
+              3
+            ]
+          }
+        }
+      },
+      "8": {
+        "checked_physical_metrics": [
+          "constant_velocity_ade_mm",
+          "copy_fde_mm",
+          "copy_visual_mse",
+          "delta_ade_mm",
+          "event_brier",
+          "fde_mm",
+          "h0_mm",
+          "visual_mse",
+          "zero_ade_mm"
+        ],
+        "paired_policy_metrics": [
+          "goal_contact_brier",
+          "goal_object_delta_mm",
+          "jaw_error",
+          "rotation_cmd_l2",
+          "switch_jaw_error",
+          "switch_translation_cmd_l2",
+          "translation_cmd_l2"
+        ],
+        "modes": {
+          "M00": {
+            "frozen_read_control_checked": false,
+            "config": {
+              "mode": "M00",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              9,
+              19,
+              6,
+              3
+            ]
+          },
+          "M10": {
+            "frozen_read_control_checked": true,
+            "config": {
+              "mode": "M10",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              9,
+              19,
+              6,
+              3
+            ]
+          },
+          "M01": {
+            "frozen_read_control_checked": false,
+            "config": {
+              "mode": "M01",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              9,
+              19,
+              6,
+              3
+            ]
+          },
+          "M11": {
+            "frozen_read_control_checked": true,
+            "config": {
+              "mode": "M11",
+              "horizon": 8,
+              "text_width": 512,
+              "rounds": 2,
+              "variant": "main"
+            },
+            "trainable": 1069383,
+            "gradients_checked": 61,
+            "proposal_rollout_shape": [
+              1,
+              1,
+              9,
+              19,
+              6,
+              3
+            ]
+          }
+        }
+      }
+    }
+  },
+  "file_count": 30,
+  "uncompressed_file_bytes": 1361595864,
+  "verified": {
+    "unique_dual_view_frames": 17376,
+    "h2": {
+      "roots": 744,
+      "parents": 100,
+      "issued": 1488,
+      "valid_event_bits": 8928
+    },
+    "h8": {
+      "roots": 11076,
+      "parents": 100,
+      "issued": 88608,
+      "valid_event_bits": 531648
+    }
+  },
+  "portable_reader_comparison": [
+    {
+      "h": 8,
+      "labels_compared": 16,
+      "rgb_histories": 3
+    },
+    {
+      "h": 2,
+      "labels_compared": 16,
+      "rgb_histories": 3
+    }
+  ]
+}

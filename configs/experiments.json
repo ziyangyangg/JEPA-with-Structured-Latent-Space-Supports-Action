@@ -1,0 +1,128 @@
+{
+  "schema": "exwm.joint.v1",
+  "task": "D293_OSC",
+  "common": {
+    "seeds": [
+      71,
+      73,
+      79
+    ],
+    "control_ms": 50,
+    "history_lag": 2,
+    "proposal_steps": 8,
+    "read_boundaries": [
+      2,
+      8
+    ],
+    "world_sizes": [
+      4
+    ],
+    "rows_per_rank": 4,
+    "prefix_cycle": [
+      8,
+      8,
+      8,
+      2
+    ],
+    "steps": 24576,
+    "review_after": [
+      12288,
+      24576
+    ],
+    "metric_unit": "ancestor"
+  },
+  "main": [
+    {
+      "mode": "M00",
+      "variant": "main",
+      "a_reads_w": false,
+      "w_reads_a": false
+    },
+    {
+      "mode": "M10",
+      "variant": "main",
+      "a_reads_w": true,
+      "w_reads_a": false
+    },
+    {
+      "mode": "M01",
+      "variant": "main",
+      "a_reads_w": false,
+      "w_reads_a": true
+    },
+    {
+      "mode": "M11",
+      "variant": "main",
+      "a_reads_w": true,
+      "w_reads_a": true
+    }
+  ],
+  "controls": [
+    {
+      "mode": "M00",
+      "variant": "no_text",
+      "target": "constant instruction conditioning"
+    },
+    {
+      "mode": "M10",
+      "variant": "no_history",
+      "target": "additional historical latent"
+    },
+    {
+      "mode": "M00",
+      "variant": "no_goal_loss",
+      "target": "all policy-side world supervision"
+    },
+    {
+      "mode": "M00",
+      "variant": "no_visual_teacher",
+      "target": "future visual regression"
+    },
+    {
+      "mode": "M10",
+      "variant": "no_contact",
+      "target": "goal event BCE"
+    },
+    {
+      "mode": "M10",
+      "variant": "no_object_motion",
+      "target": "object displacement loss"
+    },
+    {
+      "mode": "M10",
+      "variant": "visual_query_only",
+      "target": "visual rows vs full state readout"
+    },
+    {
+      "mode": "M10",
+      "variant": "no_goal_gradient",
+      "target": "stop action gradient into future memory"
+    },
+    {
+      "mode": "M11",
+      "variant": "one_round",
+      "target": "one vs two refinements, timing changes"
+    },
+    {
+      "mode": "M00",
+      "variant": "prefix_1of16",
+      "target": "one H2 update per 16 instead of four, same steps, different tick counts"
+    }
+  ],
+  "diagnostic_only": [
+    "coarse_text_vs_tokens_vs_fp32",
+    "real_vs_zero_motion",
+    "copy_vs_forecast",
+    "paired_prefix_swap",
+    "AD_vs_central_difference"
+  ],
+  "not_enabled": [
+    "physical_A_B_vs_finite_response",
+    "SADL_demand_supply",
+    "depth_pointmap",
+    "language_generalization",
+    "H16_H32_execution",
+    "measured_substep_code",
+    "closed_loop_RL"
+  ]
+}

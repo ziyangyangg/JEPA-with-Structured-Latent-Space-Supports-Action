@@ -1,0 +1,32 @@
+{
+  "scope": "in-memory private pack roundtrip",
+  "file_count": 30,
+  "uncompressed_file_bytes": 1361595864,
+  "verified": {
+    "unique_dual_view_frames": 17376,
+    "h2": {
+      "roots": 744,
+      "parents": 100,
+      "issued": 1488,
+      "valid_event_bits": 8928
+    },
+    "h8": {
+      "roots": 11076,
+      "parents": 100,
+      "issued": 88608,
+      "valid_event_bits": 531648
+    }
+  },
+  "portable_reader_comparison": [
+    {
+      "h": 8,
+      "labels_compared": 16,
+      "rgb_histories": 3
+    },
+    {
+      "h": 2,
+      "labels_compared": 16,
+      "rgb_histories": 3
+    }
+  ]
+}
