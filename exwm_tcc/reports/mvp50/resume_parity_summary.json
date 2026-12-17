@@ -1,0 +1,238 @@
+{
+  "loss_atol": 1e-05,
+  "loss_comparison": "Stepwise absolute loss difference, with the absolute tolerance from the independent next-step probe. The 6 vs 3+3 logs establish loss parity only.",
+  "stages": {
+    "geometry": {
+      "stage": "geometry",
+      "mode": null,
+      "continuous": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          6
+        ],
+        "losses": [
+          1.246086597442627,
+          1.4670965671539307,
+          1.2909055948257446,
+          1.3300893306732178,
+          1.2719279527664185,
+          1.1489942073822021
+        ]
+      },
+      "resumed": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          3,
+          6
+        ],
+        "losses": [
+          1.246086597442627,
+          1.4670965671539307,
+          1.2909055948257446,
+          1.3300893306732178,
+          1.271927833557129,
+          1.148993968963623
+        ]
+      },
+      "resume_after_step": 3,
+      "loss_abs_diff_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.1920928955078125e-07,
+        2.384185791015625e-07
+      ],
+      "loss_max_abs_diff": 2.384185791015625e-07,
+      "consistent": true
+    },
+    "dynamics": {
+      "stage": "dynamics",
+      "mode": null,
+      "continuous": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          6
+        ],
+        "losses": [
+          32.08818817138672,
+          30.871139526367188,
+          31.67527198791504,
+          28.17624282836914,
+          31.128929138183594,
+          31.276155471801758
+        ]
+      },
+      "resumed": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          3,
+          6
+        ],
+        "losses": [
+          32.08818817138672,
+          30.871139526367188,
+          31.67527198791504,
+          28.17624282836914,
+          31.128929138183594,
+          31.276155471801758
+        ]
+      },
+      "resume_after_step": 3,
+      "loss_abs_diff_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss_max_abs_diff": 0.0,
+      "consistent": true
+    },
+    "joint_M10": {
+      "stage": "joint",
+      "mode": "M10",
+      "continuous": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          6
+        ],
+        "losses": [
+          2.3734593391418457,
+          2.2637267112731934,
+          2.1957314014434814,
+          1.1756988763809204,
+          2.3097386360168457,
+          2.4481005668640137
+        ]
+      },
+      "resumed": {
+        "steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checkpoint_steps": [
+          3,
+          6
+        ],
+        "losses": [
+          2.3734593391418457,
+          2.2637267112731934,
+          2.1957311630249023,
+          1.17569899559021,
+          2.309738874435425,
+          2.4481005668640137
+        ]
+      },
+      "resume_after_step": 3,
+      "loss_abs_diff_by_step": [
+        0.0,
+        0.0,
+        2.384185791015625e-07,
+        1.1920928955078125e-07,
+        2.384185791015625e-07,
+        0.0
+      ],
+      "loss_max_abs_diff": 2.384185791015625e-07,
+      "consistent": true
+    }
+  },
+  "independent_next_step": {
+    "source": "eval_val.json: resume",
+    "atol": 1e-05,
+    "batch_rows": [
+      1279,
+      677,
+      1212,
+      2186,
+      3129,
+      1870,
+      3200,
+      3285,
+      3797,
+      2835,
+      3434,
+      1150,
+      477,
+      3662,
+      1792,
+      3600
+    ],
+    "checkpoint": "<EXWM_NVME>/runs/mvp50/resume_tests/joint_res/M10_3.pt",
+    "checkpoint_step": 3,
+    "consistent": true,
+    "direct_next_loss": 1.17569899559021,
+    "horizon": 2,
+    "last_logged_train_loss": 2.1957311630249023,
+    "next_step": 4,
+    "reference": {
+      "checkpoint": "<EXWM_NVME>/runs/mvp50/resume_tests/joint_ref4/M10_4.pt",
+      "loss_abs_diff": 1.1920928955078125e-07,
+      "optimizer_max_abs_diff": 3.725290298461914e-09,
+      "parameter_max_abs_diff": 2.6673078536987305e-06,
+      "step_match": true
+    },
+    "replay": {
+      "loss_abs_diff": 0.0,
+      "optimizer_max_abs_diff": 1.862645149230957e-09,
+      "parameter_max_abs_diff": 3.0454611987806857e-07,
+      "step_match": true
+    },
+    "restored_next_loss": 1.17569899559021,
+    "reference_train_log": {
+      "steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "losses": [
+        2.3734593391418457,
+        2.2637267112731934,
+        2.1957314014434814,
+        1.1756988763809204
+      ],
+      "next_loss": 1.1756988763809204
+    }
+  }
+}
