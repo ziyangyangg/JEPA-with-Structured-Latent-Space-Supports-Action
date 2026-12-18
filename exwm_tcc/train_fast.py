@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+from collections import OrderedDict
 from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import asdict, replace
 from functools import partial, wraps
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -22,9 +24,30 @@ import torch
 
 from . import atomic_write_json, sha256_file
 from .cache import CachedRootBank, CachedVisualContext, cached_batch, check_cache_dataset, chunked_wan
-from .dataset import LiberoDataset
+from .dataset import LiberoDataset, records_to
 
 MODES = ("M00", "M10", "M01", "M11")
+VARIANTS = ("main", "no_contact", "no_goal_gradient")
+BASE_LR = 3e-4
+_TRAIN_DEFAULTS = {
+    "variant": "main", "short_period": 4, "lr_schedule": "constant",
+    "warmup_frac": .05, "min_lr": 3e-5,
+}
+
+
+def _canonical_state(state):
+    def name(key):
+        return ".".join(part for part in key.split(".") if part != "_orig_mod")
+
+    if not any("_orig_mod" in key.split(".") for key in state):
+        return state
+    tensors = OrderedDict((name(key), value) for key, value in state.items())
+    if len(tensors) != len(state):
+        raise ValueError("duplicate checkpoint tensor keys after removing compile prefixes")
+    if hasattr(state, "_metadata"):
+        # Wrapped module metadata takes precedence over its enclosing wrapper.
+        tensors._metadata = OrderedDict((name(key), value) for key, value in state._metadata.items())
+    return tensors
 
 
 def _seed(seed):
@@ -77,7 +100,11 @@ def _load(path, device="cpu", *, require_sha=False):
             raise ValueError(f"checkpoint sidecar mismatch: {path}")
     elif require_sha:
         raise ValueError(f"missing checkpoint sidecar: {side}")
-    return torch.load(path, map_location=device, weights_only=False)
+    blob = torch.load(path, map_location=device, weights_only=False)
+    for key in ("state", "model", "world_state"):
+        if isinstance(blob.get(key), dict):
+            blob[key] = _canonical_state(blob[key])
+    return blob
 
 
 def _rng_state():
@@ -103,21 +130,25 @@ def _json_digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def _manifest(ds, path, seed, steps, batch):
+def _manifest(ds, path, seed, steps, batch, short_period=4):
+    if short_period < 1:
+        raise ValueError("short period must be positive")
     if path and Path(path).exists():
         manifest = ds.load_batch_manifest(path)
-        if (manifest["split"], manifest["global_batch"], manifest["seed"]) != (ds.split, batch, seed):
-            raise ValueError("batch manifest split, batch size or seed mismatch")
+        if (manifest["split"], manifest["global_batch"], manifest["seed"],
+                manifest.get("short_period", 4)) != (ds.split, batch, seed, short_period):
+            raise ValueError("batch manifest split, batch size, seed or short period mismatch")
         if len(manifest["draws"]) < steps:
             raise ValueError("batch manifest is shorter than --steps")
     else:
-        manifest = ds.build_batch_manifest(seed, steps, batch)
+        manifest = ds.build_batch_manifest(seed, steps, batch, short_period)
         if path:
             ds.save_batch_manifest(path, manifest)
     for i, draw in enumerate(manifest["draws"][:steps]):
         rows = np.asarray(draw["rows"], dtype=np.int64)
         h = draw["horizon"]
-        if (draw["step"] != i or h not in ds.pools or rows.shape != (batch,)
+        expected_horizon = 2 if (i + 1) % short_period == 0 else 8
+        if (draw["step"] != i or h != expected_horizon or h not in ds.pools or rows.shape != (batch,)
                 or (rows < 0).any() or (rows >= len(ds.windows["split"])).any()
                 or not (ds._pool_index[rows] == h).all()
                 or len(set(ds.windows["parent_id"][rows])) != batch):
@@ -143,7 +174,7 @@ def _world_state(blob):
     data = blob.get("state") or blob.get("model") or blob.get("world_state")
     if not data:
         raise ValueError("missing world state in checkpoint")
-    return data
+    return _canonical_state(data)
 
 
 def _set_center(predictor, ds):
@@ -226,12 +257,12 @@ def _root_bank(ds, device, path, *, geometry=None, dynamics_blob=None):
     if not path:
         return None
     bank = CachedRootBank(path, device)
-    check_cache_dataset(bank, ds)
     digest = sha256_file(geometry) if geometry else None
     previous = (dynamics_blob or {}).get("meta", {}).get("geometry_sha256")
     cache_geometry = bank.manifest["geometry_ckpt_sha256"]
     if any(x is not None and x != cache_geometry for x in (digest, previous)):
         raise ValueError("root cache, geometry and dynamics do not share a geometry checkpoint")
+    bank.bind(ds, with_history=False)
     return bank
 
 
@@ -328,6 +359,23 @@ class CompileTrial:
         return call()
 
 
+@contextmanager
+def _compile_submodules(predictor=None, net=None):
+    """Compile known tensor-only forwards without wrapping registered modules."""
+    modules = [] if predictor is None else [
+        (f"predictor.blocks.{i}", module) for i, module in enumerate(predictor.blocks)
+    ]
+    if net is not None:
+        modules.extend((f"joint.blocks.{i}", module) for i, module in enumerate(net.blocks))
+        modules.extend((f"joint.{name}", getattr(net, name))
+                       for name in ("to_z", "text", "time", "read", "drive"))
+    with ExitStack() as stack:
+        for _, module in modules:
+            forward = torch.compile(module.forward, mode="default", dynamic=False, fullgraph=True)
+            stack.enter_context(patch.object(module, "forward", forward))
+        yield tuple(name for name, _ in modules)
+
+
 class TaskTable:
     """Encode unique manifest instructions once and index them by task_id."""
     def __init__(self, ds, text_dir, device):
@@ -384,12 +432,12 @@ def _prepare_dynamics(w):
     w.predictor.requires_grad_(True).train()
 
 
-def _make_joint(w, ds, device, mode, words, seed):
+def _make_joint(w, ds, device, mode, words, seed, variant="main"):
     from exwm_joint.model import Config, Joint
 
     w.predictor.eval().requires_grad_(False)
     _seed(seed)
-    net = Joint(w.predictor, Config(mode, text_width=words.values.shape[-1])).to(device)
+    net = Joint(w.predictor, Config(mode, text_width=words.values.shape[-1], variant=variant)).to(device)
     net.calibrate(*ds.scale())
     net.train()
     net.physics.eval()
@@ -397,7 +445,31 @@ def _make_joint(w, ds, device, mode, words, seed):
 
 
 def _adamw(params, fused):
-    return torch.optim.AdamW(params, lr=3e-4, weight_decay=0.01, fused=fused)
+    return torch.optim.AdamW(params, lr=BASE_LR, weight_decay=0.01, fused=fused)
+
+
+def _set_step_lr(opt, plan, step):
+    lr = BASE_LR
+    if plan.get("lr_schedule", "constant") == "cosine":
+        steps = plan["steps"]
+        warmup = min(int(steps * plan["warmup_frac"]), steps - 1)
+        if step <= warmup:
+            lr *= step / warmup
+        elif steps > 1:
+            first_decay_step = max(warmup, 1)
+            phase = (step - first_decay_step) / (steps - first_decay_step)
+            lr = plan["min_lr"] + (BASE_LR - plan["min_lr"]) * (1 + math.cos(math.pi * phase)) / 2
+    for group in opt.param_groups:
+        group["lr"] = lr
+    return lr
+
+
+def _resume_plan(meta):
+    # Runtime compilation preserves storage and optimizer parameter identity.
+    progress = {"compile_submodules", "lr", "command_supervision_ticks_seen", "command_supervision_ticks_total"}
+    optional = {"fd_data_sha256", "fd_weight", "fd_batch", "fd_start_step", "init_dynamics_sha256"}
+    return {**_TRAIN_DEFAULTS, **{key: value for key, value in meta.items()
+                                if key not in progress and (key not in optional or value is not None)}}
 
 
 def _geometry_terms(w, ds, h, rows, device, visual=None, *, latent=False):
@@ -406,7 +478,7 @@ def _geometry_terms(w, ds, h, rows, device, visual=None, *, latent=False):
     from exwm_joint.foundation import geometry
     from exwm_joint.loss import signed_targets
 
-    r = ds.records(h, rows).to(device)
+    r = records_to(ds.records(h, rows), device)
     window = ds.bank.window(ds.windows["root_frame_idx"][rows], device)
     if visual is not None:
         visual.anchors = ds.get_window_frame_ids(rows)
@@ -477,7 +549,7 @@ def _joint_loss(net, root, past, r, future, lang, arm_scale, device):
 
     with _fp32(device):
         p = net(root, language=lang, history=past)
-        loss, terms = joint_loss(p.proposal, r, future, arm_scale)
+        loss, terms = joint_loss(p.proposal, r, future, arm_scale, variant=net.cfg.variant)
     return {"loss": loss, **terms}
 
 
@@ -488,11 +560,57 @@ def _joint_terms(w, net, words, ds, h, rows, device, bank=None):
 
 
 def _total(terms):
-    return terms["loss"] if "loss" in terms else sum(terms.values())
+    if "loss" in terms:
+        return terms["loss"]
+    # fd_cos is a detached diagnostic, never an optimization objective.
+    return sum(value for name, value in terms.items() if name != "fd_cos")
 
 
 def _numbers(terms):
     return dict(zip(terms, torch.stack([v.detach().float() for v in terms.values()]).tolist(), strict=True))
+
+
+class _FDTrainingData:
+    """Verified train-only finite-difference pairs, indexed by dataset global frame ID."""
+    def __init__(self, folder, ds, bank, device, seed):
+        from .fd_data import legal_windows, load_fd, model_slots
+
+        if bank is None or ds.split != "train":
+            raise ValueError("FD training requires --root-cache and the train fold")
+        self.data, self.sha256 = load_fd(folder, ds)
+        self.rows = np.flatnonzero(self.data["split"] == 0)
+        if not len(self.rows):
+            raise ValueError("FD dataset has no train pairs")
+        bank.bind(ds, with_history=False)
+        self.device, self.bank, self.seed = device, bank, seed
+        legal = legal_windows(ds.manifest, ds.frames, ds.windows)
+        self.slots = model_slots(ds, bank, self.data["root_frame_idx"][self.rows], device, legal)
+
+
+def _fd_loss(world, fd, batch_size, step):
+    from .fd_data import paired_delta
+
+    # Step-based sampling reproduces the train pairs on retries and after resume.
+    rng = np.random.default_rng([fd.seed, step])
+    axes = (np.arange(batch_size, dtype=np.int64) + step * batch_size) % 7
+    selected = rng.choice(len(fd.rows), size=batch_size, replace=len(fd.rows) < batch_size)
+    chosen = fd.rows[selected]
+    data = fd.data
+    root = fd.bank.gather_root(data["root_frame_idx"][chosen])
+    plus = torch.as_tensor(data["u_plus"][chosen, axes], device=fd.device)
+    minus = torch.as_tensor(data["u_minus"][chosen, axes], device=fd.device)
+    target = torch.as_tensor(data["pos_plus"][chosen, axes] - data["pos_minus"][chosen, axes],
+                             device=fd.device, dtype=torch.float32)
+    slots = fd.slots[selected]
+    valid = torch.as_tensor((data["slot_valid"][chosen] & (slots >= 0))[..., None], device=fd.device)
+    slot_idx = torch.as_tensor(slots.clip(min=0), device=fd.device)
+    delta = paired_delta(world.predictor, root, plus, minus, slot_idx)
+    # Match the native position objective's centimetre scale and keep a 5 mm Huber transition.
+    err = torch.nn.functional.smooth_l1_loss(delta / .01, target / .01, beta=.5, reduction="none")
+    loss = err.masked_fill(~valid, 0).sum() / (3 * valid.sum())
+    cosine = torch.nn.functional.cosine_similarity(delta.detach().masked_fill(~valid, 0).flatten(1),
+                                                   target.masked_fill(~valid, 0).flatten(1), dim=-1)
+    return loss, cosine.mean()
 
 
 def _update(call, opt, params, device, compiler=None):
@@ -500,11 +618,20 @@ def _update(call, opt, params, device, compiler=None):
         opt.zero_grad(set_to_none=True)
         terms = call()
         loss = _total(terms)
-        if not torch.isfinite(loss).item():
-            raise FloatingPointError("nonfinite training loss")
-        loss.backward()
-        with _fp32(device):
-            norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
+        utils = torch.nn.utils
+        if hasattr(utils, "get_total_norm") and hasattr(utils, "clip_grads_with_norm_"):
+            loss.backward()
+            with _fp32(device):
+                norm = utils.get_total_norm([p.grad for p in params if p.grad is not None])
+                if not (torch.isfinite(loss) & torch.isfinite(norm)).item():
+                    raise FloatingPointError("nonfinite training loss or gradient norm")
+                utils.clip_grads_with_norm_(params, 1.0, norm)
+        else:
+            if not torch.isfinite(loss).item():
+                raise FloatingPointError("nonfinite training loss")
+            loss.backward()
+            with _fp32(device):
+                norm = utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
         return loss.detach(), terms, norm
 
     result = compiler.run(backward) if compiler is not None else backward()
@@ -516,17 +643,21 @@ def _update(call, opt, params, device, compiler=None):
 def _visual_bank(a, ds, w, device):
     if not a.visual_cache:
         return None
-    cache = CachedVisualContext(a.visual_cache, world=w, device=device)
+    cache = CachedVisualContext(a.visual_cache, world=w, device=device,
+                                preload=getattr(a, "preload_visual_cache", None))
     check_cache_dataset(cache, ds)
     return cache
 
 
 def _install_head(net, blob):
-    if blob.get("kind") != "joint" or blob["config"] != asdict(net.cfg):
+    cfg = {"variant": "main", **blob["config"]}
+    if (blob.get("kind") != "joint" or cfg != asdict(net.cfg)
+            or blob.get("meta", {}).get("variant", cfg["variant"]) != cfg["variant"]):
         raise ValueError("joint checkpoint kind or configuration mismatch")
-    if "arm_scale" in blob and not torch.equal(blob["arm_scale"].cpu(), blob["state"]["arm_scale"].cpu()):
+    state = _canonical_state(blob["state"])
+    if "arm_scale" in blob and not torch.equal(blob["arm_scale"].cpu(), state["arm_scale"].cpu()):
         raise ValueError("joint checkpoint has inconsistent arm scale")
-    net.load_state_dict(blob["state"], strict=True)
+    net.load_state_dict(state, strict=True)
     if not (torch.isfinite(net.arm_scale).all() and (net.arm_scale > 0).all()):
         raise ValueError("invalid saved arm scale")
 
@@ -547,10 +678,16 @@ def _training_stage(a, ds, device, stage):
         raise ValueError("--fused-adamw requires CUDA")
     _seed(a.seed)
     manifest_path = Path(a.batch_manifest) if a.batch_manifest else out / "batch_manifest.json"
-    manifest = _manifest(ds, manifest_path, a.seed, a.steps, a.batch_size)
+    manifest = _manifest(ds, manifest_path, a.seed, a.steps, a.batch_size, a.short_period)
     val = LiberoDataset(ds.folder, split="val", lag=ds.lag, verify_sha=False) if a.val_every else None
     resume = _load(a.resume, require_sha=True) if a.resume else None
+    init_dynamics = _load(a.init_dynamics, require_sha=True) if getattr(a, "init_dynamics", None) else None
+    if init_dynamics is not None and (stage != "dynamics" or resume is not None or init_dynamics.get("kind") != "dynamics"):
+        raise ValueError("--init-dynamics requires dynamics stage and cannot be combined with --resume")
     geom_sha = sha256_file(a.geometry) if a.geometry else None
+    if (init_dynamics is not None and geom_sha is not None
+            and init_dynamics.get("meta", {}).get("geometry_sha256") != geom_sha):
+        raise ValueError("--init-dynamics and --geometry must share the original geometry checkpoint")
     dyn_sha = sha256_file(a.dynamics) if a.dynamics else None
     dataset_sha = sha256_file(ds.folder / "manifest.json")
     bank = visual = words = net = None
@@ -564,8 +701,9 @@ def _training_stage(a, ds, device, stage):
         amp = (w.encoder.visual.local, w.encoder.visual.fusion)
         compile_module = w.encoder.visual.fusion
     elif stage == "dynamics":
-        bank = _root_bank(ds, device, a.root_cache, geometry=a.geometry, dynamics_blob=resume)
-        w = _world(ds, device, a.geometry, roots_only=bank is not None, blob=resume)
+        source = resume or init_dynamics
+        bank = _root_bank(ds, device, a.root_cache, geometry=a.geometry, dynamics_blob=source)
+        w = _world(ds, device, a.geometry, roots_only=bank is not None, blob=source)
         _prepare_dynamics(w)
         target = w.predictor
         run = partial(_dynamics_terms, w, device=device, bank=bank)
@@ -579,37 +717,66 @@ def _training_stage(a, ds, device, stage):
         if hasattr(w, "requires_grad_"):
             w.eval().requires_grad_(False)
         words = TaskTable(ds, a.text_dir, device)
-        net = target = _make_joint(w, ds, device, a.mode, words, a.seed)
+        net = target = _make_joint(w, ds, device, a.mode, words, a.seed, a.variant)
         run = partial(_joint_terms, w, net, words, device=device, bank=bank)
         amp = (net.blocks, net.to_z, net.text, net.time, net.action_embed, net.read, net.drive, net.physics.blocks)
         compile_module = net
 
+    if bank is not None:
+        for fold in (ds, val):
+            if fold is not None:
+                bank.bind(fold, with_history=net is not None)
+
     params = [p for p in target.parameters() if p.requires_grad]
     opt = _adamw(params, a.fused_adamw)
+    fd = None
+    if stage == "dynamics" and a.fd_data:
+        fd = _FDTrainingData(a.fd_data, ds, bank, device, a.seed)
     meta = {
         "seed": a.seed, "world_seed": getattr(w, "seed", a.seed),
         "dataset_sha256": dataset_sha, "split": ds.split, "lag": ds.lag,
         "precision": a.precision, "fused_adamw": a.fused_adamw, "compile": a.compile,
         "steps": a.steps, "batch_size": a.batch_size, "batch_manifest_sha256": _json_digest(manifest),
+        "variant": a.variant, "short_period": a.short_period, "compile_submodules": a.compile_submodules,
+        "lr_schedule": a.lr_schedule, "warmup_frac": a.warmup_frac if a.lr_schedule == "cosine" else .05,
+        "min_lr": a.min_lr if a.lr_schedule == "cosine" else 3e-5,
         "geometry_sha256": geom_sha or (bank.manifest["geometry_ckpt_sha256"] if bank else None)
-        or ((resume or {}).get("meta", {}).get("geometry_sha256") if stage == "dynamics" else None),
+        or ((resume or init_dynamics or {}).get("meta", {}).get("geometry_sha256") if stage == "dynamics" else None),
         "dynamics_sha256": dyn_sha,
         "root_cache_sha256": bank.manifest["roots_sha256"] if bank else None,
         "visual_cache_hashes": visual.manifest["files"] if visual else None,
         "text_sha256": words.sha256 if words else None,
     }
+    if fd is not None:
+        meta.update(fd_data_sha256=fd.sha256, fd_weight=a.fd_weight,
+                    fd_batch=a.fd_batch, fd_start_step=a.fd_start_step)
+    init_sha = (sha256_file(a.init_dynamics) if init_dynamics
+                else (resume or {}).get("meta", {}).get("init_dynamics_sha256"))
+    if init_sha is not None:
+        meta["init_dynamics_sha256"] = init_sha
     start = 0
     if resume is not None:
-        if resume.get("kind") != stage or resume.get("meta") != meta:
+        if resume.get("kind") != stage or _resume_plan(resume["meta"]) != _resume_plan(meta):
             raise ValueError("cannot resume with a different stage, dataset, sampling plan or training configuration")
         if net is not None:
             _install_head(net, resume)
         opt.load_state_dict(resume["optimizer"])
         start = int(resume["step"])
         _restore_rng(resume)
+    elif init_dynamics is not None:
+        # _world restored only the dynamics weights; deliberately keep a fresh optimizer and step counter.
+        start = 0
     limit = a.steps if a.stop_at is None else a.stop_at
     if not 0 <= start < limit <= a.steps:
         raise ValueError("expected checkpoint step < --stop-at <= --steps")
+
+    command_ticks = np.cumsum(
+        [0] + [a.batch_size * draw["horizon"] if net is not None else 0 for draw in manifest["draws"][:a.steps]]
+    )
+
+    def metadata(step, lr):
+        return {**meta, "lr": lr, "command_supervision_ticks_total": int(command_ticks[-1]),
+                "command_supervision_ticks_seen": int(command_ticks[step])}
 
     log_path = out / "train_log.json"
     logs, events = [], []
@@ -622,24 +789,40 @@ def _training_stage(a, ds, device, stage):
         events.append(event)
         _emit(event)
 
-    def write_log():
+    def write_log(step, lr):
         atomic_write_json(log_path, {"stage": stage, "mode": a.mode if net else None,
-                                     "logs": logs, "events": events})
+                                     "meta": metadata(step, lr), "logs": logs, "events": events})
 
-    with _neural_amp(device, a.precision, amp):
+    targeted = (_compile_submodules(w.predictor, net) if a.compile_submodules else nullcontext(()))
+    with _neural_amp(device, a.precision, amp), targeted as compiled_modules:
         compiler = CompileTrial(compile_module, a.compile, emit)
-        if resume is not None and resume.get("compile_status") == "fallback_eager":
+        if a.compile and resume is not None and resume.get("compile_status") == "fallback_eager":
             compiler.close()
             compiler.status = "fallback_eager"
         try:
             for index in range(start, limit):
                 h, rows = _draw(manifest, index)
-                loss, terms, norm = _update(lambda: run(ds, h, rows), opt, params, device, compiler)
                 step = index + 1
-                row = {"step": step, "horizon": h, "loss": loss.item(), "grad_norm": norm.item(),
-                       f"train_{stage}": _numbers(terms) if stage != "geometry" else loss.item()}
-                if stage != "geometry":
-                    row.update(row[f"train_{stage}"])
+                lr = _set_step_lr(opt, meta, step)
+                def train_call():
+                    terms = run(ds, h, rows)
+                    if fd is not None and a.fd_weight > 0 and step >= a.fd_start_step:
+                        fd_loss, fd_cos = _fd_loss(w, fd, a.fd_batch, step)
+                        terms = {**terms, "fd_loss": fd_loss * a.fd_weight, "fd_cos": fd_cos}
+                    return terms
+                loss, terms, norm = _update(train_call, opt, params, device, compiler)
+                log_step = step == 1 or step % a.log_every == 0 or step == limit
+                row = {"step": step, "horizon": h, "lr": lr,
+                       "command_supervision_ticks_seen": int(command_ticks[step])}
+                if log_step:
+                    metrics = torch.stack([loss.float(), norm.detach().float(),
+                                           *(value.detach().float() for value in terms.values())]).tolist()
+                    row.update(loss=metrics[0], grad_norm=metrics[1])
+                    row[f"train_{stage}"] = (metrics[0] if stage == "geometry"
+                                            else dict(zip(terms, metrics[2:], strict=True)))
+                    if stage != "geometry":
+                        row.update(row[f"train_{stage}"])
+                del loss, terms, norm
                 if val is not None and (step % a.val_every == 0 or step == limit):
                     training = target.training
                     target.eval()
@@ -658,15 +841,16 @@ def _training_stage(a, ds, device, stage):
                         target.train(training)
                         if net is not None:
                             net.physics.eval()
-                logs.append(row)
-                if step == 1 or step % a.log_every == 0 or step == limit or f"val_{stage}" in row:
+                if log_step or f"val_{stage}" in row:
+                    logs.append(row)
                     _emit(row)
                 if step % a.save_every == 0 or step == limit:
                     payload = {
-                        "kind": stage, "step": step, "state": net.state_dict() if net else state(w),
-                        "optimizer": opt.state_dict(), "rng": _rng_state(), "meta": meta,
+                        "kind": stage, "step": step,
+                        "state": _canonical_state(net.state_dict() if net else state(w)),
+                        "optimizer": opt.state_dict(), "rng": _rng_state(), "meta": metadata(step, lr),
                         "dataset_sha256": dataset_sha, "batch_manifest": str(manifest_path.resolve()),
-                        "last_train": row, "compile_status": compiler.status,
+                        "last_train": row, "compile_status": "compiled_submodules" if compiled_modules else compiler.status,
                     }
                     if net is None:
                         payload.update(calibration=ds.manifest["calibration"], workspace_center=ds.center)
@@ -675,7 +859,7 @@ def _training_stage(a, ds, device, stage):
                     name = a.mode if net else stage
                     digest = _atomic_save(out / f"{name}_{step}.pt", payload)
                     emit({"step": step, "checkpoint_sha256": digest})
-                    write_log()
+                    write_log(step, lr)
         finally:
             compiler.close()
     return logs
@@ -695,8 +879,8 @@ def train_joint(a, ds, device):
 
 def _gpu_list(value):
     gpus = [gpu.strip() for gpu in value.split(",") if gpu.strip()]
-    if not gpus or len(gpus) != len(set(gpus)):
-        raise ValueError("provide a nonempty list of distinct CUDA devices")
+    if not gpus:
+        raise ValueError("provide a nonempty list of CUDA devices")
     return gpus
 
 
@@ -705,12 +889,13 @@ def matrix(a):
     out = Path(a.out)
     manifest = a.batch_manifest or str(out / "batch_manifest.json")
     ds = LiberoDataset(a.dataset, split=a.split)
-    _manifest(ds, manifest, a.seed, a.steps, a.batch_size)
-    pending, workers, codes = iter(MODES), {}, {}
+    _manifest(ds, manifest, a.seed, a.steps, a.batch_size, a.short_period)
+    modes = ("M10", "M11") if a.variant == "no_goal_gradient" else MODES
+    pending, workers, codes = iter(modes), {}, {}
     try:
-        while len(codes) < len(MODES):
-            for gpu in gpus:
-                if gpu in workers:
+        while len(codes) < len(modes):
+            for slot, gpu in enumerate(gpus):
+                if slot in workers:
                     continue
                 mode = next(pending, None)
                 if mode is None:
@@ -721,11 +906,12 @@ def matrix(a):
                        "--out", str(dest), "--mode", mode, "--batch-manifest", manifest,
                        "--device", "cuda"]
                 for key in ("dataset", "geometry", "dynamics", "text_dir", "root_cache", "precision",
-                            "seed", "steps", "batch_size", "split", "save_every", "val_every", "log_every", "stop_at"):
+                            "seed", "steps", "batch_size", "split", "save_every", "val_every", "log_every",
+                            "stop_at", "variant", "lr_schedule", "warmup_frac", "min_lr", "short_period"):
                     value = getattr(a, key)
                     if value is not None:
                         cmd.extend(("--" + key.replace("_", "-"), str(value)))
-                for key in ("compile", "fused_adamw"):
+                for key in ("compile", "compile_submodules", "fused_adamw"):
                     if getattr(a, key):
                         cmd.append("--" + key.replace("_", "-"))
                 if a.resume:
@@ -735,15 +921,15 @@ def matrix(a):
                     if not candidates:
                         raise ValueError(f"no checkpoint to resume in {source}")
                     cmd.extend(("--resume", str(max(candidates, key=lambda p: int(p.stem.split("_")[-1])))))
-                env = {**os.environ, "CUDA_VISIBLE_DEVICES": gpu}
+                env = {**os.environ, "CUDA_VISIBLE_DEVICES": gpu, "OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"}
                 with (dest / "train.log").open("ab" if a.resume else "wb") as log:
                     proc = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT)
-                workers[gpu] = mode, proc
-            for gpu, (mode, proc) in list(workers.items()):
+                workers[slot] = mode, proc
+            for slot, (mode, proc) in list(workers.items()):
                 code = proc.poll()
                 if code is not None:
                     codes[mode] = code
-                    del workers[gpu]
+                    del workers[slot]
             if workers:
                 time.sleep(0.2)
     finally:
@@ -752,7 +938,7 @@ def matrix(a):
                 proc.terminate()
         for _, proc in workers.values():
             proc.wait()
-    result = {"modes": MODES, "returncodes": codes, "batch_manifest": manifest}
+    result = {"modes": modes, "returncodes": codes, "batch_manifest": manifest}
     atomic_write_json(out / "matrix_report.json", result)
     if any(codes.values()):
         raise RuntimeError(f"joint matrix failed: {codes}; see {out}/<mode>/train.log")
@@ -768,7 +954,14 @@ def parser():
     p.add_argument("--dynamics")
     p.add_argument("--root-cache")
     p.add_argument("--visual-cache")
+    p.add_argument("--preload-visual-cache", action=argparse.BooleanOptionalAction, default=None,
+                   help="preload visual features to RAM (default: automatically for caches up to 1 GiB)")
     p.add_argument("--mode", choices=MODES, default="M00")
+    p.add_argument("--variant", choices=VARIANTS, default="main")
+    p.add_argument("--lr-schedule", choices=("constant", "cosine"), default="constant")
+    p.add_argument("--warmup-frac", type=float, default=.05)
+    p.add_argument("--min-lr", type=float, default=3e-5)
+    p.add_argument("--short-period", type=int, default=4, help="draw H2 every N steps; draw H8 otherwise")
     p.add_argument("--batch-manifest")
     p.add_argument("--text-dir")
     p.add_argument("--steps", type=int, default=1)
@@ -777,13 +970,21 @@ def parser():
     p.add_argument("--save-every", type=int, default=100)
     p.add_argument("--log-every", type=int, default=10)
     p.add_argument("--resume", help="checkpoint; for joint-matrix, directory containing the four mode folders")
+    p.add_argument("--init-dynamics", help="initialize dynamics weights with a fresh optimizer and step counter")
+    p.add_argument("--fd-data", help="finite-difference pair directory (dynamics stage only)")
+    p.add_argument("--fd-weight", type=float, default=1.0)
+    p.add_argument("--fd-batch", type=int, default=8)
+    p.add_argument("--fd-start-step", type=int, default=0)
     p.add_argument("--stop-at", type=int)
     p.add_argument("--seed", type=int, default=71)
     p.add_argument("--precision", choices=("fp32", "tf32", "bf16"), default="fp32")
     p.add_argument("--fused-adamw", action="store_true")
-    p.add_argument("--compile", action="store_true")
+    compile_group = p.add_mutually_exclusive_group()
+    compile_group.add_argument("--compile", action="store_true", help="legacy coarse compilation")
+    compile_group.add_argument("--compile-submodules", action="store_true",
+                               help="compile the tensor blocks for dynamics or joint training")
     p.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
-    p.add_argument("--gpus", default="0", help="CUDA worker list for joint-matrix")
+    p.add_argument("--gpus", default="0", help="CUDA worker list for joint-matrix; repeats share a GPU")
     p.add_argument("--split", choices=("train",), default="train")
     return p
 
@@ -793,10 +994,27 @@ def main():
     a = p.parse_args()
     if min(a.steps, a.batch_size, a.save_every, a.log_every) <= 0 or min(a.val_every, a.seed) < 0:
         p.error("invalid training count or seed")
+    if a.short_period < 1:
+        p.error("--short-period must be positive")
+    if a.lr_schedule == "cosine" and not (0 <= a.warmup_frac < 1 and 0 <= a.min_lr <= BASE_LR):
+        p.error(f"cosine needs 0 <= --warmup-frac < 1 and 0 <= --min-lr <= {BASE_LR}")
+    if a.variant != "main" and not a.stage.startswith("joint"):
+        p.error("--variant applies to joint stages")
+    if a.stage == "joint" and a.variant == "no_goal_gradient" and a.mode not in ("M10", "M11"):
+        p.error("no_goal_gradient requires M10 or M11")
+    if a.compile_submodules and a.stage == "geometry":
+        p.error("--compile-submodules applies to dynamics and joint stages")
     if a.stop_at is not None and not 0 < a.stop_at <= a.steps:
         p.error("--stop-at must be in 1..--steps")
     if a.stage == "dynamics" and not (a.geometry or a.resume):
-        p.error("dynamics requires --geometry or --resume")
+        if not a.init_dynamics:
+            p.error("dynamics requires --geometry, --resume or --init-dynamics")
+    if not math.isfinite(a.fd_weight) or a.fd_weight < 0 or a.fd_batch < 1 or a.fd_start_step < 0:
+        p.error("invalid FD weight, batch size or start step")
+    if a.fd_data and a.stage != "dynamics":
+        p.error("--fd-data applies only to dynamics")
+    if a.fd_start_step > a.steps:
+        p.error("--fd-start-step cannot exceed --steps")
     if a.stage.startswith("joint") and not (a.dynamics and a.text_dir):
         p.error("joint stages require --dynamics and --text-dir")
     if a.stage == "joint-matrix":

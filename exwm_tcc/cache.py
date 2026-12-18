@@ -11,17 +11,18 @@ import hashlib
 import json
 import os
 from contextlib import ExitStack
-from dataclasses import fields, replace
+from dataclasses import fields
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
+from weakref import WeakKeyDictionary
 
 import numpy as np
 import torch
 
 from . import atomic_write_json, sha256_file
-from .dataset import LiberoDataset
+from .dataset import LiberoDataset, records_to
 
 
 @lru_cache(maxsize=1)
@@ -127,7 +128,7 @@ def build_visual_cache(dataset_dir, out_dir, *, gpus=(4,), batch_size=64, dtype=
 class CachedVisualContext:
     """Temporarily replace only frozen DINO/Wan calls while retaining trainable paths."""
     def __init__(self, cache_dir, anchors_or_world=None, *, anchors=None, device="cpu",
-                 preload_to_gpu=False, world=None):
+                 preload_to_gpu=False, preload=None, world=None):
         if hasattr(anchors_or_world, "encoder"):
             world = anchors_or_world
         elif anchors is None:
@@ -138,8 +139,12 @@ class CachedVisualContext:
             if _sha(self.cache_dir / name) != digest: raise ValueError(f"visual cache hash mismatch: {name}")
         self.manifest = m
         self.device = torch.device(device)
+        if preload is None:
+            preload = sum((self.cache_dir / name).stat().st_size
+                          for name in ("dino.npy", "wan_rgb.npy")) <= 2**30
+
         def load(name):
-            array = np.load(self.cache_dir / name, mmap_mode=None if preload_to_gpu else "r")
+            array = np.load(self.cache_dir / name, mmap_mode=None if preload or preload_to_gpu else "r")
             return torch.from_numpy(array).to(self.device) if preload_to_gpu else array
         self.dino, self.wan_rgb = load("dino.npy"), load("wan_rgb.npy")
         self._stack = None
@@ -147,15 +152,16 @@ class CachedVisualContext:
 
     def _feature(self, table, rgb):
         if self.anchors is None: raise ValueError("CachedVisualContext requires anchors [B,4]")
-        ids = torch.as_tensor(self.anchors, dtype=torch.long, device="cpu")
+        anchors = self.anchors.detach().cpu() if torch.is_tensor(self.anchors) else self.anchors
+        ids = np.asarray(anchors, dtype=np.int64)
         if ids.ndim == 1: ids = ids[:, None]
         if ids.shape != rgb.shape[:2]: raise ValueError("anchor/time shape mismatch")
-        if (ids < 0).any() or (ids >= len(table)).any(): raise ValueError("anchor out of cache bounds")
+        if ids.size and (ids.min() < 0 or ids.max() >= len(table)): raise ValueError("anchor out of cache bounds")
         if torch.is_tensor(table):
-            values = table[ids.to(table.device)]
+            values = table[torch.as_tensor(ids, device=table.device)]
         else:
-            values = torch.from_numpy(table[ids.numpy()])
-        return values.to(device=rgb.device, dtype=torch.float32)
+            values = torch.from_numpy(table[ids])
+        return values.to(device=rgb.device, non_blocking=True).float()
 
     def _dino(self, rgb):
         return self._feature(self.dino, rgb)
@@ -193,21 +199,6 @@ def _pack_root(root):
             "keys": [_key_dict(k) for k in root.snapshot.keys],
             "reference_frame": root.latent.reference_frame, "interface": root.latent.interface,
             "fixed.reference_frame": root.snapshot.fixed.reference_frame, "fixed.interface": root.snapshot.fixed.interface}
-
-
-def _unpack_roots(blob, indices, device, keys=None):
-    _, _, RootSnapshot, SampleKey, DynamicState, RootConditions, StructuredLatent, StepRoot, _ = _ref_imports()
-    index = torch.as_tensor(indices, dtype=torch.long, device=device)
-    def t(name): return blob[name].index_select(0, index)
-    latent = StructuredLatent(t("latent.values"), blob["reference_frame"], blob["interface"])
-    state = DynamicState(*(t(f"state.{f.name}") for f in fields(DynamicState)))
-    fixed_vals = {f.name: (t(f"fixed.{f.name}") if torch.is_tensor(blob.get(f"fixed.{f.name}")) else blob.get(f"fixed.{f.name}")) for f in fields(RootConditions)}
-    # Dataclass field defaults are not exposed on the class; strings are metadata.
-    fixed_vals.update(reference_frame=blob["fixed.reference_frame"], interface=blob["fixed.interface"])
-    fixed = RootConditions(**fixed_vals)
-    if keys is None:
-        keys = tuple(SampleKey(**{k: tuple(v) if k == "view_ids" else v for k, v in blob["keys"][i].items()}) for i in indices)
-    return StepRoot(latent, state, RootSnapshot(fixed, keys), t("rotation_ok"))
 
 
 def build_root_cache(dataset_dir, geometry_ckpt_path, out_dir, *, visual_cache_dir=None, gpus=(4,), batch_size=32):
@@ -270,83 +261,149 @@ def build_root_cache(dataset_dir, geometry_ckpt_path, out_dir, *, visual_cache_d
 
 class CachedRootBank:
     def __init__(self, cache_dir, device="cuda"):
-        self.cache_dir = Path(cache_dir); self.device = torch.device(device if device != "cuda" or torch.cuda.is_available() else "cpu")
+        self.cache_dir = Path(cache_dir)
+        self.device = torch.device(device if device != "cuda" or torch.cuda.is_available() else "cpu")
         self.manifest = json.loads((self.cache_dir / "manifest.json").read_text())
-        if _sha(self.cache_dir / "roots.pt") != self.manifest["roots_sha256"]: raise ValueError("root cache hash mismatch")
-        self.blob = torch.load(self.cache_dir / "roots.pt", map_location="cpu", weights_only=False)
-        self.frame_to_pos = {int(f): i for i, f in enumerate(self.blob["frame_ids"])}
-        self.blob = {k: (v.to(self.device) if torch.is_tensor(v) else v) for k,v in self.blob.items()}
+        if _sha(self.cache_dir / "roots.pt") != self.manifest["roots_sha256"]:
+            raise ValueError("root cache hash mismatch")
+        self.blob = blob = torch.load(self.cache_dir / "roots.pt", map_location="cpu", weights_only=False)
+        _, _, self.snapshot, self.key, self.state, self.conditions, self.latent, self.root, self.teacher = _ref_imports()
+        ids = self.frame_ids = np.asarray(blob["frame_ids"], dtype=np.int64)
+        if ids.ndim != 1 or not len(ids) or ids.min() < 0 or np.unique(ids).size != ids.size:
+            raise ValueError("invalid root cache frame IDs")
+        self._positions = np.full(int(ids.max()) + 1, -1, dtype=np.int64)
+        self._positions[ids] = np.arange(len(ids))
+        self.keys = tuple(self.key(**{**key, "view_ids": tuple(key["view_ids"])}) for key in blob["keys"])
+        if len(self.keys) != len(ids):
+            raise ValueError("root cache key count mismatch")
+        self.blob = blob = {k: v.to(self.device) if torch.is_tensor(v) else v for k, v in blob.items()}
+        self._latent = blob["latent.values"]
+        self._rotation_ok = blob["rotation_ok"]
+        self._latent_tags = blob["reference_frame"], blob["interface"]
+        self._state = tuple(blob[f"state.{f.name}"] for f in fields(self.state))
+        self._fixed = tuple(blob.get(f"fixed.{f.name}") for f in fields(self.conditions))
+        self._fixed_names = tuple(f.name for f in fields(self.conditions))
+        self._visual = self._latent[:, :8]
+        self._datasets = WeakKeyDictionary()
+
+    def _lookup(self, ids):
+        ids = np.asarray(ids, dtype=np.int64).reshape(-1)
+        if not ids.size or ids.min() < 0 or ids.max() >= len(self._positions):
+            raise KeyError("frame out of root cache bounds")
+        pos = self._positions[ids]
+        if (pos < 0).any():
+            raise KeyError("frame is absent from root cache")
+        return pos
+
+    def _index(self, pos):
+        return torch.from_numpy(pos).to(self.device, non_blocking=True)
+
+    def _gather(self, pos, keys):
+        index = self._index(pos)
+        latent = self.latent(self._latent.index_select(0, index), *self._latent_tags)
+        state = self.state(*(table.index_select(0, index) for table in self._state))
+        fixed = self.conditions(**{
+            name: table.index_select(0, index) if torch.is_tensor(table) else table
+            for name, table in zip(self._fixed_names, self._fixed, strict=True)
+        })
+        return self.root(latent, state, self.snapshot(fixed, keys),
+                         self._rotation_ok.index_select(0, index))
 
     def gather_root(self, frame_ids, keys=None):
-        ids = [int(x) for x in torch.as_tensor(frame_ids).flatten().tolist()]
-        try: pos = [self.frame_to_pos[x] for x in ids]
-        except KeyError as e: raise KeyError(f"frame is absent from root cache: {e.args[0]}")
-        if keys is not None:
+        pos = self._lookup(frame_ids)
+        cached = tuple(self.keys[i] for i in pos)
+        if keys is None:
+            keys = cached
+        else:
             keys = tuple(keys)
-            if len(keys) != len(pos):
-                raise ValueError("key count does not match frame count")
-            cached_keys = self.blob["keys"]
-            for p_idx, req in zip(pos, keys, strict=True):
-                ck = cached_keys[p_idx]
-                if (
-                    ck["parent"] != req.parent
-                    or ck["root"] != req.root
-                    or ck["interface"] != req.interface
-                    or ck["reference_frame"] != req.reference_frame
+            identity = lambda key: (key.parent, key.root, key.interface, key.reference_frame)
+            if len(keys) != len(cached) or any(identity(a) != identity(b) for a, b in zip(keys, cached)):
+                raise ValueError("root cache key identity mismatch")
+        return self._gather(pos, keys)
+
+    def bind(self, dataset, *, with_history):
+        """Validate the dataset's immutable frame/key relationships once per fold."""
+        plans = self._datasets.get(dataset)
+        if plans is None:
+            check_cache_dataset(self, dataset)
+            frames = dataset.frames
+            episodes, ticks = frames["episode_idx"], frames["step_in_ep"]
+            if self.frame_ids.max() >= len(ticks):
+                raise ValueError("cached frame is outside the dataset")
+            for frame, key in zip(self.frame_ids, self.keys, strict=True):
+                ep = dataset.manifest["episodes"][int(episodes[frame])]
+                expected = self.key(ep["parent_id"], 0, f'{ep["episode_uid"]}@{int(ticks[frame])}',
+                                    "observed", 0, "D293_OSC", "world", (0, 1), "LIBERO_Spatial_v1")
+                if key != expected:
+                    raise ValueError(f"root cache key identity mismatch at frame {frame}")
+            plans = {}
+            self._datasets[dataset] = plans
+        if with_history in plans:
+            return plans[with_history]
+        frames, windows = dataset.frames, dataset.windows
+        episodes, ticks = frames["episode_idx"], frames["step_in_ep"]
+        plans_by_horizon = {}
+        for h, rows in dataset.pools.items():
+            if not len(rows):
+                continue
+            roots = windows["root_frame_idx"][rows]
+            ends = (2,) if h == 2 else (2, h)
+            ids = [roots]
+            for end in ends:
+                future = windows["post_frame_idx"][rows, end - 1]
+                if future.min() < 0 or future.max() >= len(ticks):
+                    raise ValueError(f"future endpoint outside the dataset at H{h}, end={end}")
+                if not ((episodes[roots] == episodes[future]) & (ticks[future] == ticks[roots] + end)).all():
+                    raise ValueError(f"future endpoint frame mismatch at H{h}, end={end}")
+                ids.append(future)
+            if with_history and dataset.lag:
+                prev = roots - dataset.lag
+                if dataset.lag == 2 and "prev_frame_idx" in windows and not np.array_equal(
+                    prev, windows["prev_frame_idx"][rows]
                 ):
-                    raise ValueError(f"root cache key identity mismatch: cached={ck} requested={req}")
-        return _unpack_roots(self.blob, pos, self.device, keys)
+                    raise ValueError("lag=2 predecessor does not match the replay manifest")
+                if (prev < 0).any() or not ((episodes[prev] == episodes[roots]) &
+                                            (ticks[prev] == ticks[roots] - dataset.lag)).all():
+                    raise ValueError("predecessor is outside the observation episode")
+                ids.append(prev)
+            for name in ("parent_id", "episode_uid"):
+                expected = np.asarray([ep[name] for ep in dataset.manifest["episodes"]])
+                if not np.array_equal(windows[name][rows], expected[episodes[roots]]):
+                    raise ValueError(f"root cache window {name} mismatch")
+            table = np.full((len(ids), len(windows["root_frame_idx"])), -1, dtype=np.int64)
+            for column, frame_ids in zip(table, ids, strict=True):
+                column[rows] = self._lookup(frame_ids)
+            plans_by_horizon[h] = ends, table
+        plans[with_history] = plans_by_horizon
+        return plans_by_horizon
 
     def gather_future(self, dataset, h, k, records):
-        from exwm_joint.data import FutureTeacher
-        rows = np.asarray(k, dtype=np.int64); out={}
-        cached_keys = self.blob["keys"]
-        root_frames = dataset.windows["root_frame_idx"][rows]
-        ep_ids = dataset.frames["episode_idx"]
-        ticks = dataset.frames["step_in_ep"]
-        for end in sorted({2, int(h)}):
-            ids = dataset.windows["post_frame_idx"][rows, end-1]
-            pos = [self.frame_to_pos[int(i)] for i in ids]
-            for bi, (rf, pf, p_idx) in enumerate(zip(root_frames, ids, pos, strict=True)):
-                if int(ep_ids[pf]) != int(ep_ids[rf]) or int(ticks[pf]) != int(ticks[rf]) + end:
-                    raise ValueError(f"future endpoint frame mismatch at batch {bi}, end={end}")
-                ck = cached_keys[p_idx]
-                obs_k = records.observed[bi]
-                expected_root = f"{obs_k.root.rsplit('@', 1)[0]}@{int(ticks[pf])}"
-                if (
-                    ck["parent"] != obs_k.parent
-                    or ck["root"] != expected_root
-                    or ck["interface"] != obs_k.interface
-                    or ck["reference_frame"] != obs_k.reference_frame
-                ):
-                    raise ValueError(f"future teacher cache identity mismatch: cached={ck} expected_parent={obs_k.parent} expected_root={expected_root}")
-            index = torch.tensor(pos, device=self.device)
-            values = self.blob["latent.values"][:, :8].index_select(0, index)
-            out[end] = FutureTeacher(records.keys[end-1], values)
-        return out
+        rows = np.asarray(k, dtype=np.int64)
+        if (h not in dataset.pools or rows.ndim != 1 or not rows.size or rows.min() < 0
+                or rows.max() >= len(dataset._pool_index) or not (dataset._pool_index[rows] == h).all()):
+            raise ValueError("future rows are outside the selected horizon pool")
+        ends, table = self.bind(dataset, with_history=False)[h]
+        if records.observed != tuple(self.keys[i] for i in table[0, rows]):
+            raise ValueError("future teacher cache identity mismatch")
+        return self._gather_future(ends, table[1:1 + len(ends), rows], records)
+
+    def _gather_future(self, ends, positions, records):
+        values = self._visual.index_select(0, self._index(positions.reshape(-1)))
+        return {end: self.teacher(records.keys[end - 1], value)
+                for end, value in zip(ends, values.reshape(len(ends), -1, *values.shape[1:]), strict=True)}
 
 
 def cached_batch(bank, ds, h, rows, *, with_history=True):
     rows = np.asarray(rows, dtype=np.int64)
-    records = ds.records(h, rows).to(bank.device)
-    frames = ds.windows["root_frame_idx"][rows]
-    root = bank.gather_root(frames, records.observed)
+    records = records_to(ds.records(h, rows), bank.device)
+    ends, table = bank.bind(ds, with_history=bool(with_history and ds.lag))[h]
+    positions = table[:, rows]
+    root = bank._gather(positions[0], records.observed)
     history = ()
     if with_history and ds.lag:
-        prev = frames - ds.lag
-        if ds.lag == 2 and "prev_frame_idx" in ds.windows:
-            if not np.array_equal(prev, ds.windows["prev_frame_idx"][rows]):
-                raise ValueError("lag=2 predecessor does not match the replay manifest")
-        ticks = ds.frames["step_in_ep"]
-        episodes = ds.frames["episode_idx"]
-        if (prev < 0).any() or not (
-            (episodes[prev] == episodes[frames]) & (ticks[prev] == ticks[frames] - ds.lag)
-        ).all():
-            raise ValueError("predecessor is outside the observation episode")
-        keys = tuple(replace(key, root=f"{key.root.rsplit('@', 1)[0]}@{ticks[i]}")
-                     for key, i in zip(records.observed, prev, strict=True))
-        history = (bank.gather_root(prev, keys),)
-    return root, history, records, bank.gather_future(ds, h, rows, records)
+        prev = positions[-1]
+        history = (bank._gather(prev, tuple(bank.keys[i] for i in prev)),)
+    return root, history, records, bank._gather_future(ends, positions[1:1 + len(ends)], records)
 
 
 def verify_visual_cache_equivalence(dataset_dir, cache_dir, device="cuda", n_samples=16):

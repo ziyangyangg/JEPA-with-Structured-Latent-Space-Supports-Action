@@ -4,13 +4,41 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import replace
+from dataclasses import fields, replace
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
 import torch
 
 from . import SCHEMA_VERSION, sha256_file
+
+
+def records_to(records, device):
+    """Mirror PhysicalRecords.to, allowing CUDA copies to share a stream barrier."""
+    def move(tensor):
+        return tensor.to(device, non_blocking=True)
+
+    def label(value):
+        return replace(value, values=move(value.values), valid=move(value.valid))
+
+    query = records.query
+    boundary = records.boundary
+    events = records.events
+    boundary_values = {}
+    for field in fields(boundary):
+        value = getattr(boundary, field.name)
+        boundary_values[field.name] = move(value) if torch.is_tensor(value) else label(value)
+    return replace(
+        records,
+        query=replace(query, u=move(query.u), dt_s=move(query.dt_s), known=move(query.known)),
+        prefix=move(records.prefix),
+        boundary=replace(boundary, **boundary_values),
+        events=replace(events, **{
+            name: label(value) for name in ("edges", "dual", "global_events")
+            if (value := getattr(events, name)) is not None
+        }) if events is not None else None,
+    )
 
 
 class _LiberoBank:
@@ -131,7 +159,7 @@ class LiberoDataset:
         return self._train_arm_mean.clone(), self._train_arm_scale.clone()
 
     def draw(self, seed, step, global_batch, short_period=4):
-        if short_period not in (4, 16): raise ValueError("unknown prefix schedule")
+        if short_period < 1: raise ValueError("short period must be positive")
         h = 2 if step % short_period == short_period - 1 else 8
         groups = self.groups[h]
         if not 0 < global_batch <= len(groups): raise ValueError("batch exceeds distinct mother groups")
@@ -144,71 +172,102 @@ class LiberoDataset:
         w = self.windows
         return SampleKey(str(w["parent_id"][row]), 0, str(w["episode_uid"][row]) + "@" + str(int(self.frames["step_in_ep"][int(w["root_frame_idx"][row])])), "observed", 0, "D293_OSC", "world", (0, 1), "LIBERO_Spatial_v1")
 
+    @cached_property
+    def _finger_gap(self):
+        # The legacy 1-D norm uses a dot product. An axis-wise reduction can
+        # round differently, so evaluate the same scalar norm once per frame.
+        fingers = self.frames["finger_pos"]
+        delta = fingers[:, 0] - fingers[:, 1]
+        return np.fromiter(map(np.linalg.norm, delta), dtype=np.float32, count=len(delta))
+
     def records(self, h, k):
         from exwm_core.model import decoder as d
         from exwm_core.model.predictor_data import PhysicalRecords, _storage
         from exwm_core.model.predictor_supervision import EventTargets, TrajectoryFamily
         from exwm_core.model.predictor_v9 import CommandBatch
+
         k = np.asarray(k, dtype=np.int64)
-        if h not in (2, 8) or k.ndim != 1 or len(k) == 0 or (k < 0).any() or (k >= len(self._pool_index)).any() or not (self._pool_index[k] == h).all():
+        if (h not in (2, 8) or k.ndim != 1 or not len(k) or k.min() < 0
+                or k.max() >= len(self._pool_index) or not (self._pool_index[k] == h).all()):
             raise ValueError("Requested roots are outside the selected LIBERO horizon pool")
-        w, fr = self.windows, self.frames; b = len(k); roots = w["root_frame_idx"][k].astype(np.int64)
-        u = np.stack([fr["actions"][r:r+h] for r in roots]).astype("<f4")
-        if (np.abs(u[..., :6]) > 1 + 1e-6).any(): raise ValueError("OSC arm command outside [-1,1]")
+
+        fr = self.frames
+        b = len(k)
+        frames = self.windows["root_frame_idx"][k, None] + np.arange(h + 1)
+        issued = frames[:, :-1]
+        u = fr["actions"][issued].astype("<f4", copy=False)
+        if (np.abs(u[..., :6]) > 1 + 1e-6).any():
+            raise ValueError("OSC arm command outside [-1,1]")
         u[..., 6] = np.where(u[..., 6] >= 0, 1., -1.)
-        elapsed = torch.full((b, 1, h), 50_000_000, dtype=torch.int64)
-        query = CommandBatch.from_ns(torch.from_numpy(u[:, None].copy()), elapsed, ("issued",) * b)
-        observed = tuple(self._key(int(i)) for i in k)
-        keys = []
-        for step in range(1, h+1):
-            keys.append(tuple(replace(key, branch="issued", horizon=step, command_digest=hashlib.sha256(np.ascontiguousarray(u[i, :step], dtype="<f4").tobytes()).hexdigest()) for i, key in enumerate(observed)))
+        query = CommandBatch.from_ns(
+            torch.from_numpy(u[:, None]), torch.full((b, 1, h), 50_000_000, dtype=torch.int64),
+            ("issued",) * b,
+        )
+        observed = tuple(self._key(i) for i in k)
+        prefixes = [[] for _ in range(h)]
+        for key, commands in zip(observed, u, strict=True):
+            digest = hashlib.sha256()
+            for step, command in enumerate(commands, 1):
+                digest.update(command.tobytes())
+                prefixes[step - 1].append(
+                    replace(key, branch="issued", horizon=step, command_digest=digest.hexdigest())
+                )
+        keys = tuple(map(tuple, prefixes))
+
         t = _storage(b, 1, h)
-        for bi, root in enumerate(roots):
-            frame_ids = root + np.arange(h+1)
-            for ti, fi in enumerate(frame_ids):
-                # Environment objects occupy source slots [0:5], with exact
-                # per-object validity; unsupported slots remain unknown.
-                count = int(fr["obj_valid"][fi].sum())
-                if count:
-                    t.position.values[bi,0,ti,:count] = torch.from_numpy(fr["obj_pos"][fi,:count].copy())
-                    t.position.valid[bi,0,ti,:count] = True
-                    t.rotation.values[bi,0,ti,:count] = torch.from_numpy(fr["obj_rot"][fi,:count].copy())
-                    t.rotation.valid[bi,0,ti,:count] = True
-                    t.velocity.values[bi,0,ti,:count] = torch.from_numpy(fr["obj_vel"][fi,:count].copy())
-                    t.velocity.valid[bi,0,ti,:count] = True
-                    t.omega.values[bi,0,ti,:count] = torch.from_numpy(fr["obj_omega"][fi,:count].copy())
-                    t.omega.valid[bi,0,ti,:count] = True
-                    t.trajectory_family[bi,:count] = int(TrajectoryFamily.ORIGIN)
-                t.position.values[bi,0,ti,16] = torch.from_numpy(fr["tcp_pos"][fi].copy()); t.position.valid[bi,0,ti,16] = True
-                t.rotation.values[bi,0,ti,16] = torch.from_numpy(fr["tcp_rot"][fi].copy()); t.rotation.valid[bi,0,ti,16] = True
-                t.omega.values[bi,0,ti,16] = torch.from_numpy(fr["tcp_omega"][fi].copy()); t.omega.valid[bi,0,ti,16] = True
-                world_f = fr["finger_pos"][fi]
-                for j in range(2):
-                    slot = 17+j
-                    t.position.values[bi,0,ti,slot] = torch.from_numpy(world_f[j].copy()); t.position.valid[bi,0,ti,slot] = True
-                    t.rotation.values[bi,0,ti,slot] = torch.from_numpy(fr["tcp_rot"][fi].copy()); t.rotation.valid[bi,0,ti,slot] = True
-                    t.omega.values[bi,0,ti,slot] = torch.from_numpy(fr["tcp_omega"][fi].copy()); t.omega.valid[bi,0,ti,slot] = True
-                if count:
-                    rel = (fr["obj_pos"][fi,:count] - fr["tcp_pos"][fi]) @ fr["tcp_rot"][fi]
-                    t.relative.values[bi,0,ti,:count] = torch.from_numpy(rel.copy()); t.relative.valid[bi,0,ti,:count] = True
-                t.finger_gap.values[bi,0,ti,0] = float(np.linalg.norm(world_f[0]-world_f[1])); t.finger_gap.valid[bi,0,ti,0] = True
-            t.trajectory_family[bi,16:19] = int(TrajectoryFamily.ORIGIN)
+        counts = fr["obj_valid"][frames].sum(-1)
+        slots = np.arange(fr["obj_valid"].shape[-1])
+        # The source format packs occupied object slots first. Preserve the
+        # legacy count-based mask and leave all unsupported values at zero.
+        obj = slots < counts[..., None]
+        pos = fr["obj_pos"][frames]
+        tcp = fr["tcp_pos"][frames]
+        rotation = fr["tcp_rot"][frames]
+        fingers = fr["finger_pos"][frames]
+        origin = int(TrajectoryFamily.ORIGIN)
+        family = t.trajectory_family[:, :len(slots)]
+        family.masked_fill_(torch.from_numpy(obj.any(axis=1)), origin)
+        t.trajectory_family[:, 16:19] = origin
+
+        def objects(label, values):
+            valid = obj[(...,) + (None,) * (values.ndim - obj.ndim)]
+            label.values[:, 0, :, :len(slots)] = torch.from_numpy(np.where(valid, values, 0))
+            label.valid[:, 0, :, :len(slots)] = torch.from_numpy(
+                obj[(...,) + (None,) * (label.valid.ndim - 4)]
+            )
+
+        def hand(label, values):
+            label.values[:, 0, :, 16:19] = torch.from_numpy(values)
+            label.valid[:, 0, :, 16:19] = True
+
+        objects(t.position, pos)
+        objects(t.rotation, fr["obj_rot"][frames])
+        objects(t.velocity, fr["obj_vel"][frames])
+        objects(t.omega, fr["obj_omega"][frames])
+        rel = np.zeros_like(pos)
+        # Preserve the original matrix shape for each occupied body count.
+        for count in range(1, len(slots) + 1):
+            take = counts == count
+            rel[take, :count] = (pos[take, :count] - tcp[take, None]) @ rotation[take]
+        objects(t.relative, rel)
+        hand(t.position, np.concatenate((tcp[..., None, :], fingers), axis=2))
+        hand(t.rotation, rotation[..., None, :, :])
+        hand(t.omega, fr["tcp_omega"][frames][..., None, :])
+        t.finger_gap.values[:, 0, :, 0] = torch.from_numpy(self._finger_gap[frames])
+        t.finger_gap.valid[:] = True
+
         # This offline replay explicitly has no defensible empty-grasp label.
-        ev = np.zeros((b, 1, h, 6), np.float32); valid = np.zeros((b, 1, h, 6), np.bool_)
-        for bi, root in enumerate(roots):
-            for j in range(h):
-                fi = root + j
-                ev[bi,0,j] = fr["events"][fi]
-                valid[bi,0,j] = fr["event_valid"][fi]
-        event_label = d.Label(torch.from_numpy(ev), torch.from_numpy(valid))
-        events = EventTargets("D293_V1", global_events=event_label, receipts=tuple(keys))
-        return PhysicalRecords(observed, query, tuple(keys), torch.ones((b,1,h), dtype=torch.bool), t, events)
+        event_values = fr["events"][issued].astype(np.float32, copy=False)
+        event_valid = fr["event_valid"][issued].astype(np.bool_, copy=False)
+        event_label = d.Label(torch.from_numpy(event_values[:, None]), torch.from_numpy(event_valid[:, None]))
+        events = EventTargets("D293_V1", global_events=event_label, receipts=keys)
+        return PhysicalRecords(observed, query, keys, torch.ones((b, 1, h), dtype=torch.bool), t, events)
 
     @torch.no_grad()
     def batch(self, net, h, k, device, *, with_history=True):
         from exwm_core.bridge.routes import observed as observe
         from exwm_joint.data import FutureTeacher
-        k = np.asarray(k, dtype=np.int64); records = self.records(h, k).to(device)
+        k = np.asarray(k, dtype=np.int64); records = records_to(self.records(h, k), device)
         roots = self.windows["root_frame_idx"][k]
         root_window = self.bank.window(roots, device)
         _, root, _ = observe(net, root_window, records.observed, decode=False)

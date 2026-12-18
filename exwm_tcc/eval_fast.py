@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
+from copy import copy
+from dataclasses import replace
 import json
 import math
 from pathlib import Path
@@ -14,10 +17,10 @@ from . import atomic_write_json, sha256_file
 from .cache import cached_batch
 from .dataset import LiberoDataset
 from .train_fast import (
-    MODES, CompileTrial, TaskTable, _adamw, _cached_predictor, _check_world_blob,
-    _configure_precision, _draw, _install_head, _joint_terms, _json_digest, _load,
+    MODES, VARIANTS, CompileTrial, TaskTable, _adamw, _cached_predictor, _check_world_blob,
+    _compile_submodules, _configure_precision, _draw, _install_head, _joint_terms, _json_digest, _load,
     _make_joint, _manifest, _neural_amp, _restore_rng, _rng_state, _root_bank,
-    _set_center, _update, _world, _world_state,
+    _resume_plan, _set_center, _set_step_lr, _update, _world, _world_state,
 )
 
 
@@ -28,8 +31,8 @@ def _heads(entries):
         if not sep or not path or mode not in MODES or mode in heads:
             raise ValueError(f"expected one MODE=PATH per arm, got {item!r}")
         heads[mode] = path
-    if set(heads) != set(MODES):
-        raise ValueError("evaluation requires M00, M10, M01 and M11 checkpoints")
+    if len(heads) not in (0, 1, 4):
+        raise ValueError("provide zero, one, or all four head checkpoints")
     return heads
 
 
@@ -51,7 +54,8 @@ def _check_head(ds, blob, words, dyn_sha, dyn_state, root_cache_sha=None):
                 raise ValueError(f"head changed frozen dynamics tensor: {head_key}")
 
 
-def _load_heads(paths, ds, device, words, world, dynamics_path, dynamics_blob, root_cache_sha=None):
+def _load_heads(paths, ds, device, words, world, dynamics_path, dynamics_blob,
+                root_cache_sha=None, variant=None):
     heads, info = {}, {}
     digest = sha256_file(dynamics_path)
     dyn_state = _world_state(dynamics_blob)
@@ -59,17 +63,22 @@ def _load_heads(paths, ds, device, words, world, dynamics_path, dynamics_blob, r
     for mode, path in paths.items():
         blob = _load(path)
         _check_head(ds, blob, words, digest, dyn_state, root_cache_sha)
-        match = ({k: v for k, v in blob["config"].items() if k != "mode"},
-                 blob["step"], blob["meta"], blob["state"]["arm_center"].tolist(),
+        cfg = {"variant": "main", **blob["config"]}
+        if variant is not None and variant != cfg["variant"]:
+            raise ValueError(f"{mode} checkpoint variant is {cfg['variant']!r}, expected {variant!r}")
+        match = ({k: v for k, v in cfg.items() if k != "mode"},
+                 blob["step"], _resume_plan(blob["meta"]), blob["state"]["arm_center"].tolist(),
                  blob["state"]["arm_scale"].tolist())
         if paired is not None and match != paired:
             raise ValueError("the four heads differ in training plan, step, scale or config")
         paired = match
-        net = _make_joint(world, ds, device, mode, words, blob["meta"]["seed"])
+        net = _make_joint(world, ds, device, mode, words, blob["meta"]["seed"], cfg["variant"])
         _install_head(net, blob)
         _set_center(net.physics, ds)
         heads[mode] = net.eval().requires_grad_(False)
         info[mode] = {"checkpoint": str(path), "sha256": sha256_file(path), "step": blob["step"]}
+        if cfg["variant"] != "main":
+            info[mode]["variant"] = cfg["variant"]
     return heads, info
 
 
@@ -116,18 +125,51 @@ def _libero_physical(world, records, teachers):
     }
 
 
+def _frozen_variant(net, root, past, lang, records, on, measure):
+    # no_contact only changes loss weights. no_goal_gradient only detaches
+    # a tensor during the forward, so switching to main in the off view has
+    # no additional effect on inference and permits M00/M01 configuration.
+    off = copy(net)
+    off.cfg = replace(net.cfg, mode="M0" + net.cfg.mode[2], variant="main")
+    masked = measure(off.generate(root, lang, past), records)
+    if on.keys() != masked.keys():
+        raise ValueError("inconsistent frozen-query supervision")
+    rows = {}
+    for key, metrics in on.items():
+        rows[key] = {}
+        for name, value in metrics.items():
+            if name.startswith("goal_"):
+                continue
+            other = masked[key][name]
+            if (value is None) != (other is None):
+                raise ValueError("inconsistent frozen-query support")
+            rows[key][name] = None if value is None else [value, other]
+    return rows
+
+
+def _single_policy(mode, rows, average):
+    if any(value is not None and not math.isfinite(value)
+           for row in rows.values() for value in row.values()):
+        raise FloatingPointError("nonfinite policy metric")
+    return {name: {**entry, "windows": sum(row[name] is not None for row in rows.values()),
+                   mode: {"mean": entry["mean"]}}
+            if entry["parents"] else None for name, entry in average(rows).items()}
+
+
 @torch.no_grad()
 def evaluate(a, ds, device, world, bank, words, heads):
     from exwm_joint.code import World
-    from exwm_joint.compare import measure, summarize
     from exwm_joint.evaluate import average, physical_metrics
-    from tools import frozen_query
 
     result = {
         "split": ds.split, "lag": ds.lag, "per_parent": a.per_parent,
-        "selection_seed": a.seed, "roots": {}, "physical": {}, "policy": {},
-        "frozen_query": {}, "workspace_center": ds.center.tolist(),
+        "selection_seed": a.seed, "roots": {}, "physical": {}, "workspace_center": ds.center.tolist(),
     }
+    if heads:
+        from exwm_joint.compare import measure, summarize
+        from tools import frozen_query
+
+        result.update(policy={}, frozen_query={})
     for h in (2, 8):
         groups = ds.groups[h]
         if not groups:
@@ -136,12 +178,11 @@ def evaluate(a, ds, device, world, bank, words, heads):
         selected = np.concatenate([rng.permutation(group)[:a.per_parent or len(group)]
                                    for group in groups])
         actual = {}
-        scores = {mode: {} for mode in MODES}
-        frozen = {mode: {} for mode in ("M10", "M11")}
+        scores = {mode: {} for mode in heads}
+        frozen = {mode: {} for mode in ("M10", "M11") if mode in heads}
         for row in selected:
             rows = np.array([row], dtype=np.int64)
-            root, past, records, future = cached_batch(bank, ds, h, rows)
-            lang = words.gather(ds, rows)
+            root, past, records, future = cached_batch(bank, ds, h, rows, with_history=bool(heads))
             roll = World.from_rollout(world.predictor(root, records.query, emit_code=True))
             k = records.observed[0]
             try:
@@ -155,14 +196,25 @@ def evaluate(a, ds, device, world, bank, words, heads):
             if any(v is not None and not math.isfinite(v) for v in phys.values()):
                 raise FloatingPointError(f"nonfinite physical metric for {k.root} (H{h})")
             _insert_unique(actual, {(k.parent, k.root): phys})
+            if heads:
+                lang = words.gather(ds, rows)
             for mode, net in heads.items():
-                _insert_unique(scores[mode], measure(net.generate(root, lang, past), records))
+                on = measure(net.generate(root, lang, past), records)
+                _insert_unique(scores[mode], on)
                 if mode in frozen:
-                    _insert_unique(frozen[mode], frozen_query.score(net, root, past, lang, records))
+                    pair = (frozen_query.score(net, root, past, lang, records)
+                            if net.cfg.variant == "main"
+                            else _frozen_variant(net, root, past, lang, records, on, measure))
+                    _insert_unique(frozen[mode], pair)
         result["roots"][h] = {"windows": len(actual), "parents": len(groups)}
         result["physical"][h] = average(actual)
-        result["policy"][h] = summarize(scores, seed=a.seed)
-        result["frozen_query"][h] = {mode: frozen_query.summarize(rows) for mode, rows in frozen.items()}
+        if heads:
+            if len(heads) == 4:
+                result["policy"][h] = summarize(scores, seed=a.seed)
+            else:
+                mode, rows = next(iter(scores.items()))
+                result["policy"][h] = _single_policy(mode, rows, average)
+            result["frozen_query"][h] = {mode: frozen_query.summarize(rows) for mode, rows in frozen.items()}
     return result
 
 
@@ -202,6 +254,8 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
     """
     saved = _load(checkpoint, require_sha=True)
     meta = saved["meta"]
+    if a.variant is not None and a.variant != saved["config"].get("variant", "main"):
+        raise ValueError("resume checkpoint variant mismatch")
     ds = LiberoDataset(a.dataset, split=meta["split"], lag=meta["lag"], verify_sha=False)
     dyn_sha = sha256_file(a.dynamics)
     _check_head(ds, saved, words, dyn_sha, _world_state(dynamics_blob))
@@ -215,7 +269,7 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
     if a.batch_manifest and not Path(a.batch_manifest).is_file():
         raise ValueError("--batch-manifest does not exist")
     manifest = _manifest(ds, path if path and Path(path).is_file() else None,
-                         meta["seed"], meta["steps"], meta["batch_size"])
+                         meta["seed"], meta["steps"], meta["batch_size"], meta.get("short_period", 4))
     if _json_digest(manifest) != meta["batch_manifest_sha256"]:
         raise ValueError("resume batch manifest hash mismatch; provide the original --batch-manifest")
     h, rows = _draw(manifest, step)
@@ -224,7 +278,8 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
     def restore(blob):
         world = (_cached_predictor(ds, device, a.dynamics, dynamics_blob) if use_bank is not None
                  else _world(ds, device, blob=dynamics_blob))
-        net = _make_joint(world, ds, device, blob["config"]["mode"], words, meta["seed"])
+        net = _make_joint(world, ds, device, blob["config"]["mode"], words, meta["seed"],
+                          blob["config"].get("variant", "main"))
         _install_head(net, blob)
         _set_center(net.physics, ds)
         params = [p for p in net.parameters() if p.requires_grad]
@@ -237,7 +292,10 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
 
     def advance(world, net, params, opt):
         amp = (net.blocks, net.text, net.to_z, net.time, net.action_embed, net.read, net.drive, net.physics.blocks)
-        with _neural_amp(device, meta["precision"], amp):
+        targeted = (_compile_submodules(world.predictor, net)
+                    if meta.get("compile_submodules") else nullcontext())
+        _set_step_lr(opt, meta, step + 1)
+        with _neural_amp(device, meta["precision"], amp), targeted:
             trial = CompileTrial(net, meta["compile"] and saved.get("compile_status") != "fallback_eager",
                                  lambda event: print(json.dumps(event), flush=True))
             try:
@@ -271,28 +329,30 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
         def compare(x, y):
             return {
                 "step_match": x["step"] == y["step"] == step + 1,
-                "loss_abs_diff": abs(x["loss"] - y["loss"]),
+                "loss_abs_diff": None if y["loss"] is None else abs(x["loss"] - y["loss"]),
                 "parameter_max_abs_diff": _compare_state(x["state"], y["state"]),
                 "optimizer_max_abs_diff": _compare_optimizer(x["optimizer"], y["optimizer"]),
             }
 
         def passes(row):
-            return row["step_match"] and all(v <= a.resume_atol for k, v in row.items() if k != "step_match")
+            return row["step_match"] and all(v is None or v <= a.resume_atol
+                                             for k, v in row.items() if k != "step_match")
 
         differences = compare(direct, resumed)
         result = {
             "checkpoint": str(checkpoint), "checkpoint_step": step,
             "next_step": resumed["step"], "horizon": h, "batch_rows": rows.tolist(),
-            "last_logged_train_loss": saved["last_train"]["loss"],
+            "last_logged_train_loss": saved["last_train"].get("loss"),
             "direct_next_loss": direct["loss"], "restored_next_loss": resumed["loss"],
             "replay": differences, "atol": a.resume_atol, "consistent": passes(differences),
         }
         if a.resume_reference_ckpt:
             reference = _load(a.resume_reference_ckpt, require_sha=True)
-            if (reference["step"] != step + 1 or reference["meta"] != meta
-                    or reference["config"] != saved["config"]):
+            if (reference["step"] != step + 1
+                    or _resume_plan(reference["meta"]) != _resume_plan(meta)
+                    or {"variant": "main", **reference["config"]} != {"variant": "main", **saved["config"]}):
                 raise ValueError("resume reference must be the next step of the same experiment")
-            comparative = compare(resumed, {**reference, "loss": reference["last_train"]["loss"]})
+            comparative = compare(resumed, {**reference, "loss": reference["last_train"].get("loss")})
             result["reference"] = {"checkpoint": str(a.resume_reference_ckpt), **comparative}
             result["consistent"] = result["consistent"] and passes(comparative)
         return result
@@ -306,8 +366,9 @@ def parser():
     p.add_argument("--root-cache", required=True)
     p.add_argument("--geometry", required=True)
     p.add_argument("--dynamics", required=True)
-    p.add_argument("--heads", nargs="+", metavar="MODE=PATH", default=[])
-    p.add_argument("--text-dir", required=True)
+    p.add_argument("--heads", nargs="*", metavar="MODE=PATH", default=[])
+    p.add_argument("--variant", choices=VARIANTS, help="assert the checkpoint variant (default: detect from checkpoint)")
+    p.add_argument("--text-dir", help="required for head evaluation and resume probes")
     p.add_argument("--split", choices=("train", "val"), default="val")
     p.add_argument("--per-parent", type=int, default=0, help="0 evaluates every eligible root")
     p.add_argument("--seed", type=int, default=71, help="parent sampling and policy bootstrap seed")
@@ -335,6 +396,11 @@ def main():
         paths = {} if a.resume_only else _heads(a.heads)
     except ValueError as exc:
         p.error(str(exc))
+    if a.check_resume and not a.resume_check_ckpt and "M10" not in paths:
+        p.error("--check-resume requires an M10 head or --resume-check-ckpt")
+    ckpt = a.resume_check_ckpt or (paths["M10"] if a.check_resume else None)
+    if (paths or ckpt) and not a.text_dir:
+        p.error("--text-dir is required for heads and resume checks")
     device = torch.device(a.device)
     if device.type == "cuda":
         torch.cuda.set_device(device if device.index is not None else 0)
@@ -351,15 +417,16 @@ def main():
         ):
             raise ValueError(f"dynamics checkpoint changed frozen geometry tensor: {name}")
     del geometry, geometry_state
-    words = TaskTable(ds, a.text_dir, device)
+    words = TaskTable(ds, a.text_dir, device) if paths or ckpt else None
     result = {}
-    if paths:
+    if not a.resume_only:
         world = _cached_predictor(ds, device, a.dynamics, dynamics)
-        heads, info = _load_heads(paths, ds, device, words, world, a.dynamics, dynamics, bank.manifest["roots_sha256"])
+        heads, info = _load_heads(paths, ds, device, words, world, a.dynamics, dynamics,
+                                  bank.manifest["roots_sha256"], a.variant) if paths else ({}, {})
         result = evaluate(a, ds, device, world, bank, words, heads)
-        result["heads"] = info
+        if heads:
+            result["heads"] = info
         del heads, world
-    ckpt = a.resume_check_ckpt or (paths["M10"] if a.check_resume else None)
     if ckpt:
         result["resume"] = check_resume(a, device, bank, words, dynamics, ckpt)
     result["geometry_sha256"] = bank.manifest["geometry_ckpt_sha256"]
