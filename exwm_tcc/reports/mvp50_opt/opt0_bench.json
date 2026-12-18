@@ -1,0 +1,263 @@
+{
+  "baseline_ref": "9df31d1343067234ffc8ab81deff84087b481b59",
+  "batch_size": 16,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "elapsed_seconds": 95.43482026644051,
+  "equivalence_pass": true,
+  "loss_atol": 1e-05,
+  "seed": 71,
+  "stages": {
+    "dynamics": {
+      "compiled": {
+        "compiled_modules": [
+          "predictor.blocks.0",
+          "predictor.blocks.1",
+          "predictor.blocks.2"
+        ],
+        "first_six_losses": [
+          0.888798177242279,
+          2.681069850921631,
+          1.7557179927825928,
+          0.8695069551467896,
+          1.7617859840393066,
+          1.1464793682098389
+        ],
+        "loss_ok": true,
+        "max_abs_loss_diff": 4.76837158203125e-07,
+        "ms_per_step": 247.02524184249341,
+        "peak_vram_mb": 383.78369140625,
+        "speedup_vs_legacy": 1.19258523795219,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 10.75812578573823
+      },
+      "eager": {
+        "compiled_modules": [],
+        "first_six_losses": [
+          0.888798177242279,
+          2.681070327758789,
+          1.7557176351547241,
+          0.8695070147514343,
+          1.7617861032485962,
+          1.1464797258377075
+        ],
+        "loss_ok": true,
+        "max_abs_loss_diff": 0.0,
+        "ms_per_step": 268.3726728428155,
+        "peak_vram_mb": 407.40869140625,
+        "speedup_vs_legacy": 1.0977222595069216,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 1.0893236165866256
+      },
+      "legacy": {
+        "compiled_modules": [],
+        "first_six_losses": [
+          0.888798177242279,
+          2.681070327758789,
+          1.7557176351547241,
+          0.8695070147514343,
+          1.7617861032485962,
+          1.1464797258377075
+        ],
+        "ms_per_step": 294.5986568229273,
+        "peak_vram_mb": 407.40869140625,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 2.3866635458543897
+      },
+      "published_baseline_ms_per_step": 307.82,
+      "same_gpu_2proc": {
+        "aggregate_steps_per_second": 6.462032017328537,
+        "passes_1_2x": true,
+        "throughput_multiplier": 1.7342328044863105
+      }
+    },
+    "joint_m10": {
+      "compiled": {
+        "compiled_modules": [
+          "predictor.blocks.0",
+          "predictor.blocks.1",
+          "predictor.blocks.2",
+          "joint.blocks.0",
+          "joint.blocks.1",
+          "joint.blocks.2",
+          "joint.to_z",
+          "joint.text",
+          "joint.time",
+          "joint.read",
+          "joint.drive"
+        ],
+        "first_six_losses": [
+          0.6712195873260498,
+          0.8725928068161011,
+          0.9962266087532043,
+          0.6658107042312622,
+          0.7070944309234619,
+          0.6464998126029968
+        ],
+        "loss_ok": true,
+        "max_abs_loss_diff": 5.960464477539062e-07,
+        "ms_per_step": 328.7817519158125,
+        "peak_vram_mb": 509.7001953125,
+        "speedup_vs_legacy": 1.3324435029022363,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 41.020735412836075
+      },
+      "eager": {
+        "compiled_modules": [],
+        "first_six_losses": [
+          0.671219527721405,
+          0.8725928068161011,
+          0.9962270855903625,
+          0.665810227394104,
+          0.7070944309234619,
+          0.6464996933937073
+        ],
+        "loss_ok": true,
+        "max_abs_loss_diff": 1.1920928955078125e-07,
+        "ms_per_step": 417.08205663599074,
+        "peak_vram_mb": 558.27685546875,
+        "speedup_vs_legacy": 1.0503523281400169,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 1.6569638838991523
+      },
+      "legacy": {
+        "compiled_modules": [],
+        "first_six_losses": [
+          0.671219527721405,
+          0.8725929260253906,
+          0.9962272047996521,
+          0.6658101677894592,
+          0.7070944309234619,
+          0.6464996933937073
+        ],
+        "ms_per_step": 438.0831092130393,
+        "peak_vram_mb": 558.27685546875,
+        "state_dict_keys_ok": true,
+        "warmup_seconds": 1.7695725606754422
+      },
+      "published_baseline_ms_per_step": 512.87,
+      "same_gpu_2proc": {
+        "aggregate_steps_per_second": 4.689015059441954,
+        "passes_1_2x": true,
+        "throughput_multiplier": 1.9557040445891827
+      }
+    }
+  },
+  "steps": 8,
+  "throughput_threshold": 1.2,
+  "timing": "FP32 eager AdamW, 2 CPU threads per process. Each timed pass starts from the checkpoint with fresh optimizer slots. Compile warmup and process startup are excluded.",
+  "warmup": 4,
+  "profiler_summary": {
+    "source_file": "profile_mvp.json",
+    "batch_size": 16,
+    "checkpoints": {
+      "dynamics_sha256": "4312a05e0eb7b43e2e6a4a6942686b4ef0a42142692428bcf169518ac7c45680",
+      "geometry_sha256": "c302cbea76efba16d168895690155dcc2957d0f8d048f582f7a08bd348d8283c",
+      "joint_m10_sha256": "fdb46b226949654f9a0b68e913a62b839f438300aa10b6a84acb41008a07d85d",
+      "roots_sha256": "5cfef1fc7ba21a99a174302e428ed17c4973087841d2c74dbf292e3fc5b36886"
+    },
+    "cuda": "13.2",
+    "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "elapsed_seconds": 321.1843906380236,
+    "manifest_sha256": "46780f9174590409be2beb922b133de07575b8e6e1c3a147ac6376f40bea647b",
+    "optimizer": "eager AdamW (fresh slots)",
+    "precision": "fp32",
+    "prof_steps": 12,
+    "profile_horizon_steps": {
+      "H2": 3,
+      "H8": 9
+    },
+    "seed": 71,
+    "steps": 24,
+    "timing_notes": {
+      "ab": "Same weights, RNG, fresh optimizer and warmup rows in A and B. Includes step scalar reads. Excludes preload, checkpoint I/O, validation and output. A-B estimates the removable batch construction, gather and transfer cost with full residency. Noise can give negative values.",
+      "memory": "Peak allocator MiB during timed steps. Prestaged inputs count toward the B peak.",
+      "per_horizon": "CUDA event spans on the training stream can include CPU-induced idle. Host timings include native waits but may omit queued GPU work. Whole-pass wall times use end barriers.",
+      "phase_times": "CPU totals include children. CUDA totals sum attributed GPU work. Loss excludes its nested forward. Kernel sums and hotspot ranges may overlap. Top ops use self time."
+    },
+    "torch": "2.15.0+cu132",
+    "warmup": 4,
+    "units": {
+      "peak_vram_mb": "MiB"
+    },
+    "coverage": "The source has no Kineto trace for geometry; its GPU activity, kernel counts and hotspot timings are null.",
+    "stages": {
+      "dynamics": {
+        "normal_ms_per_step": 307.81772659004974,
+        "prestaged_ms_per_step": 264.4003614162405,
+        "A-B_ms_per_step": 43.41736517380923,
+        "ab_max_abs_loss_diff": 0.0,
+        "ab_max_abs_grad_norm_diff": 0.0,
+        "peak_vram_mb": 340.6201171875,
+        "gpu_active": {
+          "kernel_sum_ms": 578.1629259999645,
+          "kernel_sum_over_wall_pct": 8.635442106822836,
+          "kernel_times_can_overlap": true,
+          "kernel_union_ms": 578.1641826171875,
+          "kernel_union_over_wall_pct": 8.635460875659078,
+          "overlap_observed": false
+        },
+        "cuda_kernel_launches_per_step": 11249.5,
+        "hotspots": {
+          "aten::item": {
+            "calls": 3516,
+            "calls_per_step": 293.0,
+            "ms_per_step": 5.1280248333333285,
+            "total_ms": 61.53629799999994
+          },
+          "cudaStreamSynchronize": {
+            "calls": 3687,
+            "calls_per_step": 307.25,
+            "ms_per_step": 2.988289416666658,
+            "total_ms": 35.859472999999895
+          }
+        }
+      },
+      "geometry": {
+        "normal_ms_per_step": 320.9879193843032,
+        "prestaged_ms_per_step": 279.6436079079285,
+        "A-B_ms_per_step": 41.344311476374685,
+        "ab_max_abs_loss_diff": 3.874301910400391e-06,
+        "ab_max_abs_grad_norm_diff": 0.0009922981262207031,
+        "peak_vram_mb": 1055.673828125,
+        "gpu_active": null,
+        "cuda_kernel_launches_per_step": null,
+        "hotspots": {
+          "aten::item": null,
+          "cudaStreamSynchronize": null
+        }
+      },
+      "joint_m10": {
+        "normal_ms_per_step": 512.874226939554,
+        "prestaged_ms_per_step": 490.51697843242437,
+        "A-B_ms_per_step": 22.35724850712961,
+        "ab_max_abs_loss_diff": 1.7881393432617188e-07,
+        "ab_max_abs_grad_norm_diff": 2.1457672119140625e-05,
+        "peak_vram_mb": 514.1298828125,
+        "gpu_active": {
+          "kernel_sum_ms": 868.190559000109,
+          "kernel_sum_over_wall_pct": 9.75635706257424,
+          "kernel_times_can_overlap": true,
+          "kernel_union_ms": 868.193048828125,
+          "kernel_union_over_wall_pct": 9.75638504220486,
+          "overlap_observed": false
+        },
+        "cuda_kernel_launches_per_step": 13329.25,
+        "hotspots": {
+          "aten::item": {
+            "calls": 3345,
+            "calls_per_step": 278.75,
+            "ms_per_step": 4.943506249999982,
+            "total_ms": 59.322074999999785
+          },
+          "cudaStreamSynchronize": {
+            "calls": 3246,
+            "calls_per_step": 270.5,
+            "ms_per_step": 2.6901836666666648,
+            "total_ms": 32.28220399999998
+          }
+        }
+      }
+    }
+  }
+}

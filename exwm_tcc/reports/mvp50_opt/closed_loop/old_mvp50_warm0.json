@@ -1,0 +1,404 @@
+{
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f",
+  "dynamics_sha256": "4312a05e0eb7b43e2e6a4a6942686b4ef0a42142692428bcf169518ac7c45680",
+  "eval_split": "val10_train5",
+  "kind": "paired_closed_loop",
+  "max_steps": 250,
+  "paired_vs_M00": {
+    "M01": {
+      "train_5": {
+        "stage1_reached_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "val_10": {
+        "stage1_reached_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "M10": {
+      "train_5": {
+        "stage1_reached_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "val_10": {
+        "stage1_reached_bowl": {
+          "gained": 1,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "M11": {
+      "train_5": {
+        "stage1_reached_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "val_10": {
+        "stage1_reached_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage2_lifted_bowl": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage3_over_plate": {
+          "gained": 0,
+          "lost": 0
+        },
+        "stage4_success": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "demo": "demo_1",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_1",
+      "init_state_sha256": "891111bfdcc55595a87c8c56b7138d2c8a9686c1bd2e0f6780a9efa13db8bcd4",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_1",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_12",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_12",
+      "init_state_sha256": "687cd3dc968de7537506f181d2ee81ad20eb09040bc1a14a1144070e902c8486",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_12",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_17",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_17",
+      "init_state_sha256": "11dfc8601ed3e6e1d921ecc3af7ea25e12d7c54f693553072db978a9015fe61f",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_17",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_18",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_18",
+      "init_state_sha256": "f61d06dbb54c976c950c7b01c8197e1e1d45f87b316ddacc13aebcf9d131baf6",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_18",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_2",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_2",
+      "init_state_sha256": "dff90ed7523fdec1329dda1cdb0163bfd19eba857a3248fe78b9a0696763b2a7",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_2",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_20",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_20",
+      "init_state_sha256": "83e4fcec070212a2c607a7fd8ef9ceade1ab6470be382605716e18e061d7e19a",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_20",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_22",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_22",
+      "init_state_sha256": "fb40f66dd0afdee31a33e8e5fd1bceb3fa06c3914f51f72c5d9c6f8daa993774",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_22",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_25",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_25",
+      "init_state_sha256": "97a2eaca0d85bc687efce63085e8684428c959acc3c6da403212b873356c85d8",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_25",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_32",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_32",
+      "init_state_sha256": "c51809b70052cd876865e9b350221f332c8b32f1733777c38f192e577a255c8c",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_32",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_47",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_47",
+      "init_state_sha256": "92b4d90520639a9fb0ce2858b128a1bb412784a66bdd2c3da07186f7ce87cd39",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_47",
+      "split": "val_10"
+    },
+    {
+      "demo": "demo_0",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "init_state_sha256": "eb4424a030c4d5215a3f12882f933fe8b6429635a9aecc13be096083d529e97b",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_0",
+      "split": "train_5"
+    },
+    {
+      "demo": "demo_10",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_10",
+      "init_state_sha256": "b109342751e24f7d35812a3d9804b9935e4c0722cae39016f87a420cba42d3dc",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_10",
+      "split": "train_5"
+    },
+    {
+      "demo": "demo_11",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_11",
+      "init_state_sha256": "4c57317f38b0f9b903664f53c8e9019ffd53422f08ae0892f5ea25986cb26574",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_11",
+      "split": "train_5"
+    },
+    {
+      "demo": "demo_13",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_13",
+      "init_state_sha256": "b777fa9e612c88897e6b1c6639552b0c486417776b4dfd6ded36676d13cc2b5b",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_13",
+      "split": "train_5"
+    },
+    {
+      "demo": "demo_14",
+      "episode_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_14",
+      "init_state_sha256": "5bb4c4b0138808aaf349fb3f41aa8f20314d6572d2f571a3d453b6fec6cccada",
+      "parent_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate::demo_14",
+      "split": "train_5"
+    }
+  ],
+  "replan_every": 4,
+  "seed": 0,
+  "summary": {
+    "M00": {
+      "train_5": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 5
+      },
+      "val_10": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 10
+      }
+    },
+    "M01": {
+      "train_5": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 5
+      },
+      "val_10": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 10
+      }
+    },
+    "M10": {
+      "train_5": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 5
+      },
+      "val_10": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 1,
+          "rate": 0.1
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 10
+      }
+    },
+    "M11": {
+      "train_5": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 5
+      },
+      "val_10": {
+        "mean_steps": 250.0,
+        "stage1_reached_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage2_lifted_bowl": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage3_over_plate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "stage4_success": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 10
+      }
+    }
+  },
+  "text_sha256": "3a54cd21335c643b058ca007eb1c84f99c3febf079f7b3c69dacf4bfa696bd78"
+}

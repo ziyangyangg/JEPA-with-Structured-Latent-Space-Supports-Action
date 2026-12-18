@@ -1,0 +1,89 @@
+{
+  "geometry": {
+    "val_by_step": {
+      "512": 0.18875298649072647,
+      "1024": 0.14327937364578247,
+      "1536": 0.11654666438698769,
+      "2048": 0.11748909577727318
+    },
+    "best_step": 1536
+  },
+  "dynamics_evals": {
+    "2048": {
+      "h8_h0_mm": 13.555927275784995,
+      "h8_fde_mm": 13.173169372373598,
+      "h8_copy_fde_mm": 17.527718683169578,
+      "h8_delta_ade_mm": 3.2152623020842626,
+      "h8_zero_ade_mm": 4.155263721948929,
+      "h8_event_brier": 0.06481994810648231,
+      "h8_visual_mse": 0.017977843649683693,
+      "h8_copy_visual_mse": 0.026933471826269106,
+      "h2_h0_mm": 12.827473219235738,
+      "h2_delta_ade_mm": 1.391436360279719,
+      "h2_zero_ade_mm": 0.48430048307241497,
+      "h2_event_brier": 0.08952721526428936,
+      "h2_visual_mse": 0.005389750055231465,
+      "h2_copy_visual_mse": 0.002664697817393365
+    },
+    "4096": {
+      "h8_h0_mm": 13.555927275784995,
+      "h8_fde_mm": 13.392749938898698,
+      "h8_copy_fde_mm": 17.527718683169578,
+      "h8_delta_ade_mm": 2.4501766956679374,
+      "h8_zero_ade_mm": 4.155263721948929,
+      "h8_event_brier": 0.0651617863873017,
+      "h8_visual_mse": 0.012573340949230256,
+      "h8_copy_visual_mse": 0.026933471826269106,
+      "h2_h0_mm": 12.827473219235738,
+      "h2_delta_ade_mm": 1.6279218445221584,
+      "h2_zero_ade_mm": 0.48430048307241497,
+      "h2_event_brier": 0.09175724751729156,
+      "h2_visual_mse": 0.005755984032293783,
+      "h2_copy_visual_mse": 0.002664697817393365
+    },
+    "6144": {
+      "h8_h0_mm": 13.555927275784995,
+      "h8_fde_mm": 13.329328651536489,
+      "h8_copy_fde_mm": 17.527718683169578,
+      "h8_delta_ade_mm": 2.5493764255434277,
+      "h8_zero_ade_mm": 4.155263721948929,
+      "h8_event_brier": 0.06732794517899326,
+      "h8_visual_mse": 0.014860983033436123,
+      "h8_copy_visual_mse": 0.026933471826269106,
+      "h2_h0_mm": 12.827473219235738,
+      "h2_delta_ade_mm": 1.7072163681189216,
+      "h2_zero_ade_mm": 0.48430048307241497,
+      "h2_event_brier": 0.08814012956194638,
+      "h2_visual_mse": 0.006219372015524034,
+      "h2_copy_visual_mse": 0.002664697817393365
+    },
+    "8192": {
+      "h8_h0_mm": 13.555927275784995,
+      "h8_fde_mm": 13.313620902062642,
+      "h8_copy_fde_mm": 17.527718683169578,
+      "h8_delta_ade_mm": 2.6700098417437674,
+      "h8_zero_ade_mm": 4.155263721948929,
+      "h8_event_brier": 0.07339870327897244,
+      "h8_visual_mse": 0.009961352183078037,
+      "h8_copy_visual_mse": 0.026933471826269106,
+      "h2_h0_mm": 12.827473219235738,
+      "h2_delta_ade_mm": 1.8268699804941815,
+      "h2_zero_ade_mm": 0.48430048307241497,
+      "h2_event_brier": 0.11044027569100237,
+      "h2_visual_mse": 0.005808314043194211,
+      "h2_copy_visual_mse": 0.002664697817393365
+    }
+  },
+  "best_dynamics_step": 4096,
+  "best_geometry_path": "<EXWM_NVME>/runs/mvp_opt/opt1/geometry/geometry_1536.pt",
+  "best_dynamics_path": "<EXWM_NVME>/runs/mvp_opt/opt1/dynamics/dynamics_4096.pt",
+  "published_mvp50_reference": {
+    "source": "../mvp50/eval_val.json",
+    "precision_note": "Rounded values transcribed from the published MVP50 README.",
+    "H8": {
+      "delta_ade_mm": 3.0,
+      "visual_mse": 0.0068,
+      "copy_visual_mse": 6.23e-05
+    }
+  }
+}

@@ -191,3 +191,148 @@ joint_args=(--stage joint --mode M10 --dataset "$dataset"
 ```
 
 运行生成的完整日志可能记录环境解析后的绝对路径，公开版报告使用 `<EXWM_ROOT>`、`<EXWM_NVME>` 占位。
+
+## MVP50 优化（Opt-0..3）与 Task 0 在线闭环成功率
+
+在 LIBERO Spatial Task 0 上，四组按相同初始状态配对评估：验证折 10 个、训练折 5 个。模拟器重置 seed 为 0，每 4 步重规划，最多 250 步。表中的成功率对应模拟器报告的第四阶段；前三阶段按各自标志计数，数值不一定单调。平均步数包含失败回合。
+
+**表 1：纯冷启动（`warm_start=0`）**。策略从初始观测接管，不回放示范动作。
+
+| 验证 / 训练折 | 组 | 旧版 reach / lift / over plate | 旧版成功率 | 旧版平均步数 | Opt-3a reach / lift / over plate | Opt-3a 成功率 | Opt-3a 平均步数 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `val_10` | `M00` | 0% / 0% / 0% | **0%** (0/10) | 250.0 | 20% / 70% / 70% | **60%** (6/10) | 159.4 |
+| `val_10` | `M01` | 0% / 0% / 0% | **0%** (0/10) | 250.0 | 40% / 80% / 80% | **40%** (4/10) | 194.1 |
+| `val_10` | `M10` | 10% / 0% / 0% | **0%** (0/10) | 250.0 | 40% / 70% / 70% | **50%** (5/10) | 161.8 |
+| `val_10` | `M11` | 0% / 0% / 0% | **0%** (0/10) | 250.0 | 30% / 50% / 50% | **30%** (3/10) | 196.0 |
+| `train_5` | `M00` | 0% / 0% / 0% | **0%** (0/5) | 250.0 | 20% / 100% / 100% | **80%** (4/5) | 150.4 |
+| `train_5` | `M01` | 0% / 0% / 0% | **0%** (0/5) | 250.0 | 20% / 80% / 80% | **40%** (2/5) | 189.2 |
+| `train_5` | `M10` | 0% / 0% / 0% | **0%** (0/5) | 250.0 | 20% / 100% / 100% | **100%** (5/5) | 76.8 |
+| `train_5` | `M11` | 0% / 0% / 0% | **0%** (0/5) | 250.0 | 0% / 60% / 60% | **60%** (3/5) | 144.0 |
+
+配对记录：[旧 MVP50](reports/mvp50_opt/closed_loop/old_mvp50_warm0.json) · [Opt-3a Cosine LR](reports/mvp50_opt/closed_loop/opt3a_cosine_warm0.json)。
+
+**表 2：18 步历史预热（`warm_start=18`）**。先回放该示范的真实动作，再交给策略；这一设置单独报告。
+
+| 配方 | 验证 / 训练折 | M00 | M01 | M10 | M11 | 四组平均成功率 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 旧 MVP50 | `val_10` | 0% | 90% | 50% | 10% | **37.5%** |
+| 旧 MVP50 | `train_5` | 0% | 100% | 60% | 0% | **40.0%** |
+| Opt-2 恒定 LR | `val_10` | 50% | 50% | 20% | 40% | **40.0%** |
+| Opt-2 恒定 LR | `train_5` | 80% | 60% | 20% | 20% | **45.0%** |
+| Opt-3a Cosine LR | `val_10` | 80% | 80% | 60% | 50% | **67.5%** |
+| Opt-3a Cosine LR | `train_5` | 80% | 100% | 80% | 80% | **85.0%** |
+
+完整阶段统计、初始状态校验哈希与配对得失：[旧 MVP50](reports/mvp50_opt/closed_loop/old_mvp50_warm18.json) · [Opt-2 恒定 LR](reports/mvp50_opt/closed_loop/opt2_s71_warm18.json) · [Opt-3a Cosine LR](reports/mvp50_opt/closed_loop/opt3a_cosine_warm18.json)。
+
+### Opt-0..3 主要发现
+
+| 阶段 | 观察结果 |
+| --- | --- |
+| [Opt-0 · 提速](reports/mvp50_opt/opt0_bench.json) | Profiler 中 dynamics / joint M10 的 GPU kernel 活跃时间占比分别为 **8.6% / 9.8%**。基准中 joint M10 用 `--compile-submodules` 将步时从 **438 → 329 ms**，首 6 步最大 loss 差约 5.96e-7。同卡双进程的总吞吐是单进程的 **1.96×**。 |
+| [Opt-1 · GC0 择优](reports/mvp50_opt/opt1_gc0_selection.json) | 选用 `geometry_1536 + dynamics_4096`。旧版 H8 `visual_mse` 高于 copy；新底座的 H8 `visual_mse` 为 0.01257，比同底座的 copy（0.02693）低 **53%**；`delta_ade_mm` 较旧版从 3.00 降至 2.45 mm（约 **18%**）。H2 短尾仍高于零运动基线（1.63 vs 0.48 mm）。 |
+| [Opt-2 · 三 seed 与归因](reports/mvp50_opt/opt2_3seed_summary.json) | seed 71 / 73 / 79 在 4096 步的 H8 平移误差均值：`M00` 0.2932、`M01` 0.2835、`M10` 0.3022、`M11` 0.2858。旧版 H8 `M10` 关闭 W→A 后，`switch_jaw_error` 反而下降（off − on = -0.3541）；新版 H8 的两步数、两组 `M10/M11` 对照中，**12/12（100%）** 的点估计转为正向，H2 有 6/12 项持平。seed 71 的 H8 `M10`：`no_contact` 的切换夹爪误差 0.4426 → 0.4988；`no_goal_gradient` 的平移误差 0.2962 → 0.2864。 |
+| [Opt-3 · 配方对照](reports/mvp50_opt/opt3_recipe_summary.json) | seed 71 下，Opt-3a（5% warmup，Cosine LR `3e-4 → 3e-5`）在 4096 步的 H8 平移误差较同底座恒定 LR 四组均降，按 M00/M01/M10/M11 顺序为 0.2747 / 0.2731 / 0.2724 / 0.2694，其中 **M11 最低**。Opt-3b `prefix_1of16` 未带来稳定收益；4096 步时四组 H8 和 H2 平移误差均高于恒定 LR 基线。 |
+
+**证据边界。** Opt-3a 的 `M11` 离线 H8 平移误差最低（0.2694），预热闭环则由 `M00/M01` 并列领先（各 80%）；离线误差和闭环成功率衡量不同结果。冷启动的旧版到 Opt-3a 同时更换了 GC0 与训练配方；同底座的恒定 LR 与 Cosine LR 在线对照仅覆盖历史预热。`val_10` 只有 10 个初始状态，使用单个训练 seed、单个重置 seed，且无纠偏轨迹。Opt-1/2/3 的择优与配方比较都使用同一批 10 个验证母组，属探索性结果；`train_5` 仅供训练折诊断。不能据此推断多任务、多 seed 的闭环排名。
+
+### 复现命令速查：Opt-0..3 与 Task 0
+
+沿用上文的四个环境变量和 MVP50 基线产物。在线评测还需要 LIBERO 源码（默认在 `$EXWM_NVME/libero_src`）、带 EGL 的 LIBERO Python 环境，以及包含 NVIDIA ICD 描述文件和配套库的图形依赖目录。后者默认位于 EX-WM 仓库上一级的 `.tools/contactworld-sim/graphics`，也可通过 `EXWM_GRAPHICS` 指定。运行闭环前将 `CUDA_VISIBLE_DEVICES` 设为已分配的数字 GPU 编号；多卡训练示例请按分配调整 `--gpus`。
+
+```bash
+cd "$EXWM_ROOT"
+export EXWM_NVME
+py="$EXWM_VENV/bin/python"
+text="$EXWM_ROOT/data/base/text"
+dataset="$EXWM_NVME/datasets/libero_spatial_mvp"
+hdf5="$EXWM_NVME/datasets/libero_raw/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+old="$EXWM_NVME/runs/mvp50"
+opt="$EXWM_NVME/runs/mvp_opt"
+mkdir -p "$opt/opt0"
+train=(--dataset "$dataset" --seed 71 --batch-size 16 --precision fp32 --device cuda)
+
+# Opt-0：旧底座的 A/B Profiler 与同卡双进程基准
+prof=(--dataset "$dataset" --visual-cache "$old/visual_cache"
+  --root-cache "$old/root_cache" --text-dir "$text"
+  --geometry "$old/geometry/geometry_512.pt" --dynamics "$old/dynamics/dynamics_2048.pt"
+  --joint-m10 "$old/joint_matrix/M10/M10_2048.pt")
+"$py" -m exwm_tcc.profile_mvp "${prof[@]}" --out "$opt/opt0/profile_mvp.json"
+"$py" -m exwm_tcc.profile_mvp "${prof[@]}" --benchmark-opt0 --out "$opt/opt0/bench_opt0.json"
+
+# Opt-1：在四个保存点比较验证指标；用选中的 geometry 重建根缓存
+gc="$opt/opt1"
+geometry="$gc/geometry/geometry_1536.pt"
+roots="$gc/root_cache"
+dynamics="$gc/dynamics/dynamics_4096.pt"
+"$py" -m exwm_tcc.train_fast "${train[@]}" --stage geometry \
+  --visual-cache "$old/visual_cache" --out "$gc/geometry" --steps 2048 \
+  --val-every 512 --save-every 512
+"$py" -m exwm_tcc.cache --dataset "$dataset" --out "$roots" \
+  --geometry "$geometry" --visual-cache "$old/visual_cache"
+"$py" -m exwm_tcc.train_fast "${train[@]}" --stage dynamics --compile-submodules \
+  --geometry "$geometry" --root-cache "$roots" --out "$gc/dynamics" \
+  --steps 8192 --save-every 2048
+for step in 2048 4096 6144 8192; do
+  "$py" -m exwm_tcc.eval_fast --dataset "$dataset" --root-cache "$roots" \
+    --geometry "$geometry" --dynamics "$gc/dynamics/dynamics_${step}.pt" \
+    --split val --per-parent 0 --seed 71 --out "$gc/gc0_${step}.json"
+done
+
+# Opt-2/3：同一 GC0；每组训练至 4096，再离线评估 2048/4096 两个 checkpoint
+joint=(--dataset "$dataset" --geometry "$geometry" --dynamics "$dynamics"
+  --root-cache "$roots" --text-dir "$text")
+run_matrix() {
+  local run=$1 seed=$2 step mode
+  shift 2
+  local -a heads
+  "$py" -m exwm_tcc.train_fast "${joint[@]}" --stage joint-matrix --gpus 0,1,2,3 \
+    --compile-submodules --precision fp32 --batch-size 16 --seed "$seed" \
+    --steps 4096 --save-every 2048 --out "$run" "$@"
+  for step in 2048 4096; do
+    heads=()
+    for mode in M00 M01 M10 M11; do
+      heads+=("$mode=$run/$mode/${mode}_${step}.pt")
+    done
+    "$py" -m exwm_tcc.eval_fast "${joint[@]}" --heads "${heads[@]}" \
+      --split val --per-parent 0 --seed 71 --out "$run/eval_val_${step}.json"
+  done
+}
+for seed in 71 73 79; do
+  run_matrix "$opt/opt2/seed_$seed" "$seed" --lr-schedule constant --short-period 4
+done
+cosine="$opt/opt3/cosine"
+run_matrix "$cosine" 71 --lr-schedule cosine --warmup-frac 0.05 --min-lr 3e-5 --short-period 4
+run_matrix "$opt/opt3/prefix_1of16" 71 --lr-schedule constant --short-period 16
+
+# Opt-2：固定 seed 71 的采样清单，分别单跑两个 M10 归因变体
+for variant in no_contact no_goal_gradient; do
+  dest="$opt/opt2/M10_$variant"
+  "$py" -m exwm_tcc.train_fast "${joint[@]}" --stage joint --device cuda --seed 71 --batch-size 16 \
+    --precision fp32 --mode M10 --variant "$variant" --compile-submodules \
+    --batch-manifest "$opt/opt2/seed_71/batch_manifest.json" --steps 4096 --out "$dest"
+  "$py" -m exwm_tcc.eval_fast "${joint[@]}" --heads "M10=$dest/M10_4096.pt" \
+    --variant "$variant" --split val --per-parent 0 --seed 71 --out "$dest/eval_val.json"
+done
+
+# Task 0：每个设置评估四组并聚合，HDF5 可显式覆盖数据集清单记录的路径
+run_closed() {
+  local run=$1 dyn=$2 step=$3 warm=$4 dest=$5 mode
+  local -a heads=()
+  for mode in M00 M01 M10 M11; do
+    heads+=("$mode=$run/$mode/${mode}_${step}.pt")
+  done
+  "$py" -m exwm_tcc.eval_closed_loop --dataset "$dataset" --hdf5 "$hdf5" \
+    --sim-python "$LIBERO_VENV/bin/python" --libero-src "$EXWM_NVME/libero_src" \
+    --dynamics "$dyn" --text-dir "$text" --heads "${heads[@]}" \
+    --eval-split val10_train5 --max-steps 250 --replan-every 4 --seed 0 \
+    --warm-start-steps "$warm" --save-videos 0 --out "$dest"
+  "$py" -m exwm_tcc.eval_closed_loop --aggregate "$dest"/{M00,M01,M10,M11}.json \
+    --out "$dest/aggregate.json"
+}
+for warm in 0 18; do
+  run_closed "$old/joint_matrix" "$old/dynamics/dynamics_2048.pt" 2048 "$warm" \
+    "$opt/closed_loop/old_mvp50_warm$warm"
+  run_closed "$cosine" "$dynamics" 4096 "$warm" "$opt/closed_loop/opt3a_warm$warm"
+done
+run_closed "$opt/opt2/seed_71" "$dynamics" 4096 18 "$opt/closed_loop/opt2_s71_warm18"
+```
