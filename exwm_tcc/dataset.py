@@ -158,9 +158,17 @@ class LiberoDataset:
         """Return train-fold arm standard deviations, also when this object is val-only."""
         return self._train_arm_mean.clone(), self._train_arm_scale.clone()
 
-    def draw(self, seed, step, global_batch, short_period=4):
+    def draw(self, seed, step, global_batch, short_period=4, *, allow_repeat_parents: bool = False):
         if short_period < 1: raise ValueError("short period must be positive")
         h = 2 if step % short_period == short_period - 1 else 8
+        if allow_repeat_parents:
+            pool = self.pools[h]
+            if global_batch <= 0 or not len(pool):
+                raise ValueError("batch must be positive and the selected horizon pool nonempty")
+            rng = np.random.default_rng([seed, step])
+            if global_batch <= len(pool):
+                return h, rng.choice(pool, size=global_batch, replace=False)
+            return h, np.concatenate((rng.permutation(pool), rng.choice(pool, size=global_batch - len(pool))))
         groups = self.groups[h]
         if not 0 < global_batch <= len(groups): raise ValueError("batch exceeds distinct mother groups")
         rng = np.random.default_rng([seed, step])
@@ -290,12 +298,99 @@ class LiberoDataset:
         roots = self.windows["root_frame_idx"][np.asarray(k, dtype=np.int64)]
         return roots[:, None] + np.asarray([-16, -6, -2, 0], dtype=np.int64)[None]
 
-    def build_batch_manifest(self, seed, steps, global_batch, short_period=4):
+    def _switch_window(self, row, horizon):
+        root = int(self.windows["root_frame_idx"][row])
+        jaw = np.asarray(self.frames["actions"][root:root + horizon, 6])
+        return bool(len(jaw) and jaw.min() < jaw.max())
+
+    def build_batch_manifest(self, seed, steps, global_batch, short_period=4, *, allow_repeat_parents: bool = False,
+                             switch_oversample: float = 1.0):
+        if not np.isfinite(switch_oversample) or switch_oversample < 1.0:
+            raise ValueError("switch_oversample must be finite and at least 1")
         draws = []
+        # The oversampling path consults these masks for every step. Build
+        # each horizon's mask once instead of rescanning action windows.
+        switch_masks = {}
+        if switch_oversample > 1.0:
+            for horizon in (2, 8):
+                pool = self.pools[horizon]
+                switch_masks[horizon] = np.fromiter(
+                    (self._switch_window(int(row), horizon) for row in pool),
+                    dtype=np.bool_, count=len(pool),
+                )
         for step in range(steps):
-            h, rows = self.draw(seed, step, global_batch, short_period)
+            if switch_oversample == 1.0:
+                # Keep the legacy RNG calls and manifest byte-for-byte stable.
+                h, rows = self.draw(seed, step, global_batch, short_period, allow_repeat_parents=allow_repeat_parents)
+            else:
+                h = 2 if step % short_period == short_period - 1 else 8
+                groups = self.groups[h]
+                rng = np.random.default_rng([seed, step])
+                flags = np.asarray([
+                    bool(switch_masks[h][np.isin(self.pools[h], group)].any())
+                    for group in groups
+                ], dtype=np.bool_)
+                switch_ids, steady_ids = np.flatnonzero(flags), np.flatnonzero(~flags)
+                # Weighted, parent-level sampling without replacement. Cap the
+                # switch cohort at 60% so repeated demonstrations cannot dominate.
+                if allow_repeat_parents:
+                    pool = self.pools[h]
+                    mask = switch_masks[h]
+                    switch_rows, steady_rows = pool[mask], pool[~mask]
+                    distinct = min(global_batch, len(pool))
+                    if global_batch <= 0 or not len(pool):
+                        raise ValueError("batch must be positive and the selected horizon pool nonempty")
+                    base = len(switch_rows) / len(pool)
+                    desired = min(.60, base * switch_oversample / (1 - base + base * switch_oversample))
+                    n_switch = min(len(switch_rows), int(np.floor(global_batch * desired + .5)),
+                                   int(np.floor(global_batch * .60)), distinct)
+                    n_steady = distinct - n_switch
+                    selected = []
+                    for candidates, count in ((switch_rows, n_switch), (steady_rows, n_steady)):
+                        take = min(count, len(candidates))
+                        if take:
+                            selected.extend(rng.choice(candidates, size=take, replace=False).tolist())
+                    if len(selected) < distinct:
+                        remaining = np.setdiff1d(pool, np.asarray(selected, dtype=np.int64), assume_unique=False)
+                        selected.extend(rng.choice(remaining, size=distinct-len(selected), replace=False).tolist())
+                    rows = np.asarray(selected, dtype=np.int64)
+                    if global_batch > distinct:
+                        rows = np.concatenate((rows, rng.choice(pool, size=global_batch-distinct, replace=True)))
+                else:
+                    if not 0 < global_batch <= len(groups):
+                        raise ValueError("batch exceeds distinct mother groups")
+                    if len(switch_ids) and len(steady_ids):
+                        base = len(switch_ids) / len(groups)
+                        desired = min(.60, base * switch_oversample / (1 - base + base * switch_oversample))
+                        n_switch = min(len(switch_ids), int(np.floor(global_batch * desired + .5)),
+                                       int(np.floor(global_batch * .60)))
+                    elif len(switch_ids):
+                        n_switch = min(global_batch, int(np.floor(global_batch * .60)))
+                    else:
+                        n_switch = 0
+                    chosen = []
+                    for candidates, count in ((switch_ids, n_switch), (steady_ids, global_batch - n_switch)):
+                        take = min(count, len(candidates))
+                        if take:
+                            chosen.extend(rng.choice(candidates, size=take, replace=False).tolist())
+                    if len(chosen) < global_batch:
+                        remaining = np.setdiff1d(np.arange(len(groups)), np.asarray(chosen, dtype=np.int64))
+                        chosen.extend(rng.choice(remaining, size=global_batch-len(chosen), replace=False).tolist())
+                    pool = self.pools[h]
+                    mask = switch_masks[h]
+                    rows = np.empty(global_batch, dtype=np.int64)
+                    for j, group_id in enumerate(chosen):
+                        candidates = groups[group_id]
+                        if group_id in switch_ids:
+                            candidates = candidates[np.isin(candidates, pool[mask])]
+                        rows[j] = rng.choice(candidates)
             draws.append({"step": step, "horizon": h, "rows": rows.tolist()})
-        return {"schema_version": SCHEMA_VERSION, "seed": seed, "steps": steps, "global_batch": global_batch, "short_period": short_period, "split": self.split, "draws": draws}
+        manifest = {"schema_version": SCHEMA_VERSION, "seed": seed, "steps": steps, "global_batch": global_batch, "short_period": short_period, "split": self.split, "draws": draws}
+        if switch_oversample > 1.0:
+            manifest["switch_oversample"] = float(switch_oversample)
+        if allow_repeat_parents:
+            manifest["allow_repeat_parents"] = True
+        return manifest
 
     @staticmethod
     def save_batch_manifest(path, manifest):
@@ -307,3 +402,4 @@ class LiberoDataset:
         value = json.loads(Path(path).read_text(encoding="utf-8"))
         if value.get("schema_version") != SCHEMA_VERSION: raise ValueError("Unknown batch manifest schema")
         return value
+

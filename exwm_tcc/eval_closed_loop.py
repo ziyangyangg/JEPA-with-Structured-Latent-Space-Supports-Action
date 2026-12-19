@@ -1,4 +1,4 @@
-"""Evaluate EX-WM online on paired LIBERO Task 0 resets.
+"""Evaluate EX-WM online on paired LIBERO Spatial task resets.
 
 On A100, source the EX-WM env.sh and set CUDA_VISIBLE_DEVICES to the assigned
 GPU(s) before launching this module with .venv/bin/python.
@@ -53,6 +53,8 @@ class SimWorker:
         env["LD_LIBRARY_PATH"] = f"{library}:{inherited}" if inherited else library
         cmd = [str(args.sim_python), "-u", str(Path(__file__).with_name("libero_sim_worker.py")),
                "--libero-src", str(args.libero_src)]
+        if getattr(args, "task_uid", None):
+            cmd += ["--task-uid", str(args.task_uid)]
         if args.bddl_file is not None:
             cmd += ["--bddl-file", str(args.bddl_file)]
         self.timeout = args.sim_timeout
@@ -128,10 +130,10 @@ class Episode:
     replay_frame: int
 
 
-def _select_episodes(manifest, oracle):
-    task = manifest["tasks"][0]
-    if not is_task0(task["task_uid"]):
-        raise ValueError(f"Manifest task index 0 must be LIBERO Task 0, got {task['task_uid']!r}")
+def _select_episodes(manifest, oracle, task_idx=0, val_count=10, train_count=5):
+    if not 0 <= task_idx < len(manifest["tasks"]):
+        raise ValueError(f"task_idx {task_idx} is outside manifest task table")
+    task = manifest["tasks"][task_idx]
     episode_index = {}
     frame = 0
     for row in manifest["episodes"]:
@@ -139,21 +141,24 @@ def _select_episodes(manifest, oracle):
         frame += row["frames"]
 
     episodes = []
-    for fold, (split, count) in FOLDS.items():
+    folds = {"val_" + str(val_count): ("val", val_count)}
+    if train_count:
+        folds["train_" + str(train_count)] = ("train", train_count)
+    for fold, (split, count) in folds.items():
         if oracle and split == "train":
             continue
         candidates = []
         for uid in manifest[f"{split}_episode_ids"]:
             row, first = episode_index[uid]
-            if row["task_idx"] != 0:
+            if row["task_idx"] != task_idx:
                 continue
             task_uid, source_name, demo = uid.rsplit("::", 2)
             if (task_uid != task["task_uid"] or source_name != Path(task["source"]).name
                     or not re.fullmatch(r"demo_\d+", demo) or row["split"] != int(split == "val")):
-                raise ValueError(f"Invalid Task 0 episode in the {split} fold: {uid}")
+                raise ValueError(f"Invalid task {task_idx} episode in the {split} fold: {uid}")
             candidates.append(Episode(uid, row["parent_id"], demo, fold, first))
         if len(candidates) < count:
-            raise ValueError(f"Expected at least {count} Task 0 {split} episodes, found {len(candidates)}")
+            raise ValueError(f"Expected at least {count} task {task_idx} {split} episodes, found {len(candidates)}")
         episodes.extend(candidates[:count])
     if len({ep.parent for ep in episodes}) != len(episodes) or len({ep.demo for ep in episodes}) != len(episodes):
         raise ValueError("Paired initial states must be distinct across both folds")
@@ -302,6 +307,7 @@ def _rollout(args, sim, ep, init_state, mode, net, world, ds, words_0, device, v
 
     rgb_hist, prop_hist, act_hist, roots = [], [], [], {}
     chunk = None
+    ensemble = {}
     k = args.replan_every
     steps = 0
     reward = 0.0
@@ -326,11 +332,28 @@ def _rollout(args, sim, ep, init_state, mode, net, world, ds, words_0, device, v
             action = issued_action(gt_actions[t])
         else:
             if plan_now:
-                chunk = net.action_only(root, words_0, _root_history(roots, ep, t))
+                from .entity_fix import patch_joint_entity_attn
+                with patch_joint_entity_attn(net, **getattr(net, "_joint_entity_fix", {"mode": "none"})):
+                    chunk = net.action_only(root, words_0, _root_history(roots, ep, t))
                 if tuple(chunk.shape) != (1, 8, 7):
                     raise ValueError(f"Expected action chunk [1, 8, 7], got {tuple(chunk.shape)}")
-                chunk = chunk[0, :k].float().cpu().numpy()
-            action = issued_action(chunk[(t - warm) % k])
+                chunk = chunk[0].float().cpu().numpy()
+                if args.ensemble_alpha > 0 and k < 8:
+                    start = t - warm
+                    for offset, prediction in enumerate(chunk):
+                        ensemble.setdefault(start + offset, []).append((start, prediction.copy()))
+            if args.ensemble_alpha > 0 and k < 8:
+                now = t - warm
+                predictions = ensemble.get(now, ())
+                if not predictions:
+                    raise RuntimeError(f"No action ensemble covers policy step {now}")
+                weights = np.asarray([np.exp(-args.ensemble_alpha * (now - start)) for start, _ in predictions])
+                values = np.stack([prediction for _, prediction in predictions])
+                arm = np.average(values[:, :6], axis=0, weights=weights)
+                jaw_vote = float(np.average(np.where(values[:, 6] >= 0, 1., -1.), weights=weights))
+                action = issued_action(np.r_[arm, 1. if jaw_vote >= 0 else -1.])
+            else:
+                action = issued_action(chunk[(t - warm) % k])
         obs = sim.call("step", action=action.tolist())
         act_hist.append(action)
         steps = t + 1
@@ -406,9 +429,17 @@ def _evaluate(args, paths, sim, demos, episodes, manifest_path):
     dyn_state = _world_state(dynamics_blob)
     world = _world(ds, device, ckpt=args.dynamics, blob=dynamics_blob,
                    visual_cached=False, roots_only=False).eval().requires_grad_(False)
+    dyn_fix = dynamics_blob.get("meta", {}).get("dyn_entity_fix", {})
+    if dyn_fix.get("mode", "none") != "none":
+        from .entity_fix import patch_dynamics_entity_attn
+        runtime_patch = patch_dynamics_entity_attn(world.predictor, **dyn_fix)
+        runtime_patch.__enter__()
+        world._entity_fix_patch = runtime_patch
     _verify_world(world, device)
     words = TaskTable(ds, args.text_dir, device)
-    words_0 = words.cls(words.values[:1], words.valid[:1], words.captions[:1])
+    words_0 = words.cls(words.values[args.task_idx:args.task_idx + 1],
+                         words.valid[args.task_idx:args.task_idx + 1],
+                         words.captions[args.task_idx:args.task_idx + 1])
     initial_states = {ep.uid: np.asarray(demos[ep.demo]["states"][0], dtype="<f8") for ep in episodes}
     gt_actions_map = (
         {ep.uid: np.asarray(demos[ep.demo]["actions"], dtype=np.float32) for ep in episodes}
@@ -418,6 +449,9 @@ def _evaluate(args, paths, sim, demos, episodes, manifest_path):
              for ep in episodes]
     paired_config = {"pairs": pairs, "dynamics_sha256": dyn_sha, "replan_every": args.replan_every,
                      "warm_start_steps": args.warm_start_steps,
+                     "task_idx": args.task_idx, "val_count": args.val_count,
+                     "train_count": args.train_count, "task_uid": args.task_uid,
+                     "ensemble_alpha": args.ensemble_alpha,
                      "max_steps": args.max_steps, "eval_split": args.eval_split, "seed": args.seed,
                      "dataset_sha256": sha256_file(manifest_path), "text_sha256": words.sha256,
                      "bddl_sha256": sha256_file(sim.info["bddl_file"])}
@@ -425,9 +459,16 @@ def _evaluate(args, paths, sim, demos, episodes, manifest_path):
     for mode, path in paths.items():
         blob = _load(path)
         _check_head(ds, blob, words, dyn_sha, dyn_state)
-        net = _make_joint(world, ds, device, mode, words, blob["meta"]["seed"])
+        variant = blob.get("meta", {}).get("variant", "main")
+        config_variant = blob.get("config", {}).get("variant")
+        if config_variant is not None and config_variant != variant:
+            raise ValueError(f"{mode} checkpoint variants disagree: meta={variant!r}, config={config_variant!r}")
+        net = _make_joint(world, ds, device, mode, words, blob["meta"]["seed"], variant=variant)
         _install_head(net, blob)
         _set_center(net.physics, ds)
+        net._joint_entity_fix = blob.get("meta", {}).get("joint_entity_fix", {})
+        net._dyn_entity_fix = (blob.get("meta", {}).get("dyn_entity_fix")
+                               or dyn_fix)
         net.eval().requires_grad_(False)
         out = args.out / f"{mode}.json" if len(paths) > 1 else args.out
         video_dir = (args.video_dir or (out.parent / f"{out.stem}_videos")).resolve()
@@ -436,7 +477,7 @@ def _evaluate(args, paths, sim, demos, episodes, manifest_path):
         with torch.no_grad():
             for ep in episodes:
                 video_path = None
-                if ep.fold == "val_10" and videos < args.save_videos:
+                if ep.fold.startswith("val_") and videos < args.save_videos:
                     video_path = video_dir / f"{mode}_{ep.demo}.mp4"
                     videos += 1
                 row = _rollout(args, sim, ep, initial_states[ep.uid], mode, net, world, ds,
@@ -463,6 +504,8 @@ def _aggregate(paths, out):
         raise ValueError("Aggregate expects M00, M01, M10 and M11")
     paired_fields = ("pairs", "dynamics_sha256", "replan_every", "warm_start_steps", "max_steps",
                      "eval_split", "seed", "dataset_sha256", "text_sha256", "bddl_sha256")
+    paired_fields += tuple(key for key in ("task_idx", "val_count", "train_count", "task_uid", "ensemble_alpha")
+                           if all(key in result for result in results.values()))
     baseline = results["M00"]
     reference = {key: baseline.get(key, 0) if key == "warm_start_steps" else baseline[key] for key in paired_fields}
     pairs = reference["pairs"]
@@ -508,18 +551,22 @@ def _aggregate(paths, out):
 def _parser():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--oracle-check", action="store_true", help="replay all recorded commands on ten val resets")
+    action.add_argument("--oracle-check", action="store_true", help="replay recorded commands on selected validation resets")
     action.add_argument("--mode", choices=ARM_NAMES, help="evaluate one --head")
     action.add_argument("--heads", nargs=4, metavar="MODE=PATH", help="evaluate all four heads into --out/MODE.json")
     action.add_argument("--aggregate", nargs=4, type=Path, metavar="RESULT.json")
     parser.add_argument("--out", type=Path, required=True, help="JSON output path, or directory for --heads")
     parser.add_argument("--dataset", "--dataset-dir", dest="dataset", type=Path)
-    parser.add_argument("--hdf5", type=Path, help="override the Task 0 HDF5 path in the dataset manifest")
+    parser.add_argument("--hdf5", type=Path, help="override the selected task HDF5 path in the dataset manifest")
     parser.add_argument("--dynamics", "--dynamics-ckpt", dest="dynamics", type=Path)
     parser.add_argument("--head", "--head-ckpt", dest="head", type=Path)
     parser.add_argument("--text-dir", type=Path)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--eval-split", choices=("val10_train5",), default="val10_train5")
+    parser.add_argument("--task-idx", type=int, default=0)
+    parser.add_argument("--val-count", type=int, default=10)
+    parser.add_argument("--train-count", type=int, default=5)
+    parser.add_argument("--ensemble-alpha", type=float, default=0.0)
     parser.add_argument("--max-steps", type=int, default=250)
     parser.add_argument("--replan-every", type=int, default=4)
     parser.add_argument("--warm-start-steps", type=int, default=0,
@@ -537,6 +584,12 @@ def _parser():
 def main(argv=None):
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.task_idx < 0 or args.val_count <= 0 or args.train_count < 0:
+        parser.error("invalid task index or fold count")
+    FOLDS.clear()
+    FOLDS["val_" + str(args.val_count)] = ("val", args.val_count)
+    if args.train_count:
+        FOLDS["train_" + str(args.train_count)] = ("train", args.train_count)
     if args.aggregate:
         _aggregate(args.aggregate, args.out)
         return 0
@@ -545,6 +598,8 @@ def main(argv=None):
         parser.error("--dataset is required for live simulation")
     if not np.isfinite(args.sim_timeout) or args.sim_timeout <= 0 or not 0 <= args.seed < 2**32:
         parser.error("--sim-timeout must be finite and positive and --seed must fit uint32")
+    if args.task_idx < 0 or args.val_count <= 0 or args.train_count < 0 or not np.isfinite(args.ensemble_alpha) or args.ensemble_alpha < 0:
+        parser.error("invalid task index, fold count or ensemble alpha")
     paths = {}
     if not args.oracle_check:
         if args.dynamics is None or args.text_dir is None:
@@ -566,7 +621,26 @@ def main(argv=None):
 
     manifest_path = args.dataset / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    episodes, source = _select_episodes(manifest, args.oracle_check)
+    episodes, source = _select_episodes(manifest, args.oracle_check, args.task_idx,
+                                        args.val_count, args.train_count)
+    task = manifest["tasks"][args.task_idx]
+    args.task_uid = str(task["task_uid"])
+    if args.bddl_file is None:
+        root = args.libero_src / "libero" / "libero"
+        folder = root / "bddl_files" / "libero_spatial"
+        uid = str(task["task_uid"])
+        stem = Path(task["source"]).stem
+        instruction_stem = re.sub(r"[^a-z0-9]+", "_", str(task.get("instruction", "")).lower()).strip("_")
+        matches = [x for x in folder.glob("*.bddl")
+                   if uid.lower() in x.stem.lower() or x.stem.lower() == stem.lower()
+                   or x.stem.lower() in stem.lower() or stem.lower() in x.stem.lower()
+                   or x.stem.lower() == instruction_stem]
+        if len(matches) == 1:
+            args.bddl_file = matches[0]
+        elif args.task_idx == 0:
+            args.bddl_file = None
+        else:
+            parser.error(f"cannot uniquely match task_uid={uid!r} to a Spatial BDDL in {folder}")
     with h5py.File(args.hdf5 or source, "r") as h5, SimWorker(args) as sim:
         if args.oracle_check:
             result = _oracle(args, sim, h5["data"], episodes, manifest)

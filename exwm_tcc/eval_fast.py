@@ -64,8 +64,6 @@ def _load_heads(paths, ds, device, words, world, dynamics_path, dynamics_blob,
         blob = _load(path)
         _check_head(ds, blob, words, digest, dyn_state, root_cache_sha)
         cfg = {"variant": "main", **blob["config"]}
-        if variant is not None and variant != cfg["variant"]:
-            raise ValueError(f"{mode} checkpoint variant is {cfg['variant']!r}, expected {variant!r}")
         match = ({k: v for k, v in cfg.items() if k != "mode"},
                  blob["step"], _resume_plan(blob["meta"]), blob["state"]["arm_center"].tolist(),
                  blob["state"]["arm_scale"].tolist())
@@ -75,6 +73,9 @@ def _load_heads(paths, ds, device, words, world, dynamics_path, dynamics_blob,
         net = _make_joint(world, ds, device, mode, words, blob["meta"]["seed"], cfg["variant"])
         _install_head(net, blob)
         _set_center(net.physics, ds)
+        net._joint_entity_fix = blob.get("meta", {}).get("joint_entity_fix", {})
+        net._dyn_entity_fix = (blob.get("meta", {}).get("dyn_entity_fix")
+                               or dynamics_blob.get("meta", {}).get("dyn_entity_fix", {}))
         heads[mode] = net.eval().requires_grad_(False)
         info[mode] = {"checkpoint": str(path), "sha256": sha256_file(path), "step": blob["step"]}
         if cfg["variant"] != "main":
@@ -269,7 +270,8 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
     if a.batch_manifest and not Path(a.batch_manifest).is_file():
         raise ValueError("--batch-manifest does not exist")
     manifest = _manifest(ds, path if path and Path(path).is_file() else None,
-                         meta["seed"], meta["steps"], meta["batch_size"], meta.get("short_period", 4))
+                         meta["seed"], meta["steps"], meta["batch_size"], meta.get("short_period", 4),
+                         switch_oversample=meta.get("switch_oversample", 1.0))
     if _json_digest(manifest) != meta["batch_manifest_sha256"]:
         raise ValueError("resume batch manifest hash mismatch; provide the original --batch-manifest")
     h, rows = _draw(manifest, step)
@@ -282,6 +284,8 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
                           blob["config"].get("variant", "main"))
         _install_head(net, blob)
         _set_center(net.physics, ds)
+        net._joint_entity_fix = meta.get("joint_entity_fix", {})
+        net._dyn_entity_fix = meta.get("dyn_entity_fix", {}) or dynamics_blob.get("meta", {}).get("dyn_entity_fix", {})
         params = [p for p in net.parameters() if p.requires_grad]
         opt = _adamw(params, meta["fused_adamw"])
         opt.load_state_dict(blob["optimizer"])
@@ -292,7 +296,8 @@ def check_resume(a, device, bank, words, dynamics_blob, checkpoint):
 
     def advance(world, net, params, opt):
         amp = (net.blocks, net.text, net.to_z, net.time, net.action_embed, net.read, net.drive, net.physics.blocks)
-        targeted = (_compile_submodules(world.predictor, net)
+        targeted = (_compile_submodules(world.predictor, net,
+                                        compile_joint_blocks=net._joint_entity_fix.get("mode", "none") == "none")
                     if meta.get("compile_submodules") else nullcontext())
         _set_step_lr(opt, meta, step + 1)
         with _neural_amp(device, meta["precision"], amp), targeted:
@@ -408,6 +413,7 @@ def main():
     ds = LiberoDataset(a.dataset, split=a.split, lag=2)
     geometry = _load(a.geometry)
     dynamics = _load(a.dynamics)
+    dyn_fix = dynamics.get("meta", {}).get("dyn_entity_fix", {})
     _check_world_blob(ds, geometry)
     bank = _root_bank(ds, device, a.root_cache, geometry=a.geometry, dynamics_blob=dynamics)
     geometry_state = _world_state(geometry)
@@ -421,6 +427,11 @@ def main():
     result = {}
     if not a.resume_only:
         world = _cached_predictor(ds, device, a.dynamics, dynamics)
+        if dyn_fix.get("mode", "none") != "none":
+            from .entity_fix import patch_dynamics_entity_attn
+            runtime_patch = patch_dynamics_entity_attn(world.predictor, **dyn_fix)
+            runtime_patch.__enter__()
+            world._entity_fix_patch = runtime_patch
         heads, info = _load_heads(paths, ds, device, words, world, a.dynamics, dynamics,
                                   bank.manifest["roots_sha256"], a.variant) if paths else ({}, {})
         result = evaluate(a, ds, device, world, bank, words, heads)
@@ -441,3 +452,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

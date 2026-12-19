@@ -1,4 +1,4 @@
-"""LIBERO Task 0 simulation over JSON lines, run with .venv-libero.
+"""LIBERO Spatial task simulation over JSON lines, run with .venv-libero.
 
 Each request has a `cmd` and receives one reply with `ok`. Arrays use
 `{b64, shape, dtype}` with contiguous C-order bytes.
@@ -52,10 +52,18 @@ def issued_action(action):
     return a
 
 
-def _bddl_path(root, override):
+def _bddl_path(root, override, task_uid=None):
     if override is not None:
         return override.resolve(strict=True)
     folder = root / "bddl_files" / "libero_spatial"
+    if task_uid:
+        matches = sorted(p for p in folder.glob("*.bddl") if task_uid.lower() in p.stem.lower())
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise ValueError(f"Task UID {task_uid!r} matches multiple BDDL files: {matches}")
+        if not is_task0(task_uid):
+            raise ValueError(f"No LIBERO Spatial BDDL matches task UID {task_uid!r} in {folder}; use --bddl-file")
     preferred = folder / f"pick_the_akita_{TASK_SUFFIX}.bddl"
     if preferred.is_file():
         return preferred
@@ -165,7 +173,7 @@ class Simulator:
         self.bowl = goal_body(r"(?:akita_)?black_bowl")
         self.plate = goal_body("plate", "plate_1_main")
         if min(self.site, self.left, self.right, self.bowl, self.plate) < 0:
-            raise ValueError("MuJoCo model is missing a Task 0 goal body or a gripper site/body")
+            raise ValueError("MuJoCo model is missing a task goal body or a gripper site/body")
 
     def _observation(self, obs, return_vis):
         agent = _upright(obs, "agentview_image", "agentview_rgb")
@@ -287,6 +295,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--libero-src", type=Path, default=LIBERO_SRC)
     parser.add_argument("--bddl-file", type=Path)
+    parser.add_argument("--task-uid")
     args = parser.parse_args()
 
     # Keep native stdout writes (for example, EGL diagnostics) off the wire too.
@@ -299,7 +308,7 @@ def main():
         root = source / "libero" / "libero"
         if not (root / "envs" / "env_wrapper.py").is_file():
             raise FileNotFoundError(f"LIBERO source checkout is incomplete at {root}")
-        bddl = _bddl_path(root, args.bddl_file)
+        bddl = _bddl_path(root, args.bddl_file, args.task_uid)
         sys.path.insert(0, str(source))
         os.environ["MUJOCO_GL"] = "egl"
         with tempfile.TemporaryDirectory(prefix="exwm-libero-") as config:
