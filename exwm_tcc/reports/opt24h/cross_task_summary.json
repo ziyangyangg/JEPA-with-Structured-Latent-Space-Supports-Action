@@ -1,0 +1,257 @@
+{
+  "cross_task_summary": {
+    "task1_table_center": {
+      "offline": {
+        "Base_M00": {
+          "val_h8_loss": 0.7375008952156753,
+          "val_h8_trans_l2": 0.21566186296050427,
+          "val_h8_sw_jaw": 0.7271405679948164
+        },
+        "Base_M11": {
+          "val_h8_loss": 0.7484204723668073,
+          "val_h8_trans_l2": 0.20419700392749776,
+          "val_h8_sw_jaw": 0.6214858061282627
+        },
+        "Champ_M10": {
+          "val_h8_loss": 0.6923618689101567,
+          "val_h8_trans_l2": 0.20860642283702893,
+          "val_h8_sw_jaw": 0.6693337914380398
+        },
+        "Champ_M11": {
+          "val_h8_loss": 0.696018614489955,
+          "val_h8_trans_l2": 0.2095918495606956,
+          "val_h8_sw_jaw": 0.7223214288388854
+        }
+      },
+      "closed_loop": {
+        "w0_k4": {
+          "Base_M00": {
+            "val_succ": 8,
+            "val_ov": 8,
+            "val_lift": 8,
+            "val_steps": 122.0,
+            "train_succ": 4
+          },
+          "Base_M11": {
+            "val_succ": 9,
+            "val_ov": 9,
+            "val_lift": 10,
+            "val_steps": 121.5,
+            "train_succ": 5
+          },
+          "Champ_M10": {
+            "val_succ": 9,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 122.9,
+            "train_succ": 5
+          },
+          "Champ_M11": {
+            "val_succ": 7,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 144.9,
+            "train_succ": 5
+          }
+        },
+        "w18_k8": {
+          "Base_M00": {
+            "val_succ": 6,
+            "val_ov": 8,
+            "val_lift": 8,
+            "val_steps": 159.7,
+            "train_succ": 5
+          },
+          "Base_M11": {
+            "val_succ": 8,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 125.9,
+            "train_succ": 4
+          },
+          "Champ_M10": {
+            "val_succ": 9,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 115.6,
+            "train_succ": 5
+          },
+          "Champ_M11": {
+            "val_succ": 7,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 155.0,
+            "train_succ": 5
+          }
+        },
+        "w18_k4": {
+          "Base_M00": {
+            "val_succ": 7,
+            "val_ov": 9,
+            "val_lift": 10,
+            "val_steps": 144.9,
+            "train_succ": null
+          },
+          "Base_M11": {
+            "val_succ": 8,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 127.1,
+            "train_succ": null
+          },
+          "Champ_M10": {
+            "val_succ": 8,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 137.4,
+            "train_succ": null
+          },
+          "Champ_M11": {
+            "val_succ": 9,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 117.1,
+            "train_succ": null
+          }
+        }
+      }
+    },
+    "task8_on_stove": {
+      "offline": {
+        "Base_M00": {
+          "val_h8_loss": 0.7181189934984386,
+          "val_h8_trans_l2": 0.21275812668292327,
+          "val_h8_sw_jaw": 0.5517487375393058
+        },
+        "Base_M11": {
+          "val_h8_loss": 0.7435546221492959,
+          "val_h8_trans_l2": 0.21389502708715685,
+          "val_h8_sw_jaw": 0.5088089227796805
+        },
+        "Champ_M10": {
+          "val_h8_loss": 0.7144571928669223,
+          "val_h8_trans_l2": 0.2135440301427848,
+          "val_h8_sw_jaw": 0.564947390848338
+        },
+        "Champ_M11": {
+          "val_h8_loss": 0.7202416216726784,
+          "val_h8_trans_l2": 0.20945715791148198,
+          "val_h8_sw_jaw": 0.5553009262018733
+        }
+      },
+      "closed_loop": {
+        "w0_k4": {
+          "Base_M00": {
+            "val_succ": 0,
+            "val_ov": 0,
+            "val_lift": 1,
+            "val_steps": 250.0,
+            "train_succ": 0
+          },
+          "Base_M11": {
+            "val_succ": 0,
+            "val_ov": 0,
+            "val_lift": 1,
+            "val_steps": 250.0,
+            "train_succ": 0
+          },
+          "Champ_M10": {
+            "val_succ": 0,
+            "val_ov": 0,
+            "val_lift": 0,
+            "val_steps": 250.0,
+            "train_succ": 0
+          },
+          "Champ_M11": {
+            "val_succ": 0,
+            "val_ov": 0,
+            "val_lift": 3,
+            "val_steps": 250.0,
+            "train_succ": 0
+          }
+        },
+        "w18_k8": {
+          "Base_M00": {
+            "val_succ": 9,
+            "val_ov": 9,
+            "val_lift": 10,
+            "val_steps": 142.3,
+            "train_succ": 3
+          },
+          "Base_M11": {
+            "val_succ": 10,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 124.6,
+            "train_succ": 3
+          },
+          "Champ_M10": {
+            "val_succ": 10,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 131.7,
+            "train_succ": 5
+          },
+          "Champ_M11": {
+            "val_succ": 8,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 164.4,
+            "train_succ": 3
+          }
+        },
+        "w18_k4": {
+          "Base_M00": {
+            "val_succ": 9,
+            "val_ov": 9,
+            "val_lift": 10,
+            "val_steps": 139.1,
+            "train_succ": null
+          },
+          "Base_M11": {
+            "val_succ": 9,
+            "val_ov": 9,
+            "val_lift": 10,
+            "val_steps": 139.4,
+            "train_succ": null
+          },
+          "Champ_M10": {
+            "val_succ": 10,
+            "val_ov": 10,
+            "val_lift": 10,
+            "val_steps": 133.3,
+            "train_succ": null
+          },
+          "Champ_M11": {
+            "val_succ": 6,
+            "val_ov": 8,
+            "val_lift": 9,
+            "val_steps": 204.2,
+            "train_succ": null
+          }
+        }
+      }
+    }
+  },
+  "oracle_checks": {
+    "oracle_task1_table_center": {
+      "kind": "oracle",
+      "passed": false,
+      "success_rate": 0.9,
+      "successes": 9,
+      "total": 10
+    },
+    "oracle_task8_on_stove": {
+      "kind": "oracle",
+      "passed": false,
+      "success_rate": 0.8,
+      "successes": 8,
+      "total": 10
+    }
+  },
+  "evidence": [
+    "runs/opt24h/r5_cross_task/summary_cross_task.json",
+    "runs/opt24h/oracle_task1_table_center.json",
+    "runs/opt24h/oracle_task8_on_stove.json"
+  ]
+}

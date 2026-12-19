@@ -1,0 +1,4386 @@
+{
+  "protocol": {
+    "measurement": "historical simulator experiment",
+    "suite": "LIBERO Spatial",
+    "task_idx": 0,
+    "seed": 0,
+    "replan_every": 4,
+    "max_steps": 250,
+    "ensemble_alpha": 0.0,
+    "frozen_geometry_checkpoint": "geometry_1536.pt",
+    "frozen_dynamics_checkpoint": "dynamics_4096.pt",
+    "val_10": {
+      "episodes_per_mode": 10,
+      "warm_start_steps": [
+        0,
+        18
+      ]
+    },
+    "ood_random_20": {
+      "episodes_per_mode": 20,
+      "warm_start_steps": [
+        0
+      ]
+    },
+    "groups": {
+      "A": {
+        "policy": "Opt-3a demonstrations only",
+        "selector": "off"
+      },
+      "B1": {
+        "policy": "corrective training from scratch",
+        "corrective_ratio": 0.45,
+        "steps": 2048,
+        "selector": "off"
+      },
+      "B2": {
+        "policy": "corrective fine-tuning from Opt-3a",
+        "corrective_ratio": 0.25,
+        "steps": 1024,
+        "selector": "off"
+      },
+      "C1_v1": {
+        "policy": "A",
+        "selector": "world model v1"
+      },
+      "C1_v2": {
+        "policy": "A",
+        "selector": "world model v2"
+      },
+      "C2": {
+        "policy": "A",
+        "selector": "historical external backend",
+        "historical_backend_setting": "low"
+      },
+      "D1_v2": {
+        "policy": "B1",
+        "selector": "world model v2"
+      },
+      "D2": {
+        "policy": "B1",
+        "selector": "historical external backend",
+        "historical_backend_setting": "low"
+      }
+    },
+    "task_uid": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "frozen_dynamics_sha256": "b66148be1f7db967aadb6317034bf3b6be62aae387bcd0445a148681d470d99f",
+    "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b"
+  },
+  "val_10": {
+    "warm0": {
+      "A": {
+        "M00": {
+          "mean_steps": 159.4,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W0"
+        },
+        "M01": {
+          "mean_steps": 194.1,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W0"
+        },
+        "M10": {
+          "mean_steps": 161.8,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W0"
+        },
+        "M11": {
+          "mean_steps": 196.0,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W0"
+        }
+      },
+      "B1": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 104.2,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W0-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 116.7,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W0-M01",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "cc8bc2d25d49a325fd40b974a44108df24f0726a7b1b593ca2b2c5a536d02b94"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 79.0,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W0-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 99.6,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W0-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "B2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 93.3,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W0-M00",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "238e6c367ba4ecdb1015a1670ed850d9c4d73c388aeef4599204e261e3db97d1"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 179.3,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W0-M01",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "c8a61b216ff664e470c1439643804d26e74abf627a2caa979dede8b018711311"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 141.6,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W0-M10",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "6ff8db15688bb46e8dfceef1b653a303ab32cb325d78ff86d34839a660fea89e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 160.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W0-M11",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "9d4b414cb32b3fd12e38eddc529e56aaa7c691d1658040d8e55bfe0d0f048c88"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C1_v1": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 175.6,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 39,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 6.14636149443686,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 11,
+              "stall_or_oscillation": 27,
+              "workspace_drift": 1
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 10,
+              "lower_and_release": 5,
+              "policy_nudge_ny": 12,
+              "policy_nudge_px": 2,
+              "retract_open": 2,
+              "retract_open_shift_x_pos": 7,
+              "shift_plate_zone_and_lower": 1
+            },
+            "per_episode": {
+              "triggers": 3.9,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.614636149443686,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W0-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 211.6,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 55,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 8.375171418301761,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 11,
+              "stall_or_oscillation": 44
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 7,
+              "policy_nudge_ny": 28,
+              "policy_nudge_px": 2,
+              "retract_open_shift_x_pos": 15,
+              "shift_plate_zone_and_lower": 3
+            },
+            "per_episode": {
+              "triggers": 5.5,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.8375171418301761,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W0-M01",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "b43a184eaa28dbaf21aa512dde024e0da30f8f5901fc20e64e9c157b53b9dcb3"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 179.1,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 47,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 10.481063052080572,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 19,
+              "stall_or_oscillation": 28
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "descend_open_probe": 5,
+              "lower_and_release": 3,
+              "open_dwell_lift": 1,
+              "policy_nudge_ny": 17,
+              "policy_nudge_px": 3,
+              "retract_open_shift_x_pos": 15,
+              "retract_open_shift_y_neg": 2
+            },
+            "per_episode": {
+              "triggers": 4.7,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 1.0481063052080573,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W0-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 214.5,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage3_over_plate": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "online": {
+            "triggers": 62,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 13.744836442172527,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 22,
+              "stall_or_oscillation": 40
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "descend_open_probe": 13,
+              "lower_and_release": 4,
+              "open_dwell_lift": 7,
+              "policy_nudge_nx": 4,
+              "policy_nudge_ny": 7,
+              "policy_nudge_px": 1,
+              "retract_open_shift_x_pos": 22,
+              "retract_open_shift_y_neg": 2,
+              "shift_plate_zone_and_lower": 1
+            },
+            "per_episode": {
+              "triggers": 6.2,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 1.3744836442172528,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W0-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C1_v2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 174.4,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 15,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.363204655237496,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 12,
+              "workspace_drift": 3
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 4,
+              "policy_nudge_ny": 1,
+              "policy_nudge_px": 3,
+              "policy_nudge_py": 4,
+              "retract_open_shift_y_neg": 3
+            },
+            "per_episode": {
+              "triggers": 1.5,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.23632046552374958,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W0-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 191.5,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 20,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 3.1640055598691106,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 20
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 3,
+              "policy_nudge_ny": 10,
+              "policy_nudge_px": 7
+            },
+            "per_episode": {
+              "triggers": 2.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.3164005559869111,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W0-M01",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "b43a184eaa28dbaf21aa512dde024e0da30f8f5901fc20e64e9c157b53b9dcb3"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 183.4,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 14,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 3.1100331200286746,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 14
+            },
+            "chosen_candidates": {
+              "close_and_lift": 2,
+              "descend_open_probe": 1,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 4,
+              "retract_open_shift_y_neg": 3
+            },
+            "per_episode": {
+              "triggers": 1.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.31100331200286746,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W0-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 196.0,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.8795961076393723,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 13
+            },
+            "chosen_candidates": {
+              "close_and_lift": 2,
+              "descend_open_probe": 2,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 5,
+              "policy_nudge_px": 1,
+              "retract_open_shift_x_pos": 2
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2879596107639372,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W0-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 170.3,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 18,
+            "external_calls": 15,
+            "fallbacks": 2,
+            "wm_latency_s": 2.8244998808950186,
+            "external_latency_s": 213.03914682753384,
+            "trigger_reasons": {
+              "stall_or_oscillation": 14,
+              "workspace_drift": 4
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 3,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 3,
+              "policy_nudge_py": 3,
+              "policy_raw": 1,
+              "retract_open_shift_y_neg": 4
+            },
+            "per_episode": {
+              "triggers": 1.8,
+              "external_calls": 1.5,
+              "fallbacks": 0.2,
+              "wm_latency_s": 0.28244998808950184,
+              "external_latency_s": 21.303914682753383
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W0-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 161.8,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 16,
+            "external_calls": 13,
+            "fallbacks": 0,
+            "wm_latency_s": 3.5865958062931895,
+            "external_latency_s": 152.4947745576501,
+            "trigger_reasons": {
+              "stall_or_oscillation": 16
+            },
+            "chosen_candidates": {
+              "close_and_lift": 2,
+              "descend_open_probe": 4,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 1,
+              "policy_nudge_px": 2,
+              "policy_raw": 3,
+              "retract_open": 1,
+              "retract_open_shift_x_pos": 1,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 1.6,
+              "external_calls": 1.3,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.35865958062931896,
+              "external_latency_s": 15.249477455765009
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W0-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 196.1,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 12,
+            "fallbacks": 0,
+            "wm_latency_s": 2.849510378204286,
+            "external_latency_s": 164.6133942976594,
+            "trigger_reasons": {
+              "stall_or_oscillation": 13
+            },
+            "chosen_candidates": {
+              "close_and_lift": 3,
+              "descend_open_probe": 1,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 1,
+              "policy_raw": 1,
+              "retract_open_shift_x_pos": 3
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 1.2,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.28495103782042863,
+              "external_latency_s": 16.46133942976594
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W0-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "D1_v2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 118.2,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 11,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 1.7296507712453604,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 11
+            },
+            "chosen_candidates": {
+              "policy_nudge_nx": 4,
+              "retract_open_toward_bowl_zone": 7
+            },
+            "per_episode": {
+              "triggers": 1.1,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.17296507712453604,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W0-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 159.5,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "online": {
+            "triggers": 24,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 3.803547683171928,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 1,
+              "stall_or_oscillation": 23
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 1,
+              "policy_nudge_nx": 10,
+              "policy_nudge_ny": 2,
+              "retract_open_shift_y_neg": 1,
+              "retract_open_toward_bowl_zone": 10
+            },
+            "per_episode": {
+              "triggers": 2.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.3803547683171928,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W0-M01",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "cc8bc2d25d49a325fd40b974a44108df24f0726a7b1b593ca2b2c5a536d02b94"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 124.6,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "online": {
+            "triggers": 9,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 1.9694304801523685,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 9
+            },
+            "chosen_candidates": {
+              "policy_nudge_nx": 4,
+              "policy_nudge_px": 2,
+              "retract_open_toward_bowl_zone": 3
+            },
+            "per_episode": {
+              "triggers": 0.9,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.19694304801523685,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W0-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 156.5,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.939284791238606,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 8,
+              "workspace_drift": 5
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 1,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 4,
+              "retract_open": 4,
+              "retract_open_shift_y_neg": 1,
+              "retract_open_toward_bowl_zone": 2
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2939284791238606,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W0-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "D2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 147.0,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 10,
+            "fallbacks": 0,
+            "wm_latency_s": 2.109952009283006,
+            "external_latency_s": 126.3920026673004,
+            "trigger_reasons": {
+              "stall_or_oscillation": 13
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 2,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 1,
+              "policy_nudge_px": 2,
+              "retract_open_toward_bowl_zone": 7
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 1.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.21099520092830062,
+              "external_latency_s": 12.63920026673004
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W0-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 123.8,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "online": {
+            "triggers": 11,
+            "external_calls": 10,
+            "fallbacks": 0,
+            "wm_latency_s": 2.452307203784585,
+            "external_latency_s": 113.28001277241856,
+            "trigger_reasons": {
+              "stall_or_oscillation": 11
+            },
+            "chosen_candidates": {
+              "policy_nudge_px": 4,
+              "policy_raw": 3,
+              "retract_open_shift_y_neg": 1,
+              "retract_open_toward_bowl_zone": 3
+            },
+            "per_episode": {
+              "triggers": 1.1,
+              "external_calls": 1.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2452307203784585,
+              "external_latency_s": 11.328001277241857
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W0-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 150.8,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "online": {
+            "triggers": 9,
+            "external_calls": 8,
+            "fallbacks": 0,
+            "wm_latency_s": 2.0404540775343776,
+            "external_latency_s": 95.22818124294281,
+            "trigger_reasons": {
+              "stall_or_oscillation": 9
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 3,
+              "policy_nudge_px": 2,
+              "policy_nudge_py": 1,
+              "policy_raw": 1,
+              "retract_open_toward_bowl_zone": 2
+            },
+            "per_episode": {
+              "triggers": 0.9,
+              "external_calls": 0.8,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.20404540775343777,
+              "external_latency_s": 9.52281812429428
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W0-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      }
+    },
+    "warm18": {
+      "A": {
+        "M00": {
+          "mean_steps": 120.0,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W18"
+        },
+        "M01": {
+          "mean_steps": 130.3,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W18"
+        },
+        "M10": {
+          "mean_steps": 150.4,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W18"
+        },
+        "M11": {
+          "mean_steps": 175.2,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "total": 10,
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0,
+            "external_latency_s": 0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL10-A-W18"
+        }
+      },
+      "B1": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 152.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W18-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 165.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W18-M01",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "cc8bc2d25d49a325fd40b974a44108df24f0726a7b1b593ca2b2c5a536d02b94"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 168.4,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W18-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 158.7,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B1-W18-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "B2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 102.3,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W18-M00",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "238e6c367ba4ecdb1015a1670ed850d9c4d73c388aeef4599204e261e3db97d1"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 142.3,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W18-M01",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "c8a61b216ff664e470c1439643804d26e74abf627a2caa979dede8b018711311"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 165.6,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W18-M10",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "6ff8db15688bb46e8dfceef1b653a303ab32cb325d78ff86d34839a660fea89e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 198.7,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-B2-W18-M11",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "9d4b414cb32b3fd12e38eddc529e56aaa7c691d1658040d8e55bfe0d0f048c88"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C1_v1": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 232.8,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "online": {
+            "triggers": 61,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 9.588718461804092,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 21,
+              "stall_or_oscillation": 40
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "descend_open_probe": 11,
+              "lower_and_release": 5,
+              "policy_nudge_ny": 17,
+              "policy_nudge_px": 3,
+              "policy_nudge_py": 1,
+              "policy_raw": 1,
+              "retract_open_shift_x_pos": 19,
+              "shift_plate_zone_and_lower": 3
+            },
+            "per_episode": {
+              "triggers": 6.1,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.9588718461804092,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W18-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 215.8,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "online": {
+            "triggers": 57,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 8.667817149311304,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 15,
+              "stall_or_oscillation": 42
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 7,
+              "lower_and_release": 3,
+              "policy_nudge_nx": 2,
+              "policy_nudge_ny": 21,
+              "policy_nudge_px": 7,
+              "retract_open_shift_x_pos": 15,
+              "shift_plate_zone_and_lower": 2
+            },
+            "per_episode": {
+              "triggers": 5.7,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.8667817149311304,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W18-M01",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "b43a184eaa28dbaf21aa512dde024e0da30f8f5901fc20e64e9c157b53b9dcb3"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 219.3,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "online": {
+            "triggers": 54,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 11.518715891055763,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 20,
+              "stall_or_oscillation": 30,
+              "workspace_drift": 4
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "descend_open_probe": 18,
+              "lower_and_release": 1,
+              "open_dwell_lift": 8,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 1,
+              "retract_open_shift_x_pos": 21,
+              "shift_plate_zone_and_lower": 3
+            },
+            "per_episode": {
+              "triggers": 5.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 1.1518715891055762,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W18-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 221.7,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "online": {
+            "triggers": 56,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 12.469662292860448,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 23,
+              "stall_or_oscillation": 33
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 12,
+              "lower_and_release": 2,
+              "open_dwell_lift": 8,
+              "policy_nudge_ny": 7,
+              "policy_nudge_px": 3,
+              "retract_open_shift_x_pos": 23,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 5.6,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 1.2469662292860448,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V1-W18-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C1_v2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 155.1,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 12,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 1.866236662492156,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 7,
+              "workspace_drift": 5
+            },
+            "chosen_candidates": {
+              "policy_nudge_ny": 1,
+              "policy_nudge_px": 4,
+              "retract_open_shift_y_neg": 7
+            },
+            "per_episode": {
+              "triggers": 1.2,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.18662366624921561,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W18-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 176.7,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 15,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.389499499462545,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 15
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 1,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 2,
+              "policy_nudge_py": 1,
+              "retract_open_shift_x_pos": 3,
+              "retract_open_shift_y_neg": 4
+            },
+            "per_episode": {
+              "triggers": 1.5,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2389499499462545,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W18-M01",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "b43a184eaa28dbaf21aa512dde024e0da30f8f5901fc20e64e9c157b53b9dcb3"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 188.7,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 12,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.667709299363196,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 12
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 4,
+              "policy_nudge_ny": 2,
+              "policy_nudge_px": 3,
+              "retract_open_shift_x_pos": 1,
+              "retract_open_shift_y_neg": 2
+            },
+            "per_episode": {
+              "triggers": 1.2,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.26677092993631957,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W18-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 197.5,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 14,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 3.0575861111283302,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 14
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 4,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 4,
+              "retract_open_shift_y_neg": 1,
+              "shift_plate_zone_and_lower": 1
+            },
+            "per_episode": {
+              "triggers": 1.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.30575861111283303,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C1_V2-W18-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "C2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 132.7,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "online": {
+            "triggers": 8,
+            "external_calls": 7,
+            "fallbacks": 1,
+            "wm_latency_s": 1.3064194386824965,
+            "external_latency_s": 96.9116082387045,
+            "trigger_reasons": {
+              "stall_or_oscillation": 8
+            },
+            "chosen_candidates": {
+              "policy_nudge_ny": 3,
+              "policy_nudge_px": 1,
+              "policy_raw": 3,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 0.8,
+              "external_calls": 0.7,
+              "fallbacks": 0.1,
+              "wm_latency_s": 0.13064194386824965,
+              "external_latency_s": 9.691160823870451
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W18-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 188.7,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 12,
+            "fallbacks": 0,
+            "wm_latency_s": 2.8803691463544965,
+            "external_latency_s": 144.86318778060377,
+            "trigger_reasons": {
+              "stall_or_oscillation": 13
+            },
+            "chosen_candidates": {
+              "close_and_lift": 2,
+              "descend_open_probe": 3,
+              "policy_nudge_ny": 2,
+              "policy_nudge_px": 3,
+              "retract_open": 1,
+              "retract_open_shift_x_pos": 1,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 1.2,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.28803691463544967,
+              "external_latency_s": 14.486318778060376
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W18-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 180.3,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 12,
+            "external_calls": 12,
+            "fallbacks": 0,
+            "wm_latency_s": 2.7157443705946207,
+            "external_latency_s": 133.70470725744963,
+            "trigger_reasons": {
+              "stall_or_oscillation": 12
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 1,
+              "policy_nudge_ny": 3,
+              "policy_nudge_px": 4,
+              "policy_raw": 3,
+              "retract_open_shift_x_pos": 1
+            },
+            "per_episode": {
+              "triggers": 1.2,
+              "external_calls": 1.2,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.27157443705946205,
+              "external_latency_s": 13.370470725744962
+            }
+          },
+          "evidence_id": "RSI-VAL_10-C2-W18-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "D1_v2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 178.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 12,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 1.8832970205694437,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "empty_grasp": 2,
+              "stall_or_oscillation": 10
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "descend_open_probe": 1,
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 2,
+              "policy_nudge_px": 2,
+              "retract_open": 1,
+              "retract_open_shift_x_pos": 1,
+              "retract_open_shift_y_neg": 3
+            },
+            "per_episode": {
+              "triggers": 1.2,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.18832970205694438,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W18-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 10,
+          "mean_steps": 151.5,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 9,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 1.4092877637594938,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 9
+            },
+            "chosen_candidates": {
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 2,
+              "retract_open_shift_x_pos": 2
+            },
+            "per_episode": {
+              "triggers": 0.9,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.1409287763759494,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W18-M01",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "cc8bc2d25d49a325fd40b974a44108df24f0726a7b1b593ca2b2c5a536d02b94"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 152.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 4,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.892913069576025,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 4
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 2,
+              "policy_nudge_px": 1,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 0.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0892913069576025,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W18-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 158.6,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 13,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 2.9267392372712493,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 4,
+              "workspace_drift": 9
+            },
+            "chosen_candidates": {
+              "close_and_lift": 1,
+              "policy_nudge_nx": 1,
+              "policy_nudge_px": 2,
+              "retract_open": 9
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2926739237271249,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D1_V2-W18-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "D2": {
+        "M00": {
+          "total": 10,
+          "mean_steps": 161.0,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 7,
+            "external_calls": 7,
+            "fallbacks": 0,
+            "wm_latency_s": 1.1707773162052035,
+            "external_latency_s": 76.07361340522766,
+            "trigger_reasons": {
+              "stall_or_oscillation": 7
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 1,
+              "policy_nudge_ny": 2,
+              "policy_nudge_px": 2,
+              "policy_raw": 1,
+              "retract_open_shift_x_pos": 1
+            },
+            "per_episode": {
+              "triggers": 0.7,
+              "external_calls": 0.7,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.11707773162052035,
+              "external_latency_s": 7.6073613405227665
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W18-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 10,
+          "mean_steps": 161.9,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 3,
+            "external_calls": 3,
+            "fallbacks": 0,
+            "wm_latency_s": 0.6640460444614291,
+            "external_latency_s": 34.47490825224668,
+            "trigger_reasons": {
+              "stall_or_oscillation": 3
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 2,
+              "retract_open_shift_y_neg": 1
+            },
+            "per_episode": {
+              "triggers": 0.3,
+              "external_calls": 0.3,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0664046044461429,
+              "external_latency_s": 3.447490825224668
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W18-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 10,
+          "mean_steps": 158.8,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 16,
+            "external_calls": 10,
+            "fallbacks": 0,
+            "wm_latency_s": 3.6074183424934745,
+            "external_latency_s": 124.50911593995988,
+            "trigger_reasons": {
+              "stall_or_oscillation": 5,
+              "workspace_drift": 11
+            },
+            "chosen_candidates": {
+              "policy_nudge_ny": 2,
+              "policy_nudge_px": 1,
+              "policy_raw": 3,
+              "retract_open": 10
+            },
+            "per_episode": {
+              "triggers": 1.6,
+              "external_calls": 1.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.36074183424934747,
+              "external_latency_s": 12.450911593995988
+            }
+          },
+          "evidence_id": "RSI-VAL_10-D2-W18-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      }
+    },
+    "aggregate_counts": {
+      "warm0": {
+        "A": {
+          "successes": 18,
+          "episodes": 40
+        },
+        "B1": {
+          "successes": 37,
+          "episodes": 40
+        },
+        "B2": {
+          "successes": 24,
+          "episodes": 40
+        },
+        "C1_v1": {
+          "successes": 14,
+          "episodes": 40
+        },
+        "C1_v2": {
+          "successes": 18,
+          "episodes": 40
+        },
+        "C2": {
+          "successes": 13,
+          "episodes": 30
+        },
+        "D1_v2": {
+          "successes": 33,
+          "episodes": 40
+        },
+        "D2": {
+          "successes": 22,
+          "episodes": 30
+        }
+      },
+      "warm18": {
+        "A": {
+          "successes": 27,
+          "episodes": 40
+        },
+        "B1": {
+          "successes": 23,
+          "episodes": 40
+        },
+        "B2": {
+          "successes": 25,
+          "episodes": 40
+        },
+        "C1_v1": {
+          "successes": 7,
+          "episodes": 40
+        },
+        "C1_v2": {
+          "successes": 18,
+          "episodes": 40
+        },
+        "C2": {
+          "successes": 15,
+          "episodes": 30
+        },
+        "D1_v2": {
+          "successes": 23,
+          "episodes": 40
+        },
+        "D2": {
+          "successes": 18,
+          "episodes": 30
+        }
+      }
+    }
+  },
+  "ood_random_20": {
+    "warm0": {
+      "A": {
+        "M00": {
+          "total": 20,
+          "mean_steps": 192.25,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.25
+          },
+          "stage2_lifted_bowl": {
+            "count": 11,
+            "rate": 0.55
+          },
+          "stage3_over_plate": {
+            "count": 11,
+            "rate": 0.55
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.45
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-A-W0-M00",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "25cbe48f7f0119a98f54497c397ab112eb0bf4c1fd7cfc5ce0d0f8c1dbcf5549"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 20,
+          "mean_steps": 208.25,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.45
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.35
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-A-W0-M01",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "b43a184eaa28dbaf21aa512dde024e0da30f8f5901fc20e64e9c157b53b9dcb3"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 20,
+          "mean_steps": 191.8,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.35
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.45
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.35
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-A-W0-M10",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "e514f192dd9c5bbf9d2a5944fd3bd5df4d0b13a60ebe872dee5af31fcd3dae8e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 20,
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-A-W0-M11",
+          "checkpoint": {
+            "step": 4096,
+            "sha256": "a8e4c48a1bdfd9ef31360e30a7e04a0819000e7d6156257de5bb880808ff48f7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "B1": {
+        "M00": {
+          "total": 20,
+          "mean_steps": 157.95,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 13,
+            "rate": 0.65
+          },
+          "stage4_success": {
+            "count": 11,
+            "rate": 0.55
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B1-W0-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M01": {
+          "total": 20,
+          "mean_steps": 126.2,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.45
+          },
+          "stage3_over_plate": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage4_success": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B1-W0-M01",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "cc8bc2d25d49a325fd40b974a44108df24f0726a7b1b593ca2b2c5a536d02b94"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 20,
+          "mean_steps": 149.0,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.3
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B1-W0-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 20,
+          "mean_steps": 132.05,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.3
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B1-W0-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "B2": {
+        "M00": {
+          "total": 20,
+          "mean_steps": 139.45,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.45
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 13,
+            "rate": 0.65
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B2-W0-M00",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "238e6c367ba4ecdb1015a1670ed850d9c4d73c388aeef4599204e261e3db97d1"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 20,
+          "mean_steps": 177.7,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.35
+          },
+          "stage2_lifted_bowl": {
+            "count": 11,
+            "rate": 0.55
+          },
+          "stage3_over_plate": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.4
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B2-W0-M10",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "6ff8db15688bb46e8dfceef1b653a303ab32cb325d78ff86d34839a660fea89e"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 20,
+          "mean_steps": 160.15,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 10,
+            "rate": 0.5
+          },
+          "online": {
+            "triggers": 0,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 0.0,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {},
+            "chosen_candidates": {},
+            "per_episode": {
+              "triggers": 0.0,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.0,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-B2-W0-M11",
+          "checkpoint": {
+            "step": 1024,
+            "sha256": "9d4b414cb32b3fd12e38eddc529e56aaa7c691d1658040d8e55bfe0d0f048c88"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      },
+      "D1_v2": {
+        "M00": {
+          "total": 20,
+          "mean_steps": 208.95,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 11,
+            "rate": 0.55
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.3
+          },
+          "online": {
+            "triggers": 55,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 8.51297255139798,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 55
+            },
+            "chosen_candidates": {
+              "policy_nudge_nx": 10,
+              "policy_nudge_px": 2,
+              "retract_open_toward_bowl_zone": 43
+            },
+            "per_episode": {
+              "triggers": 2.75,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.42564862756989896,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-D1_V2-W0-M00",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "564cd9ba2b30efd01d36a8b4e8884a0c005f98c7253b9324f4103ee89fa45f30"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M10": {
+          "total": 20,
+          "mean_steps": 173.9,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "online": {
+            "triggers": 48,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 10.728135906159878,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 48
+            },
+            "chosen_candidates": {
+              "descend_open_probe": 2,
+              "policy_nudge_nx": 13,
+              "policy_nudge_ny": 3,
+              "policy_nudge_py": 2,
+              "retract_open": 1,
+              "retract_open_shift_y_neg": 1,
+              "retract_open_toward_bowl_zone": 26
+            },
+            "per_episode": {
+              "triggers": 2.4,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.5364067953079938,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-D1_V2-W0-M10",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "a06b6cabd7d09999f4ed0ab23cfa6a58d9bbdbd6e74417dc24d6fa780dd4b0c7"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        },
+        "M11": {
+          "total": 20,
+          "mean_steps": 165.75,
+          "stage1_reached_bowl": {
+            "count": 15,
+            "rate": 0.75
+          },
+          "stage2_lifted_bowl": {
+            "count": 12,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 14,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 13,
+            "rate": 0.65
+          },
+          "online": {
+            "triggers": 26,
+            "external_calls": 0,
+            "fallbacks": 0,
+            "wm_latency_s": 5.7441140078008175,
+            "external_latency_s": 0.0,
+            "trigger_reasons": {
+              "stall_or_oscillation": 21,
+              "workspace_drift": 5
+            },
+            "chosen_candidates": {
+              "policy_nudge_nx": 1,
+              "policy_nudge_ny": 4,
+              "policy_nudge_px": 1,
+              "retract_open": 4,
+              "retract_open_shift_y_neg": 1,
+              "retract_open_toward_bowl_zone": 15
+            },
+            "per_episode": {
+              "triggers": 1.3,
+              "external_calls": 0.0,
+              "fallbacks": 0.0,
+              "wm_latency_s": 0.2872057003900409,
+              "external_latency_s": 0.0
+            }
+          },
+          "evidence_id": "RSI-OOD_20-D1_V2-W0-M11",
+          "checkpoint": {
+            "step": 2048,
+            "sha256": "798dc97b55c49c387a0fcfbe0a30b4cf661a8624c63a63b7767cce82896a7bca"
+          },
+          "dataset_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f"
+        }
+      }
+    },
+    "aggregate_counts": {
+      "A": {
+        "successes": 23,
+        "episodes": 80
+      },
+      "B1": {
+        "successes": 52,
+        "episodes": 80
+      },
+      "B2": {
+        "successes": 31,
+        "episodes": 60
+      },
+      "D1_v2": {
+        "successes": 31,
+        "episodes": 60
+      }
+    },
+    "source_fold_label": "ood_20"
+  },
+  "online_diagnostics": {
+    "historical_external_selector_all_episodes": {
+      "total": 120,
+      "triggers": 139,
+      "external_calls": 119,
+      "fallbacks": 3,
+      "wm_latency_s": 28.208094014786184,
+      "external_latency_s": 1475.5846532396972,
+      "trigger_reasons": {
+        "stall_or_oscillation": 124,
+        "workspace_drift": 15
+      },
+      "chosen_candidates": {
+        "close_and_lift": 7,
+        "descend_open_probe": 20,
+        "policy_nudge_nx": 2,
+        "policy_nudge_ny": 22,
+        "policy_nudge_px": 25,
+        "policy_nudge_py": 4,
+        "policy_raw": 19,
+        "retract_open": 12,
+        "retract_open_shift_x_pos": 7,
+        "retract_open_shift_y_neg": 9,
+        "retract_open_toward_bowl_zone": 12
+      },
+      "per_episode": {
+        "triggers": 1.1583333333333334,
+        "external_calls": 0.9916666666666667,
+        "fallbacks": 0.025,
+        "wm_latency_s": 0.2350674501232182,
+        "external_latency_s": 12.296538776997476
+      },
+      "evidence_ids": [
+        "RSI-VAL_10-C2-W0-M00",
+        "RSI-VAL_10-C2-W0-M10",
+        "RSI-VAL_10-C2-W0-M11",
+        "RSI-VAL_10-D2-W0-M00",
+        "RSI-VAL_10-D2-W0-M10",
+        "RSI-VAL_10-D2-W0-M11",
+        "RSI-VAL_10-C2-W18-M00",
+        "RSI-VAL_10-C2-W18-M10",
+        "RSI-VAL_10-C2-W18-M11",
+        "RSI-VAL_10-D2-W18-M00",
+        "RSI-VAL_10-D2-W18-M10",
+        "RSI-VAL_10-D2-W18-M11"
+      ]
+    },
+    "current_external_http": {
+      "validation": "local mocked HTTP and timeout fallback unit tests",
+      "historical_experiment_rerun": false
+    }
+  },
+  "dataset": {
+    "collection": {
+      "evidence_id": "RSI-DATA-COLLECTION",
+      "seed": 2026,
+      "attempted": 150,
+      "accepted": 148,
+      "by_family_source": {
+        "cold_start_idle|train_parent": {
+          "attempted": 24,
+          "accepted": 24
+        },
+        "missed_grasp_recovery|train_parent": {
+          "attempted": 21,
+          "accepted": 21
+        },
+        "place_drop_recovery|train_parent": {
+          "attempted": 33,
+          "accepted": 33
+        },
+        "cold_start_idle|new_random": {
+          "attempted": 26,
+          "accepted": 25
+        },
+        "missed_grasp_recovery|new_random": {
+          "attempted": 29,
+          "accepted": 28
+        },
+        "place_drop_recovery|new_random": {
+          "attempted": 17,
+          "accepted": 17
+        }
+      },
+      "failure_reasons": {
+        "not_success": 2
+      },
+      "steps": {
+        "mean": 118.04729729729729,
+        "min": 89,
+        "max": 281
+      },
+      "retries": {
+        "mean": 0.006756756756756757,
+        "total": 1
+      },
+      "val_leak_guard": {
+        "parent_intersection_empty": true,
+        "init_state_overlap_count": 0,
+        "min_val_state_l2": 0.09995365284220632,
+        "episode_count": 148
+      },
+      "expert_params": {
+        "jitter_xy": true,
+        "max_steps": 280
+      }
+    },
+    "merged": {
+      "evidence_id": "RSI-DATA-MERGED",
+      "episodes": 148,
+      "family_counts": {
+        "cold_start_idle": 49,
+        "missed_grasp_recovery": 49,
+        "place_drop_recovery": 50
+      },
+      "filtered_disturb_windows": 1339,
+      "merged_train_finger_max_abs_residual_m": 1.1872007314728261e-07,
+      "min_val_state_l2": 0.09995365284220632,
+      "mvp_manifest_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f",
+      "episodes_by_split": {
+        "train": 188,
+        "val": 10
+      },
+      "split_assertions": {
+        "parent_intersection_count": 0,
+        "parent_intersection_empty": true,
+        "train_parent_count": 110,
+        "val_parent_count": 10
+      },
+      "calibration": {
+        "fit_split": "train only",
+        "max_abs_residual_m": 1.1872007314728261e-07,
+        "offset_m": [
+          [
+            -7.008237892511366e-11,
+            4.332932923937674e-11,
+            -0.04460000041275902
+          ],
+          [
+            -1.5491875316583528e-10,
+            5.833746211294014e-11,
+            -0.04459999920417148
+          ]
+        ],
+        "slope": [
+          [
+            -0.9999999954316895,
+            2.866148521421445e-09,
+            -7.503258402669733e-09
+          ],
+          [
+            -1.000000005741887,
+            -4.117926208848769e-10,
+            5.269237315068162e-09
+          ]
+        ],
+        "workspace_center_m": [
+          -0.04422374069690704,
+          0.18033117055892944,
+          0.9251473546028137
+        ]
+      }
+    },
+    "state_distance_basis": "L2 of simulator state vectors with the time column removed",
+    "windows": {
+      "merged": {
+        "train": {
+          "H2": 1128,
+          "H8": 15233
+        },
+        "val": {
+          "H2": 60,
+          "H8": 621
+        }
+      },
+      "original": {
+        "train": {
+          "H2": 240,
+          "H8": 3097
+        },
+        "val": {
+          "H2": 60,
+          "H8": 621
+        }
+      },
+      "evidence_ids": [
+        "RSI-DATA-WINDOWS",
+        "RSI-DATA-MVP-WINDOWS"
+      ]
+    }
+  },
+  "ood_isolation": {
+    "all_ood_states_passed": true,
+    "all_pairwise_new_reset_distances_ge_minimum": true,
+    "count": 20,
+    "min_state_l2": 0.0001,
+    "seed": 9001,
+    "seed_end_exclusive": 9021,
+    "train_parent_count": 40,
+    "val_parent_count": 10,
+    "npz_sha256": "8f545a3f835d57ae2ae568d9e13353b2285219204c5f8cc4abb78d8212fc7c4b",
+    "dataset_manifest_sha256": "c53d0f38dff41c530e028706da07547c9cc3ab9cafbce292d176593874ff792f",
+    "resets": [
+      {
+        "init_state_sha256": "0d30be47dca077ddb0c9fca541799071b11d6aa1ccb65123a5403064abb7e298",
+        "min_excluded_state_l2": 0.022862058816209556,
+        "min_train_state_l2": 0.18781509264373622,
+        "min_val_state_l2": 0.18687326008034433,
+        "ok": true,
+        "parent_id": "ood_random::9001",
+        "seed": 9001
+      },
+      {
+        "init_state_sha256": "8d7aac9c31de65dd6c69087afa8db3c4eac04cb2e451e6e025c3fd746fb2c167",
+        "min_excluded_state_l2": 0.01966929866743952,
+        "min_train_state_l2": 0.18778391333555539,
+        "min_val_state_l2": 0.18925220943139745,
+        "ok": true,
+        "parent_id": "ood_random::9002",
+        "seed": 9002
+      },
+      {
+        "init_state_sha256": "26932eb3fdd7506e980115f8c8be8dd4b687f4c470e6914ca496c5f06583ab06",
+        "min_excluded_state_l2": 0.021889900924036348,
+        "min_train_state_l2": 0.1861624979529722,
+        "min_val_state_l2": 0.18944692510001043,
+        "ok": true,
+        "parent_id": "ood_random::9003",
+        "seed": 9003
+      },
+      {
+        "init_state_sha256": "3c78932eae62391b590ec1f11ed6f449eb89d9b7ecb2fe5d72eab443c5bb412e",
+        "min_excluded_state_l2": 0.015230387395391266,
+        "min_train_state_l2": 0.18578033778704064,
+        "min_val_state_l2": 0.18693213916311657,
+        "ok": true,
+        "parent_id": "ood_random::9004",
+        "seed": 9004
+      },
+      {
+        "init_state_sha256": "b4d4b962ee2343210b6fec7a3ca44dbb0a72ba91816a2cc8fcd05ab53ff4c5e7",
+        "min_excluded_state_l2": 0.0233594976174707,
+        "min_train_state_l2": 0.18691609504893705,
+        "min_val_state_l2": 0.18817861301274932,
+        "ok": true,
+        "parent_id": "ood_random::9005",
+        "seed": 9005
+      },
+      {
+        "init_state_sha256": "e8672aeaea6028f97c4a3fa7eba29bb076ea3000026743025e70dca2133be74e",
+        "min_excluded_state_l2": 0.02139119859355985,
+        "min_train_state_l2": 0.18701816944437621,
+        "min_val_state_l2": 0.1876140471607878,
+        "ok": true,
+        "parent_id": "ood_random::9006",
+        "seed": 9006
+      },
+      {
+        "init_state_sha256": "6af2659e5f844c97bac6e573a2f0d625756062431f9fb40818215f20dfef4b02",
+        "min_excluded_state_l2": 0.018097337971344173,
+        "min_train_state_l2": 0.1899405286863699,
+        "min_val_state_l2": 0.19047089862789499,
+        "ok": true,
+        "parent_id": "ood_random::9007",
+        "seed": 9007
+      },
+      {
+        "init_state_sha256": "d37c385e6350e9b833fb0d505e0ddd134b9da7b620789c63d87f5247e272d748",
+        "min_excluded_state_l2": 0.026139943688166332,
+        "min_train_state_l2": 0.19110209412225468,
+        "min_val_state_l2": 0.1908738636047137,
+        "ok": true,
+        "parent_id": "ood_random::9008",
+        "seed": 9008
+      },
+      {
+        "init_state_sha256": "d11a2f307c3b26454f21a70e0ea21f250e92f9a182baf377e59d8dc81d422688",
+        "min_excluded_state_l2": 0.018736053099688375,
+        "min_train_state_l2": 0.18807900806945257,
+        "min_val_state_l2": 0.18552247204090924,
+        "ok": true,
+        "parent_id": "ood_random::9009",
+        "seed": 9009
+      },
+      {
+        "init_state_sha256": "53c3610e5e14471aa27784c4c356aa5d9467482a4f0c97bdfd8aa662728da151",
+        "min_excluded_state_l2": 0.021534944899368896,
+        "min_train_state_l2": 0.18811277535999563,
+        "min_val_state_l2": 0.18755114030732456,
+        "ok": true,
+        "parent_id": "ood_random::9010",
+        "seed": 9010
+      },
+      {
+        "init_state_sha256": "c4efa68320f76733aefa398d772e9561b2265f01cad55b092d90e8f5551f2bc3",
+        "min_excluded_state_l2": 0.01773698192963935,
+        "min_train_state_l2": 0.18769286956388584,
+        "min_val_state_l2": 0.1885185744790803,
+        "ok": true,
+        "parent_id": "ood_random::9011",
+        "seed": 9011
+      },
+      {
+        "init_state_sha256": "fb5f56889cebc4639cab5421f4ec565e44f77257602c096318abfb5e9353e86f",
+        "min_excluded_state_l2": 0.01744721336930166,
+        "min_train_state_l2": 0.18758603086276052,
+        "min_val_state_l2": 0.18744489178205306,
+        "ok": true,
+        "parent_id": "ood_random::9012",
+        "seed": 9012
+      },
+      {
+        "init_state_sha256": "496e45c7c15cf77540ec83d74eea4dc45ccd5f6afa9ae1506e564e255f45d422",
+        "min_excluded_state_l2": 0.024355538965247437,
+        "min_train_state_l2": 0.18763884204404757,
+        "min_val_state_l2": 0.1862757649356387,
+        "ok": true,
+        "parent_id": "ood_random::9013",
+        "seed": 9013
+      },
+      {
+        "init_state_sha256": "10b1891ad76e12efc3c021799eaf7b91c515d8e64df321ff2e32c4d42cafe6fd",
+        "min_excluded_state_l2": 0.019159816454652454,
+        "min_train_state_l2": 0.18741773776007664,
+        "min_val_state_l2": 0.18651898857962118,
+        "ok": true,
+        "parent_id": "ood_random::9014",
+        "seed": 9014
+      },
+      {
+        "init_state_sha256": "c8da79bdea2de3b38c8782eb7d6bff42e3e2c92436c09ed9256e3147a273249a",
+        "min_excluded_state_l2": 0.020372000836039485,
+        "min_train_state_l2": 0.18469199213258075,
+        "min_val_state_l2": 0.18721700963985255,
+        "ok": true,
+        "parent_id": "ood_random::9015",
+        "seed": 9015
+      },
+      {
+        "init_state_sha256": "f4cabc17717c3328e48d8474890ee02aa1d64eaa9082835075c54047f275733d",
+        "min_excluded_state_l2": 0.014802710201007799,
+        "min_train_state_l2": 0.18810508907728507,
+        "min_val_state_l2": 0.1880453206286395,
+        "ok": true,
+        "parent_id": "ood_random::9016",
+        "seed": 9016
+      },
+      {
+        "init_state_sha256": "e47a7b4562037e013489e62f7e56ea84e6ec93faffe9d6229a21273e54189c64",
+        "min_excluded_state_l2": 0.014180123162932398,
+        "min_train_state_l2": 0.1870311622070794,
+        "min_val_state_l2": 0.1885163959559064,
+        "ok": true,
+        "parent_id": "ood_random::9017",
+        "seed": 9017
+      },
+      {
+        "init_state_sha256": "2369591a379ee7336616b7cdd13e6b4fecea12bc223ad6bb36ae919ccee82e13",
+        "min_excluded_state_l2": 0.016674131533288446,
+        "min_train_state_l2": 0.18925822831247446,
+        "min_val_state_l2": 0.1889752000523637,
+        "ok": true,
+        "parent_id": "ood_random::9018",
+        "seed": 9018
+      },
+      {
+        "init_state_sha256": "3ef440b541e5055e3c024fd2a5d86463a77f6ab4a916a5722bd915ac7453506a",
+        "min_excluded_state_l2": 0.015906571853683434,
+        "min_train_state_l2": 0.18524915250992158,
+        "min_val_state_l2": 0.18710693542866907,
+        "ok": true,
+        "parent_id": "ood_random::9019",
+        "seed": 9019
+      },
+      {
+        "init_state_sha256": "9bd4a222d3d9095b8635f72380d547afb6d9c060154e0caa3131283e2bac5825",
+        "min_excluded_state_l2": 0.020374052852047277,
+        "min_train_state_l2": 0.18714990588918565,
+        "min_val_state_l2": 0.18542445581131337,
+        "ok": true,
+        "parent_id": "ood_random::9020",
+        "seed": 9020
+      }
+    ],
+    "evidence_id": "RSI-OOD-AUDIT",
+    "excluded_corrective_episode_count": 148,
+    "distance_basis": "L2 of simulator state vectors with the time column removed",
+    "min_train_state_l2": 0.18469199213258075,
+    "min_val_state_l2": 0.18542445581131337,
+    "min_excluded_state_l2": 0.014180123162932398
+  },
+  "evidence_catalog_scope": "IDs resolve here to staged source descriptions and SHA-256 fingerprints. Links are relative to this summary and appear only for sources included in the package.",
+  "evidence": {
+    "RSI-VAL10-A-W0": {
+      "description": "Included Opt-3a paired closed-loop aggregate",
+      "source_sha256": "0ad58b543c569320ad897499812e0247df7d24679e120a78e92358e37496c50b",
+      "kind": "included aggregate",
+      "link": "../mvp50_opt/closed_loop/opt3a_cosine_warm0.json"
+    },
+    "RSI-VAL_10-B1-W0-M00": {
+      "description": "Historical val_10 B1 M00, warm_start=0",
+      "source_sha256": "0c42a2a5ac8fff0d77f378f8e5e3630d3a5a539f88b85a10fb66aced99663489",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W0-M01": {
+      "description": "Historical val_10 B1 M01, warm_start=0",
+      "source_sha256": "4c0ec82fb43335617bec19902ba728d12ac808ffea68170ad40074e8882fde62",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W0-M10": {
+      "description": "Historical val_10 B1 M10, warm_start=0",
+      "source_sha256": "f76ffdbabe4e61b9794a406843e16163065d736bf9f27b0d59b4bf723d51d1df",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W0-M11": {
+      "description": "Historical val_10 B1 M11, warm_start=0",
+      "source_sha256": "f73cc998a3a2c9a1bbdba0827dac68aeec8eb5b803f5c701a1f581d68709b339",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W0-M00": {
+      "description": "Historical val_10 B2 M00, warm_start=0",
+      "source_sha256": "8badc6f27dfaca039609b1518e9fe71019444e309cddb613e08f21b6bbe03261",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W0-M01": {
+      "description": "Historical val_10 B2 M01, warm_start=0",
+      "source_sha256": "0698f104b1d6a3aa69001c5992e132aede77611080c217067afd8aa4249407f7",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W0-M10": {
+      "description": "Historical val_10 B2 M10, warm_start=0",
+      "source_sha256": "68ebcb0e7c761f8f588480314d567849117aa99f5b836addff3ac3a890aff595",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W0-M11": {
+      "description": "Historical val_10 B2 M11, warm_start=0",
+      "source_sha256": "ced310266e682c7687ad731793ddaaf1ab4fcc0247e1e3152a21b6e38ce9a644",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W0-M00": {
+      "description": "Historical val_10 C1_v1 M00, warm_start=0",
+      "source_sha256": "3c638576346d260267c98424825438a6516d60c31e158bdf049ef492564fd7de",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W0-M01": {
+      "description": "Historical val_10 C1_v1 M01, warm_start=0",
+      "source_sha256": "e52112a580ea284fcb1aee84c6889b8afdf1a12fd53f874c83ab278d9dea96da",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W0-M10": {
+      "description": "Historical val_10 C1_v1 M10, warm_start=0",
+      "source_sha256": "944cbe2b385504b270fa8d80bbbaca5cc29d6a2c1c838fc22e7999aa7cc7b5ea",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W0-M11": {
+      "description": "Historical val_10 C1_v1 M11, warm_start=0",
+      "source_sha256": "36608f401007824747d74c599978c6d20c1403fc0e60ca389922c5b480a961fb",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W0-M00": {
+      "description": "Historical val_10 C1_v2 M00, warm_start=0",
+      "source_sha256": "4a24cc9c259c61d3ea46afa44dbb38eb66164f494ed572f9340fe7b5c1fa0bae",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W0-M01": {
+      "description": "Historical val_10 C1_v2 M01, warm_start=0",
+      "source_sha256": "f19b526e4e2dd4a1e308094867ee57eceabebbc03434e25ff33babaea4de8324",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W0-M10": {
+      "description": "Historical val_10 C1_v2 M10, warm_start=0",
+      "source_sha256": "589be2f6bde65da072608326ee48f19ae325a190da1ad38045255f09589e6820",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W0-M11": {
+      "description": "Historical val_10 C1_v2 M11, warm_start=0",
+      "source_sha256": "f7ae09c9812032c6d909060f94635475ac491841b7751efe76af86dfec7c9590",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W0-M00": {
+      "description": "Historical val_10 C2 M00, warm_start=0",
+      "source_sha256": "3e6c7b2d34c8fa865b3d9e1139dd2d8b7abadbeee826ce2429b4cd5446cbadac",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W0-M10": {
+      "description": "Historical val_10 C2 M10, warm_start=0",
+      "source_sha256": "f56d39a883f3617cfe611953ef14b123d962b6991d35637b2b38925baccc0975",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W0-M11": {
+      "description": "Historical val_10 C2 M11, warm_start=0",
+      "source_sha256": "32fbba9f2ec333e34a40495ca6646ed3a3edd6c8438e987263b99651d37bfd9b",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W0-M00": {
+      "description": "Historical val_10 D1_v2 M00, warm_start=0",
+      "source_sha256": "c598ad0c2ba1e618692f899ff8972eca35235da46ee5a8a58d8f0cceede6fab0",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W0-M01": {
+      "description": "Historical val_10 D1_v2 M01, warm_start=0",
+      "source_sha256": "8c9848cf2292c16b16e254e3e7fab01ffb041449b6e9216616d086d5a75402b1",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W0-M10": {
+      "description": "Historical val_10 D1_v2 M10, warm_start=0",
+      "source_sha256": "ac58cff6e6986104501a6e51910fcf1901bb8d1b89aff07e288e32f81a8d8943",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W0-M11": {
+      "description": "Historical val_10 D1_v2 M11, warm_start=0",
+      "source_sha256": "31752a01e6ff884746f81015ef0edc04f367a6145fa36708973efa80d70a4efc",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W0-M00": {
+      "description": "Historical val_10 D2 M00, warm_start=0",
+      "source_sha256": "66919769089a320f55e6b5ec97f05c163845afeaf84494d3ba27a68e5e47b1f5",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W0-M10": {
+      "description": "Historical val_10 D2 M10, warm_start=0",
+      "source_sha256": "2ba1e01b95f098e27180a2df2ff178aeaafdfc4d58e968b902149fa6ad0cc1b5",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W0-M11": {
+      "description": "Historical val_10 D2 M11, warm_start=0",
+      "source_sha256": "adeadf758645b3847ccdba50c0c502af90c4c5980cc7d9a51c55d38685310686",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL10-A-W18": {
+      "description": "Included Opt-3a paired closed-loop aggregate",
+      "source_sha256": "f6296b69fb1b32580b4bd4d7b447e8e86e118f049b577960c4358381ded006e5",
+      "kind": "included aggregate",
+      "link": "../mvp50_opt/closed_loop/opt3a_cosine_warm18.json"
+    },
+    "RSI-VAL_10-B1-W18-M00": {
+      "description": "Historical val_10 B1 M00, warm_start=18",
+      "source_sha256": "e89cd959cc3db1f40ecf3252d7f0c0c7dc98d638950da54648bcf50764537e98",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W18-M01": {
+      "description": "Historical val_10 B1 M01, warm_start=18",
+      "source_sha256": "2e97f5a720ee095478e31cc71e79da078eb8f4f3d798a9073666a2b2d1eefdbc",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W18-M10": {
+      "description": "Historical val_10 B1 M10, warm_start=18",
+      "source_sha256": "bc418f984afb6c8faff2d6e1428c7415d90bffe8247d67cc9fe0269491a30248",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B1-W18-M11": {
+      "description": "Historical val_10 B1 M11, warm_start=18",
+      "source_sha256": "c60b119d8b9c2772d3d362be37807e4f445c4c9ad356b574f2dec4c7ee686b0b",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W18-M00": {
+      "description": "Historical val_10 B2 M00, warm_start=18",
+      "source_sha256": "cd887d98abf55e6257561d1dc52a00b2692731098179b387bb39ece81dfe4200",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W18-M01": {
+      "description": "Historical val_10 B2 M01, warm_start=18",
+      "source_sha256": "261fb7b907ddae480f3daceb1770c1ff66e62808872446c28aa736d3d8d34c3f",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W18-M10": {
+      "description": "Historical val_10 B2 M10, warm_start=18",
+      "source_sha256": "599d1fbf9c9efc828c26f6cee80f17c7d6d71726aa29f590d5a0c7ed44fe34cd",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-B2-W18-M11": {
+      "description": "Historical val_10 B2 M11, warm_start=18",
+      "source_sha256": "33e51e036557fd7cbe012f07ae41ba9f7ab53d62b10d6c70f7a11548ee0a5883",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W18-M00": {
+      "description": "Historical val_10 C1_v1 M00, warm_start=18",
+      "source_sha256": "68b91c43928965a2fb10cae6bb5f30c3334e2732fe1680c2fb835c779e7ff49e",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W18-M01": {
+      "description": "Historical val_10 C1_v1 M01, warm_start=18",
+      "source_sha256": "d04a62e196dc8273978c1aca35064e5470a0fe3be3c8060c9370bbc49a824aa1",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W18-M10": {
+      "description": "Historical val_10 C1_v1 M10, warm_start=18",
+      "source_sha256": "d1abecb3edaaee5d9bbc77e95fd474ac56d67050475c30d153e0717265605ece",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V1-W18-M11": {
+      "description": "Historical val_10 C1_v1 M11, warm_start=18",
+      "source_sha256": "a02b8990735b1dbbbb216ad9e27edc9c3dccff332a9753eeaf9d158ff47be2ec",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W18-M00": {
+      "description": "Historical val_10 C1_v2 M00, warm_start=18",
+      "source_sha256": "e1b651b4b7e9e2eeb3e02070c3c4d17d37e6e724235725053749e7af2af8be2a",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W18-M01": {
+      "description": "Historical val_10 C1_v2 M01, warm_start=18",
+      "source_sha256": "593142b840fc6a0370005c1fd4a641de0463e5691e4eba930652d4f883b3c9e3",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W18-M10": {
+      "description": "Historical val_10 C1_v2 M10, warm_start=18",
+      "source_sha256": "afb22b43fd6644295ad2cbb77c3a779af25c132594cae6aed08fa1ea614e625a",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C1_V2-W18-M11": {
+      "description": "Historical val_10 C1_v2 M11, warm_start=18",
+      "source_sha256": "76e1e0f30831e3595ac87ed9955cf5386a0bb03c5b84ff1652511c7fe4124979",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W18-M00": {
+      "description": "Historical val_10 C2 M00, warm_start=18",
+      "source_sha256": "a69263c29f2d8fa46cc3b6be6d8ac6e660a2978d50dd23a6e9e30cc42760df47",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W18-M10": {
+      "description": "Historical val_10 C2 M10, warm_start=18",
+      "source_sha256": "539a759b7a3b019326659d7205a5bfeb00e2605b4fd16ba3be6844109c57d512",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-C2-W18-M11": {
+      "description": "Historical val_10 C2 M11, warm_start=18",
+      "source_sha256": "475711b1b8a1e26591f2de14581cdda8bddcd1aab4c387c13787376cb2d8d347",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W18-M00": {
+      "description": "Historical val_10 D1_v2 M00, warm_start=18",
+      "source_sha256": "6a7964c65e30e0973bf06aae9361e44889567c33f2a4e97b1a8ef85021b20302",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W18-M01": {
+      "description": "Historical val_10 D1_v2 M01, warm_start=18",
+      "source_sha256": "43047535f16cf5cb8bdfafba2ca62d0ef26c7b25ecd41e1815c83e629d3b3634",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W18-M10": {
+      "description": "Historical val_10 D1_v2 M10, warm_start=18",
+      "source_sha256": "62e868947365045aa1bca671d5990f51a365c78943ac0a7439422084cf2cc23e",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D1_V2-W18-M11": {
+      "description": "Historical val_10 D1_v2 M11, warm_start=18",
+      "source_sha256": "857f7715d914553c3c5381844536cdf902f16dbe713443fce606b08493690608",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W18-M00": {
+      "description": "Historical val_10 D2 M00, warm_start=18",
+      "source_sha256": "428b7a4476ac8d71d20b2d9afc2afa01d9bd044f4fdda817b0b321794459fc25",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W18-M10": {
+      "description": "Historical val_10 D2 M10, warm_start=18",
+      "source_sha256": "be267f33baa97a7e8ce012a83937e9c2129e01c5dd79d1653653c2553c2ab932",
+      "kind": "staged evaluation"
+    },
+    "RSI-VAL_10-D2-W18-M11": {
+      "description": "Historical val_10 D2 M11, warm_start=18",
+      "source_sha256": "81756a6c339a164df5fc6423e2c5d995ca35a291c1d9961fe95ad53c7d1ad8bc",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-A-W0-M00": {
+      "description": "Historical ood_20 A M00, warm_start=0",
+      "source_sha256": "996c785910543c588dd842b15923ade0af9d9d44fec65f287aaf8d98b66668ab",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-A-W0-M01": {
+      "description": "Historical ood_20 A M01, warm_start=0",
+      "source_sha256": "c3e81427abbe934b134633c1dca3f0cf6375e5e5ee5eb38b35d4da67cbd56ec4",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-A-W0-M10": {
+      "description": "Historical ood_20 A M10, warm_start=0",
+      "source_sha256": "034132d3271d960bcf594a0b56e4ecd2733f8560345d2666bfd9e9502274862c",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-A-W0-M11": {
+      "description": "Historical ood_20 A M11, warm_start=0",
+      "source_sha256": "8977a343d15e45975b1d9c4b5a0675857b6b7aca8aadec7c816ec4e91df53920",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B1-W0-M00": {
+      "description": "Historical ood_20 B1 M00, warm_start=0",
+      "source_sha256": "48bdf7bd2a400fd52191cbe64435f8e8af0c1dfd4e3eb419ec16d8408b95fba4",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B1-W0-M01": {
+      "description": "Historical ood_20 B1 M01, warm_start=0",
+      "source_sha256": "d60f456cc88b0363d69de8dcd97050f3521607ee32585acb809c348107100618",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B1-W0-M10": {
+      "description": "Historical ood_20 B1 M10, warm_start=0",
+      "source_sha256": "f1cae2dae3e75f326decf8279c40d59c85ea7ac4b756ff708e3c51d045b7ad23",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B1-W0-M11": {
+      "description": "Historical ood_20 B1 M11, warm_start=0",
+      "source_sha256": "bc4434e2e53a755bf48252a1f25557ea483ea27c73d0fbbdcedc44fc4b7a2bf6",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B2-W0-M00": {
+      "description": "Historical ood_20 B2 M00, warm_start=0",
+      "source_sha256": "aef60113a584fcb26e46259371e74ff841a5896c81460fb622a8184c7869605a",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B2-W0-M10": {
+      "description": "Historical ood_20 B2 M10, warm_start=0",
+      "source_sha256": "efbe2a9f47b13272755463079b3120c5cea0578b5f059d6fdc2d4ddf0685ae93",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-B2-W0-M11": {
+      "description": "Historical ood_20 B2 M11, warm_start=0",
+      "source_sha256": "defd1e0c2da09cf85c8a57db942fb6a841a0ef4d31b1555357542c515cdd0c35",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-D1_V2-W0-M00": {
+      "description": "Historical ood_20 D1_v2 M00, warm_start=0",
+      "source_sha256": "47b6a0801ac4ff3427964d2ea5c6576639e308b00af3f6c73b2f69cc61b378b1",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-D1_V2-W0-M10": {
+      "description": "Historical ood_20 D1_v2 M10, warm_start=0",
+      "source_sha256": "0df5e7f88290d96885a0e2df5247db7148f38a65c0f421effb44923eaf96e101",
+      "kind": "staged evaluation"
+    },
+    "RSI-OOD_20-D1_V2-W0-M11": {
+      "description": "Historical ood_20 D1_v2 M11, warm_start=0",
+      "source_sha256": "88ee7db7a6f03bbaf2729a6a473791565055c2ef28643c3e7020e9a247a34306",
+      "kind": "staged evaluation"
+    },
+    "RSI-DATA-COLLECTION": {
+      "description": "CPU corrective collection manifest",
+      "source_sha256": "38b6fa0db78df0ece751c36dfb9a258f079cbbf684baf8595f72d4ecf45c3055",
+      "kind": "staged dataset evidence"
+    },
+    "RSI-DATA-MERGED": {
+      "description": "Merged dataset manifest",
+      "source_sha256": "61a479430cd9753fa6c4d8c72f9b272e747b377452eb1f1905267f1165eb865a",
+      "kind": "staged dataset evidence"
+    },
+    "RSI-OOD-AUDIT": {
+      "description": "Random reset isolation audit",
+      "source_sha256": "9d1b4cb3a34a4d207d770c8e1d0f9caff7b4d5cbe751056da9b47a5b4456c135",
+      "kind": "staged dataset evidence"
+    },
+    "RSI-DATA-WINDOWS": {
+      "description": "Historical corrective report with merged window counts. The raw window arrays are not staged.",
+      "kind": "staged report",
+      "source_sha256": "5ea081fbf36d6af463c27ffc14640fc612a8be5b2355e994d36fbc8c2fadaa59"
+    },
+    "RSI-DATA-MVP-WINDOWS": {
+      "description": "Included MVP50 dataset summary with original window counts",
+      "kind": "included aggregate",
+      "link": "../mvp50/dataset_summary.json",
+      "source_sha256": "8406a3500d67689b7e275053482b411190c5978dff516d874023c59b52b88871"
+    }
+  }
+}

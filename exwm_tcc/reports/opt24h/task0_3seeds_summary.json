@@ -1,0 +1,348 @@
+{
+  "offline": {
+    "71": {
+      "M00": {
+        "val_h8_loss": 0.6594754444036315,
+        "val_h8_trans_l2": 0.26141997603828226,
+        "val_h8_sw_jaw": 0.5750469924812031
+      },
+      "M01": {
+        "val_h8_loss": 0.6615572574633907,
+        "val_h8_trans_l2": 0.26023830845511087,
+        "val_h8_sw_jaw": 0.6000469924812031
+      },
+      "M10": {
+        "val_h8_loss": 0.6806967808428593,
+        "val_h8_trans_l2": 0.2563386777299238,
+        "val_h8_sw_jaw": 0.5419642857142858
+      },
+      "M11": {
+        "val_h8_loss": 0.6859255040517368,
+        "val_h8_trans_l2": 0.24855575621487308,
+        "val_h8_sw_jaw": 0.5671992481203008
+      }
+    },
+    "73": {
+      "M00": {
+        "val_h8_loss": 0.673888363412037,
+        "val_h8_trans_l2": 0.269932854375132,
+        "val_h8_sw_jaw": 0.6303571428571428
+      },
+      "M01": {
+        "val_h8_loss": 0.6751914339173051,
+        "val_h8_trans_l2": 0.2615333651102424,
+        "val_h8_sw_jaw": 0.6116541353383459
+      },
+      "M10": {
+        "val_h8_loss": 0.6899089198949448,
+        "val_h8_trans_l2": 0.2625056610013137,
+        "val_h8_sw_jaw": 0.6163063909774437
+      },
+      "M11": {
+        "val_h8_loss": 0.68409847272575,
+        "val_h8_trans_l2": 0.26083722316234836,
+        "val_h8_sw_jaw": 0.6582236842105263
+      }
+    },
+    "79": {
+      "M00": {
+        "val_h8_loss": 0.6726859433639453,
+        "val_h8_trans_l2": 0.2648221135946965,
+        "val_h8_sw_jaw": 0.6508928571428572
+      },
+      "M01": {
+        "val_h8_loss": 0.6655121812305973,
+        "val_h8_trans_l2": 0.2679594359318454,
+        "val_h8_sw_jaw": 0.6759398496240602
+      },
+      "M10": {
+        "val_h8_loss": 0.6812987458110815,
+        "val_h8_trans_l2": 0.26273357640358624,
+        "val_h8_sw_jaw": 0.5830357142857142
+      },
+      "M11": {
+        "val_h8_loss": 0.7040044525203305,
+        "val_h8_trans_l2": 0.2727792607897537,
+        "val_h8_sw_jaw": 0.5446898496240602
+      }
+    }
+  },
+  "closed_loop": {
+    "71": {
+      "w0_k4": {
+        "M00": {
+          "val_succ": 0,
+          "val_ov": 1,
+          "val_lift": 1,
+          "val_steps": 250.0,
+          "train_succ": 0
+        },
+        "M01": {
+          "val_succ": 1,
+          "val_ov": 7,
+          "val_lift": 7,
+          "val_steps": 247.1,
+          "train_succ": 1
+        },
+        "M10": {
+          "val_succ": 5,
+          "val_ov": 6,
+          "val_lift": 7,
+          "val_steps": 171.9,
+          "train_succ": 4
+        },
+        "M11": {
+          "val_succ": 6,
+          "val_ov": 7,
+          "val_lift": 8,
+          "val_steps": 180.8,
+          "train_succ": 2
+        }
+      },
+      "w18_k8": {
+        "M00": {
+          "val_succ": 8,
+          "val_ov": 8,
+          "val_lift": 9,
+          "val_steps": 124.3,
+          "train_succ": 5
+        },
+        "M01": {
+          "val_succ": 8,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 121.5,
+          "train_succ": 5
+        },
+        "M10": {
+          "val_succ": 7,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 129.1,
+          "train_succ": 4
+        },
+        "M11": {
+          "val_succ": 8,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 122.5,
+          "train_succ": 5
+        }
+      },
+      "w18_k4": {
+        "M00": {
+          "val_succ": 5,
+          "val_ov": 8,
+          "val_lift": 8,
+          "val_steps": 171.2,
+          "train_succ": null
+        },
+        "M01": {
+          "val_succ": 7,
+          "val_ov": 9,
+          "val_lift": 10,
+          "val_steps": 144.5,
+          "train_succ": null
+        },
+        "M10": {
+          "val_succ": 7,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 128.9,
+          "train_succ": null
+        },
+        "M11": {
+          "val_succ": 5,
+          "val_ov": 8,
+          "val_lift": 7,
+          "val_steps": 173.3,
+          "train_succ": null
+        }
+      }
+    },
+    "73": {
+      "w0_k4": {
+        "M00": {
+          "val_succ": 0,
+          "val_ov": 2,
+          "val_lift": 2,
+          "val_steps": 250.0,
+          "train_succ": 1
+        },
+        "M01": {
+          "val_succ": 0,
+          "val_ov": 0,
+          "val_lift": 0,
+          "val_steps": 250.0,
+          "train_succ": 0
+        },
+        "M10": {
+          "val_succ": 3,
+          "val_ov": 4,
+          "val_lift": 4,
+          "val_steps": 193.0,
+          "train_succ": 1
+        },
+        "M11": {
+          "val_succ": 3,
+          "val_ov": 4,
+          "val_lift": 7,
+          "val_steps": 219.4,
+          "train_succ": 2
+        }
+      },
+      "w18_k8": {
+        "M00": {
+          "val_succ": 6,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 147.8,
+          "train_succ": 4
+        },
+        "M01": {
+          "val_succ": 9,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 109.5,
+          "train_succ": 5
+        },
+        "M10": {
+          "val_succ": 6,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 149.5,
+          "train_succ": 5
+        },
+        "M11": {
+          "val_succ": 8,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 135.2,
+          "train_succ": 5
+        }
+      },
+      "w18_k4": {
+        "M00": {
+          "val_succ": 6,
+          "val_ov": 8,
+          "val_lift": 8,
+          "val_steps": 151.6,
+          "train_succ": null
+        },
+        "M01": {
+          "val_succ": 8,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 128.7,
+          "train_succ": null
+        },
+        "M10": {
+          "val_succ": 7,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 139.5,
+          "train_succ": null
+        },
+        "M11": {
+          "val_succ": 7,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 153.7,
+          "train_succ": null
+        }
+      }
+    },
+    "79": {
+      "w0_k4": {
+        "M00": {
+          "val_succ": 0,
+          "val_ov": 0,
+          "val_lift": 0,
+          "val_steps": 250.0,
+          "train_succ": 0
+        },
+        "M01": {
+          "val_succ": 0,
+          "val_ov": 1,
+          "val_lift": 1,
+          "val_steps": 250.0,
+          "train_succ": 0
+        },
+        "M10": {
+          "val_succ": 0,
+          "val_ov": 0,
+          "val_lift": 0,
+          "val_steps": 250.0,
+          "train_succ": 1
+        },
+        "M11": {
+          "val_succ": 0,
+          "val_ov": 0,
+          "val_lift": 1,
+          "val_steps": 250.0,
+          "train_succ": 0
+        }
+      },
+      "w18_k8": {
+        "M00": {
+          "val_succ": 8,
+          "val_ov": 8,
+          "val_lift": 8,
+          "val_steps": 120.4,
+          "train_succ": 5
+        },
+        "M01": {
+          "val_succ": 8,
+          "val_ov": 8,
+          "val_lift": 8,
+          "val_steps": 117.5,
+          "train_succ": 5
+        },
+        "M10": {
+          "val_succ": 9,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 101.1,
+          "train_succ": 5
+        },
+        "M11": {
+          "val_succ": 5,
+          "val_ov": 6,
+          "val_lift": 6,
+          "val_steps": 162.2,
+          "train_succ": 5
+        }
+      },
+      "w18_k4": {
+        "M00": {
+          "val_succ": 9,
+          "val_ov": 10,
+          "val_lift": 10,
+          "val_steps": 101.5,
+          "train_succ": null
+        },
+        "M01": {
+          "val_succ": 7,
+          "val_ov": 7,
+          "val_lift": 7,
+          "val_steps": 148.4,
+          "train_succ": null
+        },
+        "M10": {
+          "val_succ": 8,
+          "val_ov": 8,
+          "val_lift": 8,
+          "val_steps": 118.6,
+          "train_succ": null
+        },
+        "M11": {
+          "val_succ": 8,
+          "val_ov": 9,
+          "val_lift": 9,
+          "val_steps": 131.6,
+          "train_succ": null
+        }
+      }
+    }
+  }
+}

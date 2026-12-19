@@ -1,0 +1,722 @@
+{
+  "comparison": {
+    "init_2048": {
+      "split": "val",
+      "roots": 80,
+      "gc0_physical": {
+        "2": {
+          "constant_velocity_ade_mm": {
+            "mean": 1.118500289320946,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 12.828809611002603,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.002664697817393365,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 1.391436360279719,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.08952721526428936,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 12.569217268625895,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 12.827473219235738,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.005389750055231465,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 0.48430048307241497,
+            "parents": 10
+          }
+        },
+        "8": {
+          "constant_velocity_ade_mm": {
+            "mean": 6.180472569308611,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 17.527718683169578,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.026933471826269106,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 3.2152623020842626,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.06481994810648231,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 13.173169372373598,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 13.555927275784995,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.017977843649683693,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 4.155263721948929,
+            "parents": 10
+          }
+        }
+      },
+      "jvp_overall_0_5": {
+        "all_slots": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.508441139704091,
+          "jvp_delta_l2_mm": 7.045833140045331,
+          "pair_count": 480
+        },
+        "objects_0_4": {
+          "cos_count": 238,
+          "jvp_cos_sim": 0.09210370847497922,
+          "jvp_delta_l2_mm": 1.9104842537391393,
+          "pair_count": 480
+        },
+        "robot_tcp_fingers": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.5673734158290042,
+          "jvp_delta_l2_mm": 6.55963607540289,
+          "pair_count": 480
+        }
+      },
+      "fd_overall_7d": {
+        "all_slots": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.4337875665597663,
+            "fd_delta_l2_mm": 6.758756047134914,
+            "fd_zero_l2_mm": 7.695624239615567,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.43512400400091683,
+          "fd_delta_l2_mm": 6.908779994356351,
+          "fd_zero_l2_mm": 7.828032070982629,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.4360623536936396,
+            "fd_delta_l2_mm": 7.014115957299064,
+            "fd_zero_l2_mm": 7.920999271729712,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "objects_0_4": {
+          "contact_active": {
+            "cos_count": 152,
+            "fd_cos_sim": 0.1608744099747835,
+            "fd_delta_l2_mm": 2.2699241909041166,
+            "fd_zero_l2_mm": 1.795708451051531,
+            "pair_count": 231
+          },
+          "cos_count": 263,
+          "fd_cos_sim": 0.09403626706749298,
+          "fd_delta_l2_mm": 1.8109708140124374,
+          "fd_zero_l2_mm": 1.2752583509906583,
+          "free_space": {
+            "cos_count": 111,
+            "fd_cos_sim": 0.0025101614647167784,
+            "fd_delta_l2_mm": 1.4887269536416843,
+            "fd_zero_l2_mm": 0.90983594030962,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "robot_tcp_fingers": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.5012242967875716,
+            "fd_delta_l2_mm": 6.108066199763961,
+            "fd_zero_l2_mm": 7.261184527801468,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.48676480451417675,
+          "fd_delta_l2_mm": 6.455430322818908,
+          "fd_zero_l2_mm": 7.549043996905373,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.4766123950456229,
+            "fd_delta_l2_mm": 6.699324281559615,
+            "fd_zero_l2_mm": 7.7511580922336485,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        }
+      },
+      "contact_active_definition": "root boundary recorded finger/object or bowl/plate contact",
+      "contact_same_h2_count_per_axis": [
+        69,
+        68,
+        65,
+        61,
+        61,
+        70,
+        68
+      ],
+      "cos_min_true_delta_l2_mm_exclusive": 0.5
+    },
+    "baseline": {
+      "split": "val",
+      "roots": 80,
+      "gc0_physical": {
+        "2": {
+          "constant_velocity_ade_mm": {
+            "mean": 1.118500289320946,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 12.828809611002603,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.002664697817393365,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 1.4828996340433755,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.09117676326462648,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 12.686171261469523,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 12.827473219235738,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.005830072157550603,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 0.48430048307241497,
+            "parents": 10
+          }
+        },
+        "8": {
+          "constant_velocity_ade_mm": {
+            "mean": 6.180472569308611,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 17.527718683169578,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.026933471826269106,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 2.8964175818152746,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.06413297840868015,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 13.858299148905909,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 13.555927275784995,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.016295032545113546,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 4.155263721948929,
+            "parents": 10
+          }
+        }
+      },
+      "jvp_overall_0_5": {
+        "all_slots": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.457033161195328,
+          "jvp_delta_l2_mm": 6.925137003295278,
+          "pair_count": 480
+        },
+        "objects_0_4": {
+          "cos_count": 238,
+          "jvp_cos_sim": 0.049103940501602765,
+          "jvp_delta_l2_mm": 2.0339796978460964,
+          "pair_count": 480
+        },
+        "robot_tcp_fingers": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.5009947085775275,
+          "jvp_delta_l2_mm": 6.341850781682022,
+          "pair_count": 480
+        }
+      },
+      "fd_overall_7d": {
+        "all_slots": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.40529712681113556,
+            "fd_delta_l2_mm": 6.8283087425420135,
+            "fd_zero_l2_mm": 7.695624239615567,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.39133982365967385,
+          "fd_delta_l2_mm": 7.0127432167844,
+          "fd_zero_l2_mm": 7.828032070982629,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.3815400150639666,
+            "fd_delta_l2_mm": 7.142239762529054,
+            "fd_zero_l2_mm": 7.920999271729712,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "objects_0_4": {
+          "contact_active": {
+            "cos_count": 152,
+            "fd_cos_sim": 0.13158638212892884,
+            "fd_delta_l2_mm": 2.385236332844864,
+            "fd_zero_l2_mm": 1.795708451051531,
+            "pair_count": 231
+          },
+          "cos_count": 263,
+          "fd_cos_sim": 0.05762069212301091,
+          "fd_delta_l2_mm": 1.9009012381180708,
+          "fd_zero_l2_mm": 1.2752583509906583,
+          "free_space": {
+            "cos_count": 111,
+            "fd_cos_sim": -0.04366565815536317,
+            "fd_delta_l2_mm": 1.5608361716077694,
+            "fd_zero_l2_mm": 0.90983594030962,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "robot_tcp_fingers": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.45419935273901896,
+            "fd_delta_l2_mm": 6.091043697527878,
+            "fd_zero_l2_mm": 7.261184527801468,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.42838901044498334,
+          "fd_delta_l2_mm": 6.483561200614824,
+          "fd_zero_l2_mm": 7.549043996905373,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.41026685521725614,
+            "fd_delta_l2_mm": 6.759158596399277,
+            "fd_zero_l2_mm": 7.7511580922336485,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        }
+      },
+      "contact_active_definition": "root boundary recorded finger/object or bowl/plate contact",
+      "contact_same_h2_count_per_axis": [
+        69,
+        68,
+        65,
+        61,
+        61,
+        70,
+        68
+      ],
+      "cos_min_true_delta_l2_mm_exclusive": 0.5
+    },
+    "plus_fd_w1": {
+      "split": "val",
+      "roots": 80,
+      "gc0_physical": {
+        "2": {
+          "constant_velocity_ade_mm": {
+            "mean": 1.118500289320946,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 12.828809611002603,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.002664697817393365,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 1.756839644908905,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.08161240526549421,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 12.643229873975118,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 12.827473219235738,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.00718061409619016,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 0.48430048307241497,
+            "parents": 10
+          }
+        },
+        "8": {
+          "constant_velocity_ade_mm": {
+            "mean": 6.180472569308611,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 17.527718683169578,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.026933471826269106,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 3.1424487114986173,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.06379858557756835,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 13.528408563958726,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 13.555927275784995,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.020463551095663956,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 4.155263721948929,
+            "parents": 10
+          }
+        }
+      },
+      "jvp_overall_0_5": {
+        "all_slots": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.8442211546853954,
+          "jvp_delta_l2_mm": 4.78268139619517,
+          "pair_count": 480
+        },
+        "objects_0_4": {
+          "cos_count": 238,
+          "jvp_cos_sim": 0.33264575742500707,
+          "jvp_delta_l2_mm": 1.9662781570115706,
+          "pair_count": 480
+        },
+        "robot_tcp_fingers": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.8949239476958891,
+          "jvp_delta_l2_mm": 4.039841775999168,
+          "pair_count": 480
+        }
+      },
+      "fd_overall_7d": {
+        "all_slots": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.7065192571971635,
+            "fd_delta_l2_mm": 5.199241440042468,
+            "fd_zero_l2_mm": 7.695624239615567,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.7242818326504986,
+          "fd_delta_l2_mm": 5.130457269035922,
+          "fd_zero_l2_mm": 7.828032070982629,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.7367534281815636,
+            "fd_delta_l2_mm": 5.0821620000313255,
+            "fd_zero_l2_mm": 7.920999271729712,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "objects_0_4": {
+          "contact_active": {
+            "cos_count": 152,
+            "fd_cos_sim": 0.3250967347040669,
+            "fd_delta_l2_mm": 2.329061331703998,
+            "fd_zero_l2_mm": 1.795708451051531,
+            "pair_count": 231
+          },
+          "cos_count": 263,
+          "fd_cos_sim": 0.31243693030599345,
+          "fd_delta_l2_mm": 1.831057942228024,
+          "fd_zero_l2_mm": 1.2752583509906583,
+          "free_space": {
+            "cos_count": 111,
+            "fd_cos_sim": 0.2951009819410641,
+            "fd_delta_l2_mm": 1.481395987915106,
+            "fd_zero_l2_mm": 0.90983594030962,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "robot_tcp_fingers": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.7656640238967513,
+            "fd_delta_l2_mm": 4.271782938481341,
+            "fd_zero_l2_mm": 7.261184527801468,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.7671283898094489,
+          "fd_delta_l2_mm": 4.463599120167339,
+          "fd_zero_l2_mm": 7.549043996905373,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.7681565616204916,
+            "fd_delta_l2_mm": 4.598278566883039,
+            "fd_zero_l2_mm": 7.7511580922336485,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        }
+      },
+      "contact_active_definition": "root boundary recorded finger/object or bowl/plate contact",
+      "contact_same_h2_count_per_axis": [
+        69,
+        68,
+        65,
+        61,
+        61,
+        70,
+        68
+      ],
+      "cos_min_true_delta_l2_mm_exclusive": 0.5
+    },
+    "plus_fd_w5": {
+      "split": "val",
+      "roots": 80,
+      "gc0_physical": {
+        "2": {
+          "constant_velocity_ade_mm": {
+            "mean": 1.118500289320946,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 12.828809611002603,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.002664697817393365,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 1.427450567483902,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.07739272539466598,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 12.736878895759583,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 12.827473219235738,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.006044232845306397,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 0.48430048307241497,
+            "parents": 10
+          }
+        },
+        "8": {
+          "constant_velocity_ade_mm": {
+            "mean": 6.180472569308611,
+            "parents": 10
+          },
+          "copy_fde_mm": {
+            "mean": 17.527718683169578,
+            "parents": 10
+          },
+          "copy_visual_mse": {
+            "mean": 0.026933471826269106,
+            "parents": 10
+          },
+          "delta_ade_mm": {
+            "mean": 2.8711377386843973,
+            "parents": 10
+          },
+          "event_brier": {
+            "mean": 0.06360340456583599,
+            "parents": 10
+          },
+          "fde_mm": {
+            "mean": 14.557366029443685,
+            "parents": 10
+          },
+          "h0_mm": {
+            "mean": 13.555927275784995,
+            "parents": 10
+          },
+          "visual_mse": {
+            "mean": 0.02190272774628414,
+            "parents": 10
+          },
+          "zero_ade_mm": {
+            "mean": 4.155263721948929,
+            "parents": 10
+          }
+        }
+      },
+      "jvp_overall_0_5": {
+        "all_slots": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.9157881306787061,
+          "jvp_delta_l2_mm": 3.216289821646412,
+          "pair_count": 480
+        },
+        "objects_0_4": {
+          "cos_count": 238,
+          "jvp_cos_sim": 0.37991947919075303,
+          "jvp_delta_l2_mm": 1.7398564514051984,
+          "pair_count": 480
+        },
+        "robot_tcp_fingers": {
+          "cos_count": 480,
+          "jvp_cos_sim": 0.9517308496459814,
+          "jvp_delta_l2_mm": 2.4469735014707994,
+          "pair_count": 480
+        }
+      },
+      "fd_overall_7d": {
+        "all_slots": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.7784895999851765,
+            "fd_delta_l2_mm": 3.9554416311911424,
+            "fd_zero_l2_mm": 7.695624239615567,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.7934735530200342,
+          "fd_delta_l2_mm": 3.7710200639332,
+          "fd_zero_l2_mm": 7.828032070982629,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.8039942008955726,
+            "fd_delta_l2_mm": 3.641532580539325,
+            "fd_zero_l2_mm": 7.920999271729712,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "objects_0_4": {
+          "contact_active": {
+            "cos_count": 152,
+            "fd_cos_sim": 0.3735577389237795,
+            "fd_delta_l2_mm": 2.036527455279896,
+            "fd_zero_l2_mm": 1.795708451051531,
+            "pair_count": 231
+          },
+          "cos_count": 263,
+          "fd_cos_sim": 0.3597435493743975,
+          "fd_delta_l2_mm": 1.6305117298024754,
+          "fd_zero_l2_mm": 1.2752583509906583,
+          "free_space": {
+            "cos_count": 111,
+            "fd_cos_sim": 0.34082682134281156,
+            "fd_delta_l2_mm": 1.3454368587225845,
+            "fd_zero_l2_mm": 0.90983594030962,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        },
+        "robot_tcp_fingers": {
+          "contact_active": {
+            "cos_count": 231,
+            "fd_cos_sim": 0.8193325628013854,
+            "fd_delta_l2_mm": 3.0386982835076,
+            "fd_zero_l2_mm": 7.261184527801468,
+            "pair_count": 231
+          },
+          "cos_count": 560,
+          "fd_cos_sim": 0.8239914794176505,
+          "fd_delta_l2_mm": 3.080639155878177,
+          "fd_zero_l2_mm": 7.549043996905373,
+          "free_space": {
+            "cos_count": 329,
+            "fd_cos_sim": 0.8272626336375813,
+            "fd_delta_l2_mm": 3.110087002436243,
+            "fd_zero_l2_mm": 7.7511580922336485,
+            "pair_count": 329
+          },
+          "pair_count": 560
+        }
+      },
+      "contact_active_definition": "root boundary recorded finger/object or bowl/plate contact",
+      "contact_same_h2_count_per_axis": [
+        69,
+        68,
+        65,
+        61,
+        61,
+        70,
+        68
+      ],
+      "cos_min_true_delta_l2_mm_exclusive": 0.5
+    }
+  },
+  "evidence": [
+    "runs/jacobian_fd_exp1/eval_init_2048.json",
+    "runs/jacobian_fd_exp1/eval_baseline.json",
+    "runs/jacobian_fd_exp1/eval_plus_fd_w1.json",
+    "runs/jacobian_fd_exp1/eval_plus_fd_w5.json"
+  ]
+}

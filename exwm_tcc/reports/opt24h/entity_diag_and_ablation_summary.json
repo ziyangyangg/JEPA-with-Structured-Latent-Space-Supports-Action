@@ -1,0 +1,3320 @@
+{
+  "scope": "Available opt24h R0–R3b diagnostics and ablations.",
+  "results": [
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm0/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 206.4,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 182.9,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm0/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 153.8,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 150.9,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm0/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 154.8,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 160.1,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm0/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 233.7,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm18/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 81.4,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 167.6,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm18/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 113.0,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 166.5,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm18/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 159.6,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 147.5,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k1_warm18/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 148.4,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 181.9,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm0/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 215.8,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage3_over_plate": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 203.7,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm0/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 188.2,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 165.8,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm0/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 216.8,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm0/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 233.3,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm18/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 79.8,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 136.4,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm18/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 79.8,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 158.5,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm18/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 82.6,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 153.7,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k2_warm18/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 156.4,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 151.4,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm0/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 224.8,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 232.5,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage3_over_plate": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm0/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm0/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm0/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm18/M00.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 123.0,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 147.6,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm18/M01.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 126.4,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 141.3,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm18/M10.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 147.0,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 5,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.6
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 128.5,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r0_replan_sweep/k8_warm18/M11.json",
+      "summary": {
+        "train_5": {
+          "mean_steps": 127.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.8
+          },
+          "total": 5
+        },
+        "val_10": {
+          "mean_steps": 123.8,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r1a_gc0_factorial/GC0_cos/eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.118500289320946,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 12.828809611002603,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.002664697817393365,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.7517309685548148,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.08660187537223127,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 12.543000809351604,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 12.827473219235738,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.006840779508153596,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430048307241497,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.180472569308611,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 17.527718683169578,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.026933471826269106,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.4485183635582635,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.06377872991467758,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.295269592052197,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.555927275784995,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.01039153152213049,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263721948929,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r1a_gc0_factorial/GC0_entfix/eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.118500289320946,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 12.828809611002603,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.002664697817393365,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.602152140935262,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.09135108300990984,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 12.648888556162516,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 12.827473219235738,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.005673969413813514,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430048307241497,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.180472569308611,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 17.527718683169578,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.026933471826269106,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.583681915661975,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.06531277680844631,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.201309542590755,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.555927275784995,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.00763557900177614,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263721948929,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r1a_gc0_factorial/GC0_entfix_FD/eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.118500289320946,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 12.828809611002603,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.002664697817393365,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.5562177360057832,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.09210739675390847,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 12.68705287774404,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 12.827473219235738,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.006063132013271873,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430048307241497,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.180472569308611,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 17.527718683169578,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.026933471826269106,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.5193472684318294,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.0666236968899656,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.232500480590534,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.555927275784995,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.009257850679843901,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263721948929,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r1a_gc0_factorial/GC0_FD/eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.118500289320946,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 12.828809611002603,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.002664697817393365,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.6979767998059594,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.0857081423859618,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 12.518870234489441,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 12.827473219235738,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.005858819258961982,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430048307241497,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.180472569308611,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 17.527718683169578,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.026933471826269106,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.4731031912625348,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.06559671192947006,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.203640847261402,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.555927275784995,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.008958779500213773,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263721948929,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r1a_gc0_factorial/opt1_const_eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.118500289320946,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 12.828809611002603,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.002664697817393365,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.6279218445221584,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.09175724751729156,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 12.573553848266602,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 12.827473219235738,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.005755984032293783,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430048307241497,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.180472569308611,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 17.527718683169578,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.026933471826269106,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.4501766956679374,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.0651617863873017,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.392749938898698,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.555927275784995,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.012573340949230256,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263721948929,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 96.5,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 231.9,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 232.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_cos/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 99.3,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 112.4,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 112.4,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 105.0,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 128.8,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 154.5,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 160.7,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_entfix_FD/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 116.3,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 150.3,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 242.3,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2a_m11_gc0_2x2/GC0_FD/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 124.1,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/joint_entfix/cl_ema_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/joint_entfix/cl_ema_w0_k4_e5.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/joint_entfix/cl_ema_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 146.5,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/joint_entfix/cl_raw_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/joint_entfix/cl_raw_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 128.8,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/nograd_combo/cl_ema_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 148.1,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/nograd_combo/cl_ema_w0_k4_e5.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 148.4,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/nograd_combo/cl_ema_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 99.3,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/nograd_combo/cl_raw_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 123.3,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/nograd_combo/cl_raw_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 102.4,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/noise_mixed/cl_ema_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/noise_mixed/cl_ema_w0_k4_e5.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/noise_mixed/cl_ema_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 146.1,
+          "stage1_reached_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/noise_mixed/cl_raw_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/noise_mixed/cl_raw_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 133.5,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/switch_prefix/cl_ema_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/switch_prefix/cl_ema_w0_k4_e5.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/switch_prefix/cl_ema_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 191.5,
+          "stage1_reached_bowl": {
+            "count": 5,
+            "rate": 0.5
+          },
+          "stage2_lifted_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage3_over_plate": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/switch_prefix/cl_raw_w0_k4_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r2b_m11_6axis/switch_prefix/cl_raw_w18_k8_e0.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 181.5,
+          "stage1_reached_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 102.2,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 231.7,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage4_success": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs32_nograd_combo/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 111.4,
+          "stage1_reached_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 196.1,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage3_over_plate": {
+            "count": 4,
+            "rate": 0.4
+          },
+          "stage4_success": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 110.0,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 143.9,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_hd50/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 81.8,
+          "stage1_reached_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_ema_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 135.2,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 250.0,
+          "stage1_reached_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage3_over_plate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "stage4_success": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_ablation/bs64_nograd_only/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 133.7,
+          "stage1_reached_bowl": {
+            "count": 6,
+            "rate": 0.6
+          },
+          "stage2_lifted_bowl": {
+            "count": 9,
+            "rate": 0.9
+          },
+          "stage3_over_plate": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3a_stage1_geomfix/eval_fd_val.json",
+      "gc0": {
+        "physical": {
+          "2": {
+            "constant_velocity_ade_mm": {
+              "mean": 1.3688168634970983,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 14.020028901100158,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 6.878787441261617e-05,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 1.2483490178982417,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.09313431048331046,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.931238460540772,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 14.007028897603353,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.0039821862747582305,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 0.48430047906869794,
+              "parents": 10
+            }
+          },
+          "8": {
+            "constant_velocity_ade_mm": {
+              "mean": 6.0774368134113015,
+              "parents": 10
+            },
+            "copy_fde_mm": {
+              "mean": 18.268688066568743,
+              "parents": 10
+            },
+            "copy_visual_mse": {
+              "mean": 0.001747777748069219,
+              "parents": 10
+            },
+            "delta_ade_mm": {
+              "mean": 2.1140619846525865,
+              "parents": 10
+            },
+            "event_brier": {
+              "mean": 0.06940748012270481,
+              "parents": 10
+            },
+            "fde_mm": {
+              "mean": 13.72718297364896,
+              "parents": 10
+            },
+            "h0_mm": {
+              "mean": 13.668123316551837,
+              "parents": 10
+            },
+            "visual_mse": {
+              "mean": 0.006270208627772884,
+              "parents": 10
+            },
+            "zero_ade_mm": {
+              "mean": 4.155263717613689,
+              "parents": 10
+            }
+          }
+        },
+        "roots": {
+          "2": {
+            "parents": 10,
+            "windows": 60
+          },
+          "8": {
+            "parents": 10,
+            "windows": 621
+          }
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3b_geomfix_m11/M11_nograd_combo/cl_ema_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 211.8,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 3,
+            "rate": 0.3
+          },
+          "stage3_over_plate": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3b_geomfix_m11/M11_nograd_combo/cl_ema_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 128.1,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 8,
+            "rate": 0.8
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3b_geomfix_m11/M11_nograd_combo/cl_raw_w0_k4.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 133.0,
+          "stage1_reached_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage2_lifted_bowl": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage3_over_plate": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3b_geomfix_m11/M11_nograd_combo/cl_raw_w0_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 212.6,
+          "stage1_reached_bowl": {
+            "count": 1,
+            "rate": 0.1
+          },
+          "stage2_lifted_bowl": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage3_over_plate": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "stage4_success": {
+            "count": 2,
+            "rate": 0.2
+          },
+          "total": 10
+        }
+      }
+    },
+    {
+      "artifact_id": "runs/opt24h/r3b_geomfix_m11/M11_nograd_combo/cl_raw_w18_k8.json",
+      "summary": {
+        "val_10": {
+          "mean_steps": 141.1,
+          "stage1_reached_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage2_lifted_bowl": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage3_over_plate": {
+            "count": 10,
+            "rate": 1.0
+          },
+          "stage4_success": {
+            "count": 7,
+            "rate": 0.7
+          },
+          "total": 10
+        }
+      }
+    }
+  ],
+  "coverage_note": "Includes staged R0–R3b records. Standalone raw diag outputs and unstaged intermediate-round records are outside this summary.",
+  "artifact_count": 97
+}
